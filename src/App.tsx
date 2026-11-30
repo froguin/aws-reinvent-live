@@ -13,12 +13,19 @@ import Badge from "@cloudscape-design/components/badge";
 import StatusIndicator from "@cloudscape-design/components/status-indicator";
 import Link from "@cloudscape-design/components/link";
 import Input from "@cloudscape-design/components/input";
+import Select from "@cloudscape-design/components/select";
+import Pagination from "@cloudscape-design/components/pagination";
 import {
   KEYNOTES,
   SESSIONS,
-  TRACK_OPTIONS,
+  TOPICS,
+  KST_DAYS,
   LIVE_URL,
-  YOUTUBE_URL,
+  YOUTUBE_LIVE_URL,
+  kstDay,
+  keynoteYoutubeUrl,
+  hasYoutubeVideo,
+  sessionCatalogUrl,
   keynoteState,
   formatCountdown,
   downloadICS,
@@ -26,6 +33,7 @@ import {
 } from "./data";
 
 const STAR_KEY = "reinvent2026_starred_sessions";
+const PAGE_SIZE = 12;
 
 function useTheme(): ["light" | "dark", () => void] {
   const [theme, setTheme] = useState<"light" | "dark">(() => {
@@ -91,11 +99,26 @@ const ptFmt = new Intl.DateTimeFormat("en-US", {
   hour12: false,
 });
 
+function sessionTime(s: { start: string; end: string }, zone: "kst" | "pt"): string {
+  const tz = zone === "kst" ? "Asia/Seoul" : "America/Los_Angeles";
+  const day = new Intl.DateTimeFormat(zone === "kst" ? "ko-KR" : "en-US", {
+    timeZone: tz,
+    month: zone === "kst" ? "2-digit" : "short",
+    day: "2-digit",
+    weekday: "short",
+  }).format(new Date(s.start));
+  const hm = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: false });
+  return `${day} ${hm.format(new Date(s.start))} – ${hm.format(new Date(s.end))} ${zone === "kst" ? "KST" : "PT"}`;
+}
+
 export default function App() {
   const [theme, toggleTheme] = useTheme();
   const [now, setNow] = useState(() => new Date());
   const [tzMode, setTzMode] = useState<"kst" | "pt">("kst");
-  const [activeTrack, setActiveTrack] = useState<string>("all");
+  const [activeDay, setActiveDay] = useState<string>("all");
+  const [activeTopic, setActiveTopic] = useState<string>("all");
+  const [starredOnly, setStarredOnly] = useState(false);
+  const [page, setPage] = useState(1);
   const [query, setQuery] = useState("");
   const [starred, setStarred] = useState<Set<string>>(loadStarred);
 
@@ -133,19 +156,23 @@ export default function App() {
   const filteredSessions = useMemo(() => {
     const q = query.trim().toLowerCase();
     return SESSIONS.filter((s) => {
-      if (activeTrack === "starred" && !starred.has(s.code)) return false;
-      if (activeTrack !== "all" && activeTrack !== "starred" && s.track !== activeTrack) {
-        return false;
-      }
+      if (starredOnly && !starred.has(s.code)) return false;
+      if (activeDay !== "all" && kstDay(s.start) !== activeDay) return false;
+      if (activeTopic !== "all" && s.topic !== activeTopic) return false;
       if (!q) return true;
       return (
         s.code.toLowerCase().includes(q) ||
         s.title.toLowerCase().includes(q) ||
-        s.desc.toLowerCase().includes(q) ||
-        s.trackLabel.toLowerCase().includes(q)
+        s.abstract.toLowerCase().includes(q) ||
+        s.topic.toLowerCase().includes(q) ||
+        s.speakers.some((sp) => sp.toLowerCase().includes(q))
       );
     });
-  }, [activeTrack, query, starred]);
+  }, [activeDay, activeTopic, starredOnly, query, starred]);
+
+  const pageCount = Math.max(1, Math.ceil(filteredSessions.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const pagedSessions = filteredSessions.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   const showPTFirst = tzMode === "pt";
 
@@ -222,8 +249,8 @@ export default function App() {
                   <Button variant="primary" href={LIVE_URL} target="_blank" iconName="external" iconAlign="right">
                     라이브 포털
                   </Button>
-                  <Button href={YOUTUBE_URL} target="_blank" iconName="external" iconAlign="right">
-                    YouTube
+                  <Button href={YOUTUBE_LIVE_URL} target="_blank" iconName="external" iconAlign="right">
+                    YouTube 라이브
                   </Button>
                 </SpaceBetween>
               }
@@ -256,7 +283,7 @@ export default function App() {
                       ? showPTFirst
                         ? `${featured.ptLabel} (${featured.kstLabel})`
                         : `${featured.kstLabel} (${featured.ptLabel})`
-                      : "모든 키노트와 50+ 주요 세션을 포털 및 AWS Events YouTube에서 다시 보실 수 있습니다."
+                      : "모든 키노트와 라이브 중계 세션을 포털 및 AWS Events YouTube에서 다시 보실 수 있습니다."
                   }
                 >
                   {featured ? featured.title : "AWS re:Invent 2026 전체 키노트 종료"}
@@ -294,6 +321,14 @@ export default function App() {
                   <SpaceBetween direction="horizontal" size="xs">
                     <Button variant="primary" href={LIVE_URL} target="_blank" iconName="external" iconAlign="right">
                       {featured ? "라이브 시청 열기" : "온디맨드 포털"}
+                    </Button>
+                    <Button
+                      href={featured ? keynoteYoutubeUrl(featured, featuredState) : YOUTUBE_LIVE_URL}
+                      target="_blank"
+                      iconName="external"
+                      iconAlign="right"
+                    >
+                      {featured && hasYoutubeVideo(featured) ? "YouTube 영상" : "YouTube 라이브"}
                     </Button>
                     {featured && (
                       <Button iconName="calendar" onClick={() => downloadICS(featured)}>
@@ -383,6 +418,14 @@ export default function App() {
                           >
                             {st === "done" ? "다시 보기" : "라이브 시청"}
                           </Button>
+                          <Button
+                            href={keynoteYoutubeUrl(ev, st)}
+                            target="_blank"
+                            iconName="external"
+                            iconAlign="right"
+                          >
+                            YouTube
+                          </Button>
                           <Button iconName="calendar" onClick={() => downloadICS(ev)}>
                             .ics
                           </Button>
@@ -394,75 +437,125 @@ export default function App() {
               }}
             />
 
-            {/* Recommended Breakout Sessions */}
+            {/* Live-streamed sessions from the official catalog */}
             <Cards
               header={
                 <SpaceBetween size="s">
                   <Header
                     variant="h2"
                     counter={`(${filteredSessions.length}/${SESSIONS.length})`}
-                    description="Live from re:Invent 브레이크아웃 & 핸즈온 랩 — 매일 01:00 KST (08:00 AM PT)부터 50+ 세션 무료 실시간 스트리밍"
+                    description="공식 카탈로그의 Live from re:Invent 중계 세션(Simulcast·Mainstage)입니다. 시간은 위 표시 기준(KST/PT)을 따릅니다."
                   >
-                    주요 라이브 추천 세션 &amp; 트랙
+                    라이브 중계 세션 카탈로그
                   </Header>
                   <div className="filter-toolbar">
                     <NavigableGroup
                       navigationDirection="horizontal"
                       getItemKey={(el) => el.dataset.key || el.textContent || ""}
                     >
-                      <div className="toggle-row" role="group" aria-label="트랙 필터">
-                        {TRACK_OPTIONS.map((opt) => {
-                          const selected = activeTrack === opt.key;
-                          const label =
-                            opt.key === "starred" && starred.size > 0
-                              ? `${opt.label} (${starred.size})`
-                              : opt.label;
+                      <div className="toggle-row" role="group" aria-label="날짜 필터 (KST)">
+                        {[{ key: "all", label: "전체 날짜" }, ...KST_DAYS].map((d) => {
+                          const selected = activeDay === d.key;
                           return (
                             <Button
-                              key={opt.key}
-                              data-key={opt.key}
+                              key={d.key}
+                              data-key={d.key}
                               data-selected={selected ? "true" : undefined}
-                              ariaLabel={selected ? `${label}, 선택됨` : label}
-                              onClick={() => setActiveTrack(opt.key)}
+                              ariaLabel={selected ? `${d.label}, 선택됨` : d.label}
+                              onClick={() => {
+                                setActiveDay(d.key);
+                                setPage(1);
+                              }}
                             >
-                              {label}
+                              {d.label}
                             </Button>
                           );
                         })}
+                        <Button
+                          data-key="starred"
+                          data-selected={starredOnly ? "true" : undefined}
+                          ariaLabel={starredOnly ? "관심 세션만 보기, 선택됨" : "관심 세션만 보기"}
+                          onClick={() => {
+                            setStarredOnly((v) => !v);
+                            setPage(1);
+                          }}
+                        >
+                          {starred.size > 0 ? `★ 관심 세션 (${starred.size})` : "★ 관심 세션"}
+                        </Button>
                       </div>
                     </NavigableGroup>
                     <div className="filter-search">
-                      <Input
-                        type="search"
-                        value={query}
-                        onChange={({ detail }) => setQuery(detail.value)}
-                        placeholder="세션 코드·키워드 검색 (예: AgentCore, EKS)"
-                        ariaLabel="세션 검색"
-                      />
+                      <SpaceBetween direction="horizontal" size="xs">
+                        <Select
+                          selectedOption={
+                            activeTopic === "all"
+                              ? { value: "all", label: "전체 주제" }
+                              : { value: activeTopic, label: activeTopic }
+                          }
+                          onChange={({ detail }) => {
+                            setActiveTopic(detail.selectedOption.value ?? "all");
+                            setPage(1);
+                          }}
+                          options={[
+                            { value: "all", label: "전체 주제" },
+                            ...TOPICS.map((tp) => ({
+                              value: tp,
+                              label: tp,
+                              description: `${SESSIONS.filter((s) => s.topic === tp).length}개`,
+                            })),
+                          ]}
+                          ariaLabel="주제 필터"
+                        />
+                        <Input
+                          type="search"
+                          value={query}
+                          onChange={({ detail }) => {
+                            setQuery(detail.value);
+                            setPage(1);
+                          }}
+                          placeholder="세션 코드·제목·연사 검색 (예: AgentCore, EKS)"
+                          ariaLabel="세션 검색"
+                        />
+                      </SpaceBetween>
                     </div>
                   </div>
                 </SpaceBetween>
+              }
+              pagination={
+                <Pagination
+                  currentPageIndex={currentPage}
+                  pagesCount={pageCount}
+                  onChange={({ detail }) => setPage(detail.currentPageIndex)}
+                  ariaLabels={{
+                    nextPageLabel: "다음 페이지",
+                    previousPageLabel: "이전 페이지",
+                    pageLabel: (n) => `${n} 페이지`,
+                  }}
+                />
               }
               cardsPerRow={[
                 { cards: 1 },
                 { minWidth: 560, cards: 2 },
                 { minWidth: 920, cards: 3 },
               ]}
-              items={filteredSessions}
+              items={pagedSessions}
               trackBy="code"
               empty={
                 <Box textAlign="center" color="inherit" padding="l">
                   <SpaceBetween size="xs">
                     <Box variant="strong">표시할 세션이 없습니다</Box>
                     <Box variant="p" color="text-body-secondary">
-                      {activeTrack === "starred"
+                      {starredOnly
                         ? "관심 세션 카드의 ☆ 관심 버튼을 눌러 즐겨찾기에 추가해 보세요."
-                        : "검색어 또는 트랙 필터를 초기화해 보세요."}
+                        : "검색어 또는 필터를 초기화해 보세요."}
                     </Box>
                     <Button
                       onClick={() => {
-                        setActiveTrack("all");
+                        setActiveDay("all");
+                        setActiveTopic("all");
+                        setStarredOnly(false);
                         setQuery("");
+                        setPage(1);
                       }}
                     >
                       필터 초기화
@@ -493,12 +586,48 @@ export default function App() {
                 },
                 sections: [
                   {
+                    id: "time",
+                    content: (s) => (
+                      <SpaceBetween size="xxxs">
+                        <Box fontWeight="bold" color="text-status-info">
+                          {sessionTime(s, showPTFirst ? "pt" : "kst")}
+                        </Box>
+                        <Box variant="small" color="text-body-secondary">
+                          {sessionTime(s, showPTFirst ? "kst" : "pt")}
+                        </Box>
+                      </SpaceBetween>
+                    ),
+                  },
+                  {
                     id: "track",
-                    content: (s) => <Badge color="grey">{s.trackLabel}</Badge>,
+                    content: (s) => (
+                      <SpaceBetween direction="horizontal" size="xs">
+                        <Badge color="blue">{s.topic}</Badge>
+                        <Badge color="grey">{s.type === "Mainstage" ? "Mainstage" : "Breakout"}</Badge>
+                        {s.level && <Badge color="grey">{s.level}</Badge>}
+                      </SpaceBetween>
+                    ),
+                  },
+                  {
+                    id: "speakers",
+                    content: (s) =>
+                      s.speakers.length > 0 ? (
+                        <Box variant="small" color="text-body-secondary">
+                          <strong>연사:</strong> {s.speakers.join(" · ")}
+                        </Box>
+                      ) : null,
                   },
                   {
                     id: "desc",
-                    content: (s) => <Box variant="p">{s.desc}</Box>,
+                    content: (s) => <Box variant="p">{s.abstract}</Box>,
+                  },
+                  {
+                    id: "link",
+                    content: (s) => (
+                      <Link href={sessionCatalogUrl(s.code)} external fontSize="body-s">
+                        공식 카탈로그에서 보기
+                      </Link>
+                    ),
                   },
                 ],
               }}
