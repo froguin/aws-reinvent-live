@@ -1,0 +1,41 @@
+name: Deploy reinvent.awskr.net
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-reinvent-awskr-net
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::090451331601:role/gh-reinvent-live-deploy
+          aws-region: ap-northeast-2
+
+      - name: Sync site to S3
+        run: |
+          aws s3 sync site/ s3://awskr-reinvent-live --delete \
+            --exclude "index.html" \
+            --cache-control "public, max-age=3600"
+          aws s3 cp site/index.html s3://awskr-reinvent-live/index.html \
+            --cache-control "public, max-age=60" \
+            --content-type "text/html; charset=utf-8"
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id E2GAGIO1DZPSRW \
+            --paths "/*"

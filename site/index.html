@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS re:Invent 2026 — 키노트 &amp; 주요 라이브 일정 (KST)</title>
+  <meta name="description" content="AWS re:Invent 2026 5대 공식 키노트 및 주요 라이브 브레이크아웃 세션 일정 (한국 시간 KST / 현지 시간 PT 실시간 카운트다운 및 캘린더 내보내기)">
+  <meta property="og:title" content="AWS re:Invent 2026 — 키노트 &amp; 주요 라이브 일정 (KST)">
+  <meta property="og:description" content="5대 공식 키노트 KST/PT 실시간 카운트다운, 주요 AI·EKS·Lambda·S3 라이브 세션 및 무료 시청 링크">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://reinvent.awskr.net/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css?v=20261201">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge-aws">AWS re:Invent 2026</span>
+        <h1>키노트 &amp; 주요 라이브 일정</h1>
+        <p class="subtitle">Nov 30 – Dec 4, 2026 · Las Vegas &amp; Live from re:Invent (무료 스트리밍)</p>
+      </div>
+      <div class="clocks">
+        <div class="clock-card">
+          <span class="clock-label">한국 시간 (KST)</span>
+          <strong id="clock-kst" class="clock-val">--:--:--</strong>
+        </div>
+        <div class="clock-card">
+          <span class="clock-label">현지 시간 (PT)</span>
+          <strong id="clock-pt" class="clock-val">--:--:--</strong>
+        </div>
+        <button id="tz-toggle" class="btn btn-ghost" type="button">표시 기준: KST</button>
+      </div>
+    </header>
+
+    <section id="hero-banner" class="hero" aria-live="polite">
+      <div class="hero-main">
+        <span id="hero-status" class="pill pill-upcoming">NEXT KEYNOTE</span>
+        <h2 id="hero-title">일정 불러오는 중...</h2>
+        <p id="hero-meta" class="hero-meta"></p>
+        <p id="hero-speakers" class="hero-speakers"></p>
+      </div>
+      <div class="hero-side">
+        <div id="hero-countdown" class="countdown">--:--:--</div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://livefromreinvent.virtual.awsevents.com" target="_blank" rel="noopener noreferrer">라이브 포털 열기</a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/@AWSEventsChannel" target="_blank" rel="noopener noreferrer">AWS Events YouTube</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>5대 공식 키노트 타임라인</h2>
+        <span class="hint">Commentator Desk 프리쇼는 각 키노트 시작 30분 전 오픈 · 캘린더(.ics) 저장 지원</span>
+      </div>
+      <div id="keynote-list" class="keynote-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>주요 라이브 추천 세션 &amp; 트랙</h2>
+        <div id="track-filters" class="filters" role="group" aria-label="트랙 필터">
+          <button class="chip is-active" data-track="all" type="button">전체</button>
+          <button class="chip" data-track="ai" type="button">AI · Bedrock · AgentCore</button>
+          <button class="chip" data-track="k8s" type="button">Kubernetes · EKS</button>
+          <button class="chip" data-track="serverless" type="button">Serverless · Lambda</button>
+          <button class="chip" data-track="data" type="button">S3 · Data</button>
+          <button class="chip" data-track="starred" type="button">★ 관심 세션</button>
+        </div>
+      </div>
+      <div id="session-list" class="session-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>Live from re:Invent 브레이크아웃 &amp; 핸즈온 랩</strong> — 매일 <code>01:00 KST</code> (08:00 AM PT)부터 50+ 세션 무료 실시간 스트리밍 · 8개 언어 자막 지원
+      </div>
+      <div class="footer-links">
+        <a href="https://reinvent.awsevents.com/" target="_blank" rel="noopener noreferrer">공식 사이트</a>
+        <a href="https://livefromreinvent.virtual.awsevents.com" target="_blank" rel="noopener noreferrer">가상 라이브 포털</a>
+        <a href="https://whats-new.awskr.net/" target="_blank" rel="noopener noreferrer">AWS What's New KR</a>
+      </div>
+    </footer>
+  </div>
+  <script src="/app.js?v=20261201" defer></script>
+</body>
+</html>
