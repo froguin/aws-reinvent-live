@@ -1,0 +1,310 @@
+/* Page chrome outside Cloudscape components — 2026 AWS Console ("one theme")
+   neutrals, aligned with bedrock-compare.awskr.net and whats-new.awskr.net. */
+body {
+  margin: 0;
+  background: #f9f9f9;
+  color: #201e1b;
+}
+
+body.awsui-dark-mode {
+  background: #100f0d;
+  color: #bab7b0;
+}
+
+/* Sticky AWS Console top navigation bar */
+#top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1002;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 4px 16px;
+  background: #0f1b2d;
+  border-bottom: 1px solid var(--color-border-divider-default, #354150);
+}
+
+.top-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.top-nav-logo {
+  height: 26px;
+  width: 26px;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.top-nav-product {
+  font-family: "Ember Modern Text UI", "Freesentation", "Noto Sans KR", -apple-system, system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-nav-aside {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.top-nav-clocks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Ember Modern Text UI", "Freesentation", "Noto Sans KR", -apple-system, system-ui, sans-serif;
+  font-size: 13px;
+  color: #d1d5db;
+  font-variant-numeric: tabular-nums;
+}
+
+.top-nav-clock-item {
+  white-space: nowrap;
+}
+
+.top-nav-clock-label {
+  color: #9ca3af;
+  margin-right: 4px;
+  font-weight: 500;
+}
+
+.top-nav-clock-val {
+  color: #f9fafb;
+  font-weight: 600;
+}
+
+.top-nav-aside button {
+  color: #d1d5db !important;
+}
+
+@media (max-width: 720px) {
+  .top-nav-clock-pt {
+    display: none;
+  }
+  .top-nav-product {
+    font-size: 14px;
+  }
+  .top-nav-clocks {
+    font-size: 12px;
+  }
+}
+
+/* Main layout column */
+.page-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 44px;
+}
+
+@media (max-width: 600px) {
+  .page-main {
+    padding: 16px 12px 32px;
+  }
+}
+
+/* Headline accent = Cloudscape's gen-AI gradient (from bedrock-compare) */
+.title-grad {
+  display: inline-block;
+  background: linear-gradient(90deg, #0073e6 0%, #4d6bff 35%, #7a5cff 65%, #8a1fff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+body.awsui-dark-mode .title-grad {
+  background-image: linear-gradient(90deg, #0099ff 0%, #5c7fff 35%, #8575ff 65%, #962eff 100%);
+}
+
+@media (forced-colors: active) {
+  .title-grad {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
+/* Toggle buttons — blue selected state (matching bedrock-compare) */
+.toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toggle-row > button[data-selected="true"],
+.toggle-row > button[data-selected="true"]:hover {
+  background: #295eff !important;
+  border-color: #295eff !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+body.awsui-dark-mode .toggle-row > button[data-selected="true"],
+body.awsui-dark-mode .toggle-row > button[data-selected="true"]:hover {
+  background: #7598ff !important;
+  border-color: #7598ff !important;
+  color: #10131c !important;
+}
+
+.toggle-row-segmented {
+  gap: 0;
+  flex-wrap: nowrap;
+  display: inline-flex;
+  border: 1px solid #b6bec9;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.toggle-row-segmented > button {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #0f1b2d !important;
+  font-weight: 500 !important;
+}
+
+.toggle-row-segmented > button:not(:first-child) {
+  border-left: 1px solid #b6bec9 !important;
+}
+
+body.awsui-dark-mode .toggle-row-segmented {
+  border-color: #6f6b63;
+  background: #262420;
+}
+
+body.awsui-dark-mode .toggle-row-segmented > button {
+  color: #eeedeb !important;
+}
+
+body.awsui-dark-mode .toggle-row-segmented > button:not(:first-child) {
+  border-left-color: #6f6b63 !important;
+}
+
+.toggle-row-segmented > button[data-selected="true"],
+.toggle-row-segmented > button[data-selected="true"]:hover {
+  border-top: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Countdown readout */
+.countdown-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+}
+
+.countdown-val {
+  font-family: "Ember Modern Text UI", "Freesentation", monospace;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  color: #295eff;
+}
+
+body.awsui-dark-mode .countdown-val {
+  color: #7598ff;
+}
+
+.countdown-val.is-live {
+  color: #db0000;
+}
+
+body.awsui-dark-mode .countdown-val.is-live {
+  color: #ff7a7a;
+}
+
+@media (max-width: 720px) {
+  .countdown-box {
+    align-items: flex-start;
+  }
+  .countdown-val {
+    font-size: 24px;
+  }
+}
+
+/* Highlighted active/next keynote card indicator */
+.keynote-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.session-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.session-code-chip {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #295eff;
+  background: #f5f7ff;
+  box-shadow: inset 0 0 0 1px #295eff;
+}
+
+body.awsui-dark-mode .session-code-chip {
+  color: #94afff;
+  background: rgba(92, 127, 255, 0.2);
+  box-shadow: inset 0 0 0 1px #5c7fff;
+}
+
+.filter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.filter-search {
+  min-width: 220px;
+  flex: 0 1 280px;
+}
+
+/* Footer */
+.page-foot {
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #e3e1de;
+}
+
+body.awsui-dark-mode .page-foot {
+  border-top-color: #2f2d28;
+}
+
+.foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
