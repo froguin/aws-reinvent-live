@@ -10,15 +10,19 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://reinvent.awskr.net/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/styles.css?v=20261201">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fonts.css?v=20261201b">
+  <link rel="stylesheet" href="/styles.css?v=20261201b">
 </head>
 <body>
-  <div class="shell">
-    <header class="topbar">
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
-        <span class="badge-aws">AWS re:Invent 2026</span>
-        <h1>키노트 &amp; 주요 라이브 일정</h1>
-        <p class="subtitle">Nov 30 – Dec 4, 2026 · Las Vegas &amp; Live from re:Invent (무료 스트리밍)</p>
+        <span class="brand-logo">AWS</span>
+        <span class="brand-name">re:Invent 2026</span>
       </div>
       <div class="clocks">
         <div class="clock-card">
@@ -29,9 +33,17 @@
           <span class="clock-label">현지 시간 (PT)</span>
           <strong id="clock-pt" class="clock-val">--:--:--</strong>
         </div>
-        <button id="tz-toggle" class="btn btn-ghost" type="button">표시 기준: KST</button>
+        <button id="tz-toggle" class="btn btn-ghost btn-sm" type="button">표시 기준: KST</button>
       </div>
-    </header>
+    </div>
+  </header>
+
+  <div class="shell">
+    <div class="page-head">
+      <div class="crumbs">re:Invent 2026 &rsaquo; 라이브 일정</div>
+      <h1>키노트 &amp; 주요 라이브 일정</h1>
+      <p class="subtitle">Nov 30 – Dec 4, 2026 · Las Vegas &amp; Live from re:Invent (무료 스트리밍)</p>
+    </div>
 
     <section id="hero-banner" class="hero" aria-live="polite">
       <div class="hero-main">

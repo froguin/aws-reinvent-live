@@ -1,16 +1,65 @@
+/* AWS Console / Cloudscape 스타일. 라이트·다크는 OS 설정을 따른다. */
 :root {
-  --bg: #0b1020;
-  --surface: #131b31;
-  --surface-2: #192340;
-  --border: #263459;
-  --text: #eef3ff;
-  --muted: #98a7c7;
-  --accent: #ff9900;
-  --accent-soft: rgba(255, 153, 0, 0.16);
-  --cyan: #38bdf8;
-  --green: #22c55e;
-  --red: #ef4444;
-  --yellow: #eab308;
+  color-scheme: light dark;
+  --font: "Ember Modern Text UI", "Freesentation", "Noto Sans KR", "Helvetica Neue", Roboto, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #f6f6f9;
+  --surface: #ffffff;
+  --surface-2: #f3f3f7;
+  --border: #c6c6cd;
+  --border-soft: #e9ebed;
+  --text: #0f141a;
+  --muted: #424650;
+  --subtle: #656871;
+  --link: #006ce0;
+  --primary: #006ce0;
+  --primary-hover: #0050b8;
+  --primary-text: #ffffff;
+  --nav-bg: #0f141a;
+  --nav-text: #ffffff;
+  --nav-muted: #b4b4bb;
+  --orange: #ff9900;
+  --info-bg: #f0fbff;
+  --info-border: #006ce0;
+  --ok: #037f0c;
+  --ok-bg: #effff1;
+  --danger: #d91515;
+  --danger-bg: #fff7f7;
+  --warn: #855900;
+  --warn-bg: #fffce9;
+  --done: #656871;
+  --focus: #006ce0;
+  --shadow: 0 1px 1px 0 rgba(0, 28, 36, 0.3), 1px 1px 1px 0 rgba(0, 28, 36, 0.15), -1px 1px 1px 0 rgba(0, 28, 36, 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f141a;
+    --surface: #161d26;
+    --surface-2: #232b37;
+    --border: #5f6b7a;
+    --border-soft: #333e4d;
+    --text: #dedee3;
+    --muted: #b4b4bb;
+    --subtle: #8c8c94;
+    --link: #42b4ff;
+    --primary: #42b4ff;
+    --primary-hover: #75cfff;
+    --primary-text: #0f141a;
+    --nav-bg: #0b0e12;
+    --info-bg: #0a1d2e;
+    --info-border: #42b4ff;
+    --ok: #2bb534;
+    --ok-bg: #0a1f0c;
+    --danger: #ff7a7a;
+    --danger-bg: #2a1212;
+    --warn: #ffd869;
+    --warn-bg: #2a2410;
+    --done: #8c8c94;
+    --focus: #42b4ff;
+    --shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.6);
+  }
 }
 
 * {
@@ -19,52 +68,133 @@
 
 body {
   margin: 0;
-  background: radial-gradient(circle at top right, #18254a 0%, var(--bg) 55%);
+  background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
-  line-height: 1.55;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 20px;
   min-height: 100vh;
 }
 
+a {
+  color: var(--link);
+}
+
 code {
-  background: rgba(255, 255, 255, 0.08);
-  padding: 2px 6px;
-  border-radius: 5px;
-  font-size: 0.88em;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
 }
 
-.shell {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 24px 18px 48px;
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
+/* 상단 글로벌 내비게이션 */
 .topbar {
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  border-bottom: 1px solid #232b37;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 22px;
+  gap: 10px 20px;
 }
 
-.badge-aws {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 12px;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: baseline;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--nav-text);
+  line-height: 1;
+}
+
+.brand-name {
+  padding-left: 12px;
+  border-left: 1px solid #424650;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.clocks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.clock-card {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.clock-label {
+  font-size: 12px;
+  color: var(--nav-muted);
+}
+
+.clock-val {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.topbar .btn-ghost {
+  background: transparent;
+  color: var(--nav-text);
+  border-color: #8c8c94;
+}
+
+.topbar .btn-ghost:hover {
+  background: #232b37;
+  border-color: var(--nav-text);
+}
+
+/* 페이지 */
+.shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 20px 48px;
+}
+
+.page-head {
+  margin-bottom: 20px;
+}
+
+.crumbs {
+  font-size: 12px;
+  color: var(--subtle);
   margin-bottom: 8px;
 }
 
 h1 {
   margin: 0 0 4px;
   font-size: 28px;
-  letter-spacing: -0.02em;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .subtitle {
@@ -73,94 +203,85 @@ h1 {
   font-size: 14px;
 }
 
-.clocks {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.clock-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 8px 14px;
-  min-width: 148px;
-}
-
-.clock-label {
-  display: block;
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.clock-val {
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
-}
-
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 9px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  font-size: 13px;
-  font-weight: 600;
+  min-height: 32px;
+  padding: 4px 20px;
+  border-radius: 20px;
+  border: 2px solid transparent;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-  border-color: var(--accent);
+  background: transparent;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: #111827;
-  border-color: var(--accent);
+  background: var(--primary);
+  color: var(--primary-text);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 
 .btn-ghost {
-  background: var(--surface);
-  color: var(--text);
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-2);
+  color: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 
 .btn-sm {
-  padding: 5px 10px;
-  font-size: 12px;
-  border-radius: 8px;
+  min-height: 28px;
+  padding: 2px 14px;
+  font-size: 13px;
 }
 
+/* 현재/다음 키노트 배너 (Cloudscape alert 스타일) */
 .hero {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  background: linear-gradient(135deg, rgba(255, 153, 0, 0.12), rgba(56, 189, 248, 0.08)), var(--surface);
-  border: 1px solid rgba(255, 153, 0, 0.35);
-  border-radius: 18px;
-  padding: 22px 24px;
-  margin-bottom: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-left: 6px solid var(--info-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 20px 24px;
+  margin-bottom: 24px;
 }
 
 .hero-main {
   flex: 1 1 420px;
+  min-width: 0;
 }
 
 .hero-main h2 {
   margin: 8px 0 6px;
-  font-size: 24px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
 }
 
 .hero-meta {
-  margin: 0 0 6px;
-  color: var(--cyan);
+  margin: 0 0 4px;
+  color: var(--link);
   font-size: 14px;
   font-weight: 600;
 }
@@ -179,57 +300,73 @@ h1 {
 }
 
 .countdown {
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-size: 34px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
-  color: var(--accent);
+  color: var(--text);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  justify-content: flex-end;
 }
 
+/* 상태 표시 (Cloudscape status indicator 스타일) */
 .pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  line-height: 18px;
+  border: 1px solid transparent;
+}
+
+.pill::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .pill-live {
-  background: rgba(239, 68, 68, 0.2);
-  color: #fca5a5;
-  border: 1px solid rgba(239, 68, 68, 0.5);
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger);
 }
 
 .pill-preshow {
-  background: rgba(234, 179, 8, 0.2);
-  color: #fde047;
-  border: 1px solid rgba(234, 179, 8, 0.5);
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: var(--warn);
 }
 
 .pill-upcoming {
-  background: rgba(56, 189, 248, 0.18);
-  color: #7dd3fc;
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: var(--info-bg);
+  color: var(--link);
+  border-color: var(--info-border);
 }
 
 .pill-done {
-  background: rgba(148, 163, 184, 0.16);
-  color: #cbd5e1;
-  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: var(--surface-2);
+  color: var(--done);
+  border-color: var(--border-soft);
 }
 
+/* 섹션 = Cloudscape container */
 .section {
-  margin-bottom: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
 }
 
 .section-head {
@@ -237,30 +374,42 @@ h1 {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 8px 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .section-head h2 {
   margin: 0;
   font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
 }
 
 .hint {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--subtle);
+}
+
+.keynote-grid,
+.session-grid {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
 }
 
 .keynote-grid {
-  display: grid;
   grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 14px;
+}
+
+.session-grid {
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
 }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 8px;
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
@@ -268,12 +417,13 @@ h1 {
 }
 
 .card.is-live {
-  border-color: var(--red);
-  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35);
+  border-color: var(--danger);
+  box-shadow: 0 0 0 1px var(--danger);
 }
 
 .card.is-next {
-  border-color: var(--accent);
+  border-color: var(--info-border);
+  box-shadow: 0 0 0 1px var(--info-border);
 }
 
 .card-top {
@@ -285,24 +435,26 @@ h1 {
 
 .card-title {
   margin: 0;
-  font-size: 17px;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
 }
 
 .card-time {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--cyan);
+  color: var(--link);
 }
 
 .card-subtime {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--subtle);
 }
 
 .card-desc {
   margin: 2px 0;
-  font-size: 13px;
-  color: #dbe4fa;
+  font-size: 14px;
+  color: var(--text);
 }
 
 .card-speakers {
@@ -318,6 +470,7 @@ h1 {
   gap: 8px;
 }
 
+/* 트랙 필터 (Cloudscape segmented/chip 스타일) */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -326,57 +479,64 @@ h1 {
 
 .chip {
   background: var(--surface);
-  color: var(--muted);
+  color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 12px;
+  border-radius: 16px;
+  padding: 3px 14px;
+  font-family: var(--font);
+  font-size: 13px;
   font-weight: 600;
+  line-height: 20px;
   cursor: pointer;
 }
 
-.chip.is-active {
-  background: var(--accent-soft);
-  color: var(--accent);
-  border-color: var(--accent);
+.chip:hover {
+  background: var(--surface-2);
 }
 
-.session-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 12px;
+.chip.is-active {
+  background: var(--primary);
+  color: var(--primary-text);
+  border-color: var(--primary);
 }
 
 .session-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--mono);
   font-size: 12px;
   font-weight: 700;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 2px 8px;
-  border-radius: 6px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  padding: 1px 8px;
+  border-radius: 4px;
 }
 
 .star-btn {
   background: transparent;
   border: 1px solid var(--border);
   color: var(--muted);
-  border-radius: 8px;
-  padding: 3px 9px;
+  border-radius: 16px;
+  padding: 2px 10px;
+  font-family: var(--font);
   font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
 }
 
+.star-btn:hover {
+  background: var(--surface-2);
+}
+
 .star-btn.is-starred {
-  border-color: var(--yellow);
-  color: var(--yellow);
-  background: rgba(234, 179, 8, 0.14);
+  border-color: var(--warn);
+  color: var(--warn);
+  background: var(--warn-bg);
 }
 
 .footer {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
+  margin-top: 8px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border-soft);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -388,11 +548,11 @@ h1 {
 
 .footer-links {
   display: flex;
-  gap: 14px;
+  gap: 16px;
 }
 
 .footer-links a {
-  color: var(--cyan);
+  color: var(--link);
   text-decoration: none;
 }
 
@@ -404,7 +564,19 @@ h1 {
   .hero-side {
     align-items: flex-start;
   }
+  .hero-actions {
+    justify-content: flex-start;
+  }
   .countdown {
-    font-size: 26px;
+    font-size: 28px;
+  }
+  .brand-name {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
   }
 }
