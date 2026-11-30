@@ -1,0 +1,29 @@
+name: Site infra
+
+# Deploys this site's CloudFront FREE flat-rate plan / WAF / S3 / OIDC deploy role stack
+# when infra/site/params.env changes on main. Shared template lives in froguin/aws-whats-new-korean.
+# Needs repository variable AWS_INFRA_ROLE_ARN (from awskr-infra-bootstrap).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'infra/site/params.env'
+      - '.github/workflows/infra.yml'
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Create the change set only, do not execute it
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  infra:
+    uses: froguin/aws-whats-new-korean/.github/workflows/deploy-site-infra.yml@main
+    with:
+      params_file: infra/site/params.env
+      preview: ${{ github.event_name == 'workflow_dispatch' && inputs.preview }}
