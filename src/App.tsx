@@ -343,7 +343,7 @@ export default function App() {
                     >
                       {featured && hasYoutubeVideo(featured) ? "YouTube 영상" : "YouTube 라이브"}
                     </Button>
-                    {featured && (
+                    {featured && featuredState === "upcoming" && (
                       <Button iconName="calendar" onClick={() => downloadICS(featured)}>
                         캘린더 (.ics)
                       </Button>
@@ -456,9 +456,12 @@ export default function App() {
                                   요약 보기
                                 </Button>
                               )}
-                              <Button iconName="calendar" onClick={() => downloadICS(ev)}>
-                                .ics
-                              </Button>
+                              {/* 캘린더 저장은 시작 전(프리쇼 이전)까지만 의미가 있다 */}
+                              {st === "upcoming" && (
+                                <Button iconName="calendar" onClick={() => downloadICS(ev)}>
+                                  .ics
+                                </Button>
+                              )}
                             </>
                           )}
                         </SpaceBetween>
