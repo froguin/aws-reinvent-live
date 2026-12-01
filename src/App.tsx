@@ -26,6 +26,7 @@ import {
   keynoteYoutubeUrl,
   hasYoutubeVideo,
   keynoteSummaryUrl,
+  keynoteLiveUrl,
   SUMMARY_COLLECTION_URL,
   sessionCatalogUrl,
   keynoteState,
@@ -326,7 +327,13 @@ export default function App() {
                       : "ARCHIVE"}
                   </div>
                   <SpaceBetween direction="horizontal" size="xs">
-                    <Button variant="primary" href={LIVE_URL} target="_blank" iconName="external" iconAlign="right">
+                    <Button
+                      variant="primary"
+                      href={featured ? keynoteLiveUrl(featured) : LIVE_URL}
+                      target="_blank"
+                      iconName="external"
+                      iconAlign="right"
+                    >
                       {featured ? "라이브 시청 열기" : "온디맨드 포털"}
                     </Button>
                     <Button
@@ -418,7 +425,7 @@ export default function App() {
                         <SpaceBetween direction="horizontal" size="xs">
                           <Button
                             variant={st === "live" || st === "preshow" ? "primary" : "normal"}
-                            href={LIVE_URL}
+                            href={keynoteLiveUrl(ev)}
                             target="_blank"
                             iconName="external"
                             iconAlign="right"
@@ -433,14 +440,28 @@ export default function App() {
                           >
                             YouTube
                           </Button>
-                          {keynoteSummaryUrl(ev) && (
-                            <Button href={keynoteSummaryUrl(ev)} target="_blank" iconName="external" iconAlign="right">
-                              요약 보기
+                          {st === "done" ? (
+                            // 지난 키노트는 캘린더 저장 대신 Readray 요약(digest)으로 연결한다. 요약 주소가 아직 없으면 컬렉션으로 보낸다.
+                            <Button
+                              href={keynoteSummaryUrl(ev) ?? SUMMARY_COLLECTION_URL}
+                              target="_blank"
+                              iconName="external"
+                              iconAlign="right"
+                            >
+                              {keynoteSummaryUrl(ev) ? "요약 보기" : "요약 모음"}
                             </Button>
+                          ) : (
+                            <>
+                              {keynoteSummaryUrl(ev) && (
+                                <Button href={keynoteSummaryUrl(ev)} target="_blank" iconName="external" iconAlign="right">
+                                  요약 보기
+                                </Button>
+                              )}
+                              <Button iconName="calendar" onClick={() => downloadICS(ev)}>
+                                .ics
+                              </Button>
+                            </>
                           )}
-                          <Button iconName="calendar" onClick={() => downloadICS(ev)}>
-                            .ics
-                          </Button>
                         </SpaceBetween>
                       );
                     },
