@@ -444,30 +444,17 @@ export default function App() {
                           <Button href={keynoteYoutubeUrl(ev, st)} target="_blank" iconName="external" iconAlign="right">
                             YouTube
                           </Button>
-                          {st === "done" ? (
-                            // 지난 키노트는 캘린더 저장 대신 Readray 요약(digest)으로 연결한다. 요약 주소가 아직 없으면 컬렉션으로 보낸다.
-                            <Button
-                              href={keynoteSummaryUrl(ev) ?? SUMMARY_COLLECTION_URL}
-                              target="_blank"
-                              iconName="external"
-                              iconAlign="right"
-                            >
+                          {/* 요약 버튼은 이 키노트의 Readray 요약(digest)이 확인된 경우에만 보여준다 */}
+                          {keynoteSummaryUrl(ev) && (
+                            <Button href={keynoteSummaryUrl(ev)} target="_blank" iconName="external" iconAlign="right">
                               요약
                             </Button>
-                          ) : (
-                            <>
-                              {keynoteSummaryUrl(ev) && (
-                                <Button href={keynoteSummaryUrl(ev)} target="_blank" iconName="external" iconAlign="right">
-                                  요약
-                                </Button>
-                              )}
-                              {/* 캘린더 저장은 시작 전(프리쇼 이전)까지만 의미가 있다 */}
-                              {st === "upcoming" && (
-                                <Button iconName="calendar" onClick={() => downloadICS(ev)}>
-                                  .ics
-                                </Button>
-                              )}
-                            </>
+                          )}
+                          {/* 캘린더 저장은 시작 전(프리쇼 이전)까지만 의미가 있다 */}
+                          {st === "upcoming" && (
+                            <Button iconName="calendar" onClick={() => downloadICS(ev)}>
+                              .ics
+                            </Button>
                           )}
                         </div>
                       );
