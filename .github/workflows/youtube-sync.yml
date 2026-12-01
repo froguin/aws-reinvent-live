@@ -59,6 +59,6 @@ jobs:
             echo
             echo "$NEW"
             echo
-            echo 'Readray에서 요약을 만든 뒤 주소를 `src/summaries.json`에 `"키노트-id": "https://readray.ai/..."` 형식으로 넣으면 카드에 "요약 보기" 버튼이 나옵니다. 컬렉션: https://readray.ai/collections/177777?s=1'
+            echo 'Live from re:Invent 포털의 영상 주소는 `src/links.json`에, Readray에서 요약을 만든 뒤 주소를 `src/summaries.json`에 `"키노트-id": "https://readray.ai/..."` 형식으로 넣으면 카드에 "요약 보기" 버튼이 나옵니다. 컬렉션: https://readray.ai/collections/177777?s=1'
           } > "$RUNNER_TEMP/issue-body.md"
           gh issue create --title "키노트 YouTube 영상이 확인됐습니다" --body-file "$RUNNER_TEMP/issue-body.md"

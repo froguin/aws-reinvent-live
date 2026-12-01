@@ -11,6 +11,9 @@ AWS re:Invent 2026(Nov 30 – Dec 4, 2026) 5대 공식 키노트와 주요 라�
 
 ## 데이터 갱신
 
+- 키노트별 라이브/다시보기 포털 주소: `src/links.json`에 `{ "ceo-keynote": { "live": "https://livefromreinvent.virtual.awsevents.com/media/..." } }`로 넣습니다(포털 주소만 허용, 없으면 포털 첫 화면). 포털 영상 주소는 로그인 뒤에만 볼 수 있어 자동으로 찾지 못합니다.
+- Readray 요약을 특정 노트로 연결하려면 `src/summaries.json`에 `https://readray.ai/digest/<세션>/<노트>` 주소를 직접 넣습니다. 자동 동기화는 이런 구체적인 주소를 덮어쓰지 않습니다.
+
 - 키노트 요약 링크: Readray 공개 컬렉션의 요약(digest)을 `scripts/sync-summaries.mjs`가 YouTube 영상 ID로 키노트와 맞춰 `src/summaries.json`에 저장합니다(15분마다 자동, 행사 후 중단). 지난 키노트 카드에는 `.ics` 대신 이 요약 링크가 나오고, 요약이 아직 없으면 컬렉션으로 연결됩니다. 직접 넣을 수도 있습니다(`readray.ai` 주소만 허용). Readray는 공개 API 문서가 없어 컬렉션 페이지가 쓰는 조회 주소를 읽으므로 형식이 바뀌면 동기화가 실패할 수 있습니다.
 
 - 세션 카탈로그: `node scripts/sync-catalog.mjs` — 공식 카탈로그(catalog.awsevents.com)의 라이브 중계(Simulcast·Mainstage) 세션을 `src/catalog.json`에 저장합니다. 키노트는 `src/data.ts`의 `KEYNOTES`에서 따로 관리합니다.

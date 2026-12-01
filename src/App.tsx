@@ -26,6 +26,7 @@ import {
   keynoteYoutubeUrl,
   hasYoutubeVideo,
   keynoteSummaryUrl,
+  keynoteLiveUrl,
   SUMMARY_COLLECTION_URL,
   sessionCatalogUrl,
   keynoteState,
@@ -326,7 +327,13 @@ export default function App() {
                       : "ARCHIVE"}
                   </div>
                   <SpaceBetween direction="horizontal" size="xs">
-                    <Button variant="primary" href={LIVE_URL} target="_blank" iconName="external" iconAlign="right">
+                    <Button
+                      variant="primary"
+                      href={featured ? keynoteLiveUrl(featured) : LIVE_URL}
+                      target="_blank"
+                      iconName="external"
+                      iconAlign="right"
+                    >
                       {featured ? "라이브 시청 열기" : "온디맨드 포털"}
                     </Button>
                     <Button
@@ -418,7 +425,7 @@ export default function App() {
                         <SpaceBetween direction="horizontal" size="xs">
                           <Button
                             variant={st === "live" || st === "preshow" ? "primary" : "normal"}
-                            href={LIVE_URL}
+                            href={keynoteLiveUrl(ev)}
                             target="_blank"
                             iconName="external"
                             iconAlign="right"

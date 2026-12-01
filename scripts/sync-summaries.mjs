@@ -29,7 +29,11 @@ for (const s of data.sessions) {
   if (s.deletedAt || s.sessionData?.shareType !== "public") continue; // 공개된 digest만
   const videoId = s.resources?.find((r) => r.sourceId)?.sourceId;
   const key = videoToKeynote[videoId];
-  if (key && Number.isSafeInteger(s.sid)) found[key] = `https://readray.ai/digest/${s.sid}`;
+  if (!key || !Number.isSafeInteger(s.sid)) continue;
+  const url = `https://readray.ai/digest/${s.sid}`;
+  // 노트까지 가리키는 더 구체적인 주소(/digest/<sid>/<noteId>)를 직접 넣어 둔 경우 덮어쓰지 않는다.
+  if (current[key]?.startsWith(`${url}/`) || current[key] === url) continue;
+  found[key] = url;
 }
 const next = { ...current, ...found };
 writeFileSync(OUT, JSON.stringify(next, null, 2) + "\n");
