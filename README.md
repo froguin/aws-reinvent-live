@@ -12,4 +12,4 @@ AWS re:Invent 2026(Nov 30 – Dec 4, 2026) 5대 공식 키노트와 주요 라�
 ## 데이터 갱신
 
 - 세션 카탈로그: `node scripts/sync-catalog.mjs` — 공식 카탈로그(catalog.awsevents.com)의 라이브 중계(Simulcast·Mainstage) 세션을 `src/catalog.json`에 저장합니다. 키노트는 `src/data.ts`의 `KEYNOTES`에서 따로 관리합니다.
-- 키노트 YouTube 영상: `node scripts/sync-youtube.mjs` — AWS Events 채널의 스트림 목록에서 키노트 영상 ID를 찾아 `src/youtube.json`에 저장합니다. ID가 있으면 해당 영상으로 바로 연결하고, 없으면 방송 중에는 채널 `/live`(현재 라이브로 바로 이동), 그 외에는 채널 스트림 목록으로 연결합니다.
+- 키노트 YouTube 영상: `node scripts/sync-youtube.mjs` — Amazon Web Services·AWS Events 채널의 스트림 목록에서 키노트 영상 ID를 찾아 `src/youtube.json`에 저장합니다. ID가 있으면 해당 영상으로 바로 연결하고, 없으면 방송 중에는 Amazon Web Services 채널 `/live`(현재 라이브로 바로 이동), 그 외에는 채널 스트림 목록으로 연결합니다.

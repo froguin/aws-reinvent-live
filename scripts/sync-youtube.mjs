@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// AWS Events YouTube 채널의 라이브·예정 스트림 목록에서 키노트 영상 ID를 찾아 src/youtube.json에 저장한다.
+// AWS YouTube 채널(Amazon Web Services, AWS Events)의 라이브·예정 스트림 목록에서 키노트 영상 ID를 찾아 src/youtube.json에 저장한다.
 // 영상이 아직 올라오지 않았으면 해당 키노트는 비워 두고, 사이트는 채널 /live 주소로 대체한다.
 //
 //   node scripts/sync-youtube.mjs
@@ -10,7 +10,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const OUT = fileURLToPath(new URL("../src/youtube.json", import.meta.url));
-const CHANNEL = "https://www.youtube.com/@AWSEventsChannel";
+// 키노트는 'Amazon Web Services' 채널에서 중계된다(Developer Keynote 확인). AWS Events 채널도 함께 본다.
+const CHANNELS = ["https://www.youtube.com/@amazonwebservices", "https://www.youtube.com/@AWSEventsChannel"];
 // 키노트 id는 src/data.ts의 KEYNOTES와 같다.
 const ID_RE = /^[\w-]{11}$/;
 const MATCH = {
@@ -21,8 +22,8 @@ const MATCH = {
   "tech-innovations-keynote": [/technology innovations|tech(nical)? innovations|matt wood/i],
 };
 
-async function page(path) {
-  const res = await fetch(`${CHANNEL}/${path}?hl=en&gl=US`, {
+async function page(channel, path) {
+  const res = await fetch(`${channel}/${path}?hl=en&gl=US`, {
     headers: { "User-Agent": "Mozilla/5.0", "Accept-Language": "en-US,en;q=0.9" },
   });
   if (!res.ok) throw new Error(`YouTube ${path} ${res.status}`);
@@ -64,10 +65,10 @@ try {
 }
 const found = {};
 let failed = 0;
-for (const path of ["streams", "live"]) {
+for (const [channel, path] of CHANNELS.flatMap((c) => ["streams", "live"].map((p) => [c, p]))) {
   try {
     const seen = new Set();
-    for (const v of videos(await page(path))) {
+    for (const v of videos(await page(channel, path))) {
       if (seen.has(v.id)) continue;
       seen.add(v.id);
       if (!ID_RE.test(v.id) || !/keynote/i.test(v.title) || !/2026/.test(v.title)) continue;
@@ -76,10 +77,10 @@ for (const path of ["streams", "live"]) {
     }
   } catch (e) {
     failed++;
-    console.warn(`skip ${path}: ${e.message}`);
+    console.warn(`skip ${channel}/${path}: ${e.message}`);
   }
 }
-if (failed === 2) process.exitCode = 1; // 두 페이지 모두 읽지 못함
+if (failed === CHANNELS.length * 2) process.exitCode = 1; // 모든 페이지를 읽지 못함
 // 잘못 저장된 ID는 src/youtube.json에서 직접 지운다.
 const next = { ...current, ...found };
 writeFileSync(OUT, JSON.stringify(next, null, 2) + "\n");
