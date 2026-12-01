@@ -2,6 +2,7 @@ import sessionData from "./sessions.json";
 import youtubeIds from "./youtube.json";
 import summaryUrls from "./summaries.json";
 import directLinks from "./links.json";
+import sessionYoutubeIds from "./session-youtube.json";
 
 export const LIVE_URL = "https://livefromreinvent.virtual.awsevents.com";
 // 키노트는 Amazon Web Services 채널에서 중계된다(Developer Keynote 영상으로 확인).
@@ -135,6 +136,12 @@ export function keynoteSummaryUrl(ev: Keynote): string | undefined {
 export function keynoteLiveUrl(ev: Keynote): string {
   const url = (directLinks as Record<string, { live?: string }>)[ev.id]?.live;
   return url && /^https:\/\/livefromreinvent\.virtual\.awsevents\.com\//.test(url) ? url : LIVE_URL;
+}
+
+// 온라인 중계 세션의 YouTube 영상 주소. scripts/sync-session-youtube.mjs가 채우며, 없으면 undefined.
+export function sessionYoutubeUrl(code: string): string | undefined {
+  const id = (sessionYoutubeIds as Record<string, string>)[code];
+  return id && /^[\w-]{11}$/.test(id) ? `https://www.youtube.com/watch?v=${id}` : undefined;
 }
 
 export function hasYoutubeVideo(ev: Keynote): boolean {
