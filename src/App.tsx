@@ -31,6 +31,7 @@ import {
   keynoteState,
   sessionIsLive,
   sessionIsDone,
+  sessionYoutubeUrl,
   formatCountdown,
   downloadICS,
   type KeynoteState,
@@ -669,6 +670,7 @@ export default function App() {
                   {
                     id: "link",
                     content: (s) => (
+                      <div className="keynote-actions">
                       <Button
                         variant={sessionIsLive(s, nowMs) ? "primary" : "normal"}
                         href={s.url}
@@ -682,6 +684,12 @@ export default function App() {
                             ? "포털에서 라이브 시청"
                             : "포털에서 보기"}
                       </Button>
+                      {sessionYoutubeUrl(s.code) && (
+                        <Button href={sessionYoutubeUrl(s.code)} target="_blank" iconName="external" iconAlign="right">
+                          YouTube
+                        </Button>
+                      )}
+                      </div>
                     ),
                   },
                 ],

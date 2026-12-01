@@ -31,14 +31,23 @@ jobs:
       - name: Look for keynote videos
         run: node scripts/sync-youtube.mjs --due-only
 
+      - name: Look for online session videos
+        # 행사 기간(2026-12-05 KST 전)에만 확인한다. 실패해도 키노트 갱신은 계속한다.
+        continue-on-error: true
+        run: |
+          if [ "$(TZ=Asia/Seoul date +%Y%m%d)" -ge 20261205 ]; then echo "행사 종료"; exit 0; fi
+          node scripts/sync-session-youtube.mjs
+
       - name: Commit and deploy if a video was found
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- src/youtube.json; then
+          if git diff --quiet -- src/youtube.json src/session-youtube.json; then
             echo "변경 없음"
             exit 0
           fi
+          KEYNOTE_CHANGED=1
+          git diff --quiet -- src/youtube.json && KEYNOTE_CHANGED=0
           # 새로 찾은 키노트 영상 목록(알림용)
           NEW=$(node -e '
             const { execSync } = require("node:child_process");
@@ -48,12 +57,13 @@ jobs:
           ')
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/youtube.json
-          git commit -m "chore: 키노트 YouTube 영상 ID 자동 갱신"
+          git add src/youtube.json src/session-youtube.json
+          git commit -m "chore: 키노트·세션 YouTube 영상 ID 자동 갱신"
           git push origin HEAD:main
           # GITHUB_TOKEN으로 push하면 다른 워크플로가 자동 실행되지 않으므로 배포를 직접 호출한다.
           gh workflow run deploy.yml --ref main
-          # Readray에 넣을 영상 주소를 이슈로 알린다.
+          # Readray에 넣을 키노트 영상 주소를 이슈로 알린다(세션 영상만 바뀌었으면 알리지 않음).
+          [ "$KEYNOTE_CHANGED" = "1" ] || exit 0
           {
             echo "새로 확인된 키노트 영상:"
             echo
