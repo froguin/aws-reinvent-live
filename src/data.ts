@@ -2,7 +2,8 @@ import catalogData from "./catalog.json";
 import youtubeIds from "./youtube.json";
 
 export const LIVE_URL = "https://livefromreinvent.virtual.awsevents.com";
-export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@AWSEventsChannel";
+// 키노트는 Amazon Web Services 채널에서 중계된다(Developer Keynote 영상으로 확인).
+export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@amazonwebservices";
 // 채널의 /live 주소는 방송 중이면 그 라이브 영상으로 바로 이동한다.
 export const YOUTUBE_LIVE_URL = `${YOUTUBE_CHANNEL_URL}/live`;
 export const YOUTUBE_STREAMS_URL = `${YOUTUBE_CHANNEL_URL}/streams`;
