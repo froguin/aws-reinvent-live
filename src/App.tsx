@@ -70,7 +70,12 @@ function loadStarred(): Set<string> {
 
 function StateIndicator({ state }: { state: KeynoteState }) {
   if (state === "live") {
-    return <StatusIndicator type="in-progress">LIVE 진행 중</StatusIndicator>;
+    return (
+      <span className="live-badge" role="status">
+        <span className="live-dot" aria-hidden="true" />
+        LIVE 진행 중
+      </span>
+    );
   }
   if (state === "preshow") {
     return <StatusIndicator type="pending">프리쇼 진행 중 (30분 전)</StatusIndicator>;
@@ -421,39 +426,28 @@ export default function App() {
                     content: (ev) => {
                       const st = keynoteState(ev, nowMs);
                       return (
-                        <SpaceBetween direction="horizontal" size="xs">
+                        <div className="keynote-actions">
+                          {/* 버튼 세 개가 한 줄에 들어가도록 외부 링크 아이콘은 생략한다(모두 새 탭으로 열림). */}
                           <Button
                             variant={st === "live" || st === "preshow" ? "primary" : "normal"}
                             href={keynoteLiveUrl(ev)}
                             target="_blank"
-                            iconName="external"
-                            iconAlign="right"
                           >
                             {st === "done" ? "다시 보기" : "라이브 시청"}
                           </Button>
-                          <Button
-                            href={keynoteYoutubeUrl(ev, st)}
-                            target="_blank"
-                            iconName="external"
-                            iconAlign="right"
-                          >
+                          <Button href={keynoteYoutubeUrl(ev, st)} target="_blank">
                             YouTube
                           </Button>
                           {st === "done" ? (
                             // 지난 키노트는 캘린더 저장 대신 Readray 요약(digest)으로 연결한다. 요약 주소가 아직 없으면 컬렉션으로 보낸다.
-                            <Button
-                              href={keynoteSummaryUrl(ev) ?? SUMMARY_COLLECTION_URL}
-                              target="_blank"
-                              iconName="external"
-                              iconAlign="right"
-                            >
-                              {keynoteSummaryUrl(ev) ? "요약 보기" : "요약 모음"}
+                            <Button href={keynoteSummaryUrl(ev) ?? SUMMARY_COLLECTION_URL} target="_blank">
+                              {keynoteSummaryUrl(ev) ? "Readray 요약" : "Readray 요약 모음"}
                             </Button>
                           ) : (
                             <>
                               {keynoteSummaryUrl(ev) && (
-                                <Button href={keynoteSummaryUrl(ev)} target="_blank" iconName="external" iconAlign="right">
-                                  요약 보기
+                                <Button href={keynoteSummaryUrl(ev)} target="_blank">
+                                  Readray 요약
                                 </Button>
                               )}
                               {/* 캘린더 저장은 시작 전(프리쇼 이전)까지만 의미가 있다 */}
@@ -464,7 +458,7 @@ export default function App() {
                               )}
                             </>
                           )}
-                        </SpaceBetween>
+                        </div>
                       );
                     },
                   },
