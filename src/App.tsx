@@ -692,7 +692,7 @@ export default function App() {
             <footer className="page-foot">
               <div className="foot-row">
                 <Box variant="small" color="text-body-secondary">
-                  AWS re:Invent 2026 라이브 일정표 · CloudFront FREE Flat-Rate Plan · Amazon Ember Modern &amp; Freesentation
+                  AWS re:Invent 2026 라이브 일정표 · 비공식 프로젝트이며 AWS와 무관합니다.
                 </Box>
                 <SpaceBetween direction="horizontal" size="m">
                   <Link href="https://reinvent.awsevents.com/" external variant="secondary" fontSize="body-s">
