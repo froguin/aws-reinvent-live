@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 
 concurrency:
   group: sync-youtube
@@ -38,6 +39,13 @@ jobs:
             echo "변경 없음"
             exit 0
           fi
+          # 새로 찾은 키노트 영상 목록(알림용)
+          NEW=$(node -e '
+            const { execSync } = require("node:child_process");
+            const old = JSON.parse(execSync("git show HEAD:src/youtube.json").toString());
+            const cur = JSON.parse(require("node:fs").readFileSync("src/youtube.json", "utf8"));
+            for (const [k, v] of Object.entries(cur)) if (old[k] !== v) console.log(`- ${k}: https://www.youtube.com/watch?v=${v}`);
+          ')
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/youtube.json
@@ -45,3 +53,9 @@ jobs:
           git push origin HEAD:main
           # GITHUB_TOKEN으로 push하면 다른 워크플로가 자동 실행되지 않으므로 배포를 직접 호출한다.
           gh workflow run deploy.yml --ref main
+          # Readray에 넣을 영상 주소를 이슈로 알린다.
+          gh issue create --title "키노트 YouTube 영상이 확인됐습니다" --body "새로 확인된 키노트 영상:
+
+          $NEW
+
+          Readray에서 요약을 만든 뒤 주소를 \`src/summaries.json\`에 \`\"키노트-id\": \"https://readray.ai/...\"\` 형식으로 넣으면 카드에 '요약 보기' 버튼이 나옵니다. 컬렉션: https://readray.ai/collections/177777?s=1"

@@ -25,6 +25,8 @@ import {
   kstDay,
   keynoteYoutubeUrl,
   hasYoutubeVideo,
+  keynoteSummaryUrl,
+  SUMMARY_COLLECTION_URL,
   sessionCatalogUrl,
   keynoteState,
   formatCountdown,
@@ -254,6 +256,9 @@ export default function App() {
                   <Button href={YOUTUBE_LIVE_URL} target="_blank" iconName="external" iconAlign="right">
                     YouTube 라이브
                   </Button>
+                  <Button href={SUMMARY_COLLECTION_URL} target="_blank" iconName="external" iconAlign="right">
+                    요약 모음
+                  </Button>
                 </SpaceBetween>
               }
             >
@@ -428,6 +433,11 @@ export default function App() {
                           >
                             YouTube
                           </Button>
+                          {keynoteSummaryUrl(ev) && (
+                            <Button href={keynoteSummaryUrl(ev)} target="_blank" iconName="external" iconAlign="right">
+                              요약 보기
+                            </Button>
+                          )}
                           <Button iconName="calendar" onClick={() => downloadICS(ev)}>
                             .ics
                           </Button>
