@@ -1,4 +1,4 @@
-import catalogData from "./catalog.json";
+import sessionData from "./sessions.json";
 import youtubeIds from "./youtube.json";
 import summaryUrls from "./summaries.json";
 import directLinks from "./links.json";
@@ -9,7 +9,6 @@ export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@amazonwebservices";
 // 채널의 /live 주소는 방송 중이면 그 라이브 영상으로 바로 이동한다.
 export const YOUTUBE_LIVE_URL = `${YOUTUBE_CHANNEL_URL}/live`;
 export const YOUTUBE_STREAMS_URL = `${YOUTUBE_CHANNEL_URL}/streams`;
-export const CATALOG_URL = "https://catalog.awsevents.com/widget/awsevents/reinvent2026/1789077166970001KExa";
 
 export type KeynoteState = "live" | "preshow" | "upcoming" | "done";
 
@@ -34,6 +33,7 @@ export interface Session {
   end: string;
   speakers: string[];
   abstract: string;
+  url: string; // Live from re:Invent 포털의 세션 영상(media) 주소
 }
 
 export const KEYNOTES: Keynote[] = [
@@ -91,8 +91,9 @@ export const KEYNOTES: Keynote[] = [
   },
 ];
 
-// scripts/sync-catalog.mjs가 공식 카탈로그에서 받아 둔 라이브 중계(Simulcast·Mainstage) 세션.
-export const SESSIONS: Session[] = (catalogData as { sessions: Session[] }).sessions;
+// Live from re:Invent 포털 아젠다(온라인 중계 세션)에서 모은 목록. 키노트는 KEYNOTES에서 따로 관리한다.
+// code는 포털 영상 ID(예: 1_fyd70xur)다. 갱신 방법은 README 참고.
+export const SESSIONS: Session[] = (sessionData as { sessions: Session[] }).sessions;
 
 export const TOPICS: string[] = Array.from(new Set(SESSIONS.map((s) => s.topic))).sort((a, b) => {
   const ca = SESSIONS.filter((s) => s.topic === a).length;
@@ -112,15 +113,6 @@ export const KST_DAYS: { key: string; label: string }[] = Array.from(
     const wd = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", weekday: "short" }).format(d);
     return { key, label: `${key.slice(5).replace("-", "/")} (${wd})` };
   });
-
-// Live from re:Invent 포털에서 세션 제목으로 검색. 온라인으로 중계·다시보기되는 세션이면 결과에 나온다.
-export function portalSearchUrl(title: string): string {
-  return `${LIVE_URL}/search?keyword=${encodeURIComponent(title)}`;
-}
-
-export function sessionCatalogUrl(code: string): string {
-  return `${CATALOG_URL}?search=${encodeURIComponent(code)}`;
-}
 
 // 키노트 YouTube 주소. scripts/sync-youtube.mjs가 찾은 영상 ID가 있으면 그 영상으로 바로 연결하고,
 // 없으면 방송 중일 때는 채널 /live(현재 라이브로 바로 이동), 그 외에는 채널 스트림 목록으로 연결한다.

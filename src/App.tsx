@@ -28,8 +28,6 @@ import {
   keynoteSummaryUrl,
   keynoteLiveUrl,
   SUMMARY_COLLECTION_URL,
-  sessionCatalogUrl,
-  portalSearchUrl,
   keynoteState,
   formatCountdown,
   downloadICS,
@@ -471,16 +469,16 @@ export default function App() {
               }}
             />
 
-            {/* Live-streamed sessions from the official catalog */}
+            {/* Online sessions from the Live from re:Invent agenda */}
             <Cards
               header={
                 <SpaceBetween size="s">
                   <Header
                     variant="h2"
                     counter={`(${filteredSessions.length}/${SESSIONS.length})`}
-                    description="공식 카탈로그의 Live from re:Invent 중계 세션(Simulcast·Mainstage)입니다. 시간은 위 표시 기준(KST/PT)을 따릅니다."
+                    description="Live from re:Invent 포털 아젠다의 온라인 중계 세션입니다. 각 카드에서 포털 영상으로 바로 이동합니다. 시간은 위 표시 기준(KST/PT)을 따릅니다."
                   >
-                    라이브 중계 세션 카탈로그
+                    온라인 중계 세션
                   </Header>
                   <div className="filter-toolbar">
                     <NavigableGroup
@@ -547,7 +545,7 @@ export default function App() {
                             setQuery(detail.value);
                             setPage(1);
                           }}
-                          placeholder="세션 코드·제목·연사 검색 (예: AgentCore, EKS)"
+                          placeholder="제목·연사·주제 검색 (예: AgentCore, Security)"
                           ariaLabel="세션 검색"
                         />
                       </SpaceBetween>
@@ -603,11 +601,11 @@ export default function App() {
                   return (
                     <SpaceBetween size="xxs">
                       <div className="session-card-top">
-                        <span className="session-code-chip">{s.code}</span>
+                        <span className="session-code-chip">{s.type}</span>
                         <Button
                           variant={isStar ? "primary" : "normal"}
                           onClick={() => toggleStar(s.code)}
-                          ariaLabel={isStar ? `${s.code} 관심 해제` : `${s.code} 관심 등록`}
+                          ariaLabel={isStar ? `${s.title} 관심 해제` : `${s.title} 관심 등록`}
                         >
                           {isStar ? "★ 관심" : "☆ 관심"}
                         </Button>
@@ -637,7 +635,6 @@ export default function App() {
                     content: (s) => (
                       <SpaceBetween direction="horizontal" size="xs">
                         <Badge color="blue">{s.topic}</Badge>
-                        <Badge color="grey">{s.type === "Mainstage" ? "Mainstage" : "Breakout"}</Badge>
                         {s.level && <Badge color="grey">{s.level}</Badge>}
                       </SpaceBetween>
                     ),
@@ -658,14 +655,9 @@ export default function App() {
                   {
                     id: "link",
                     content: (s) => (
-                      <SpaceBetween direction="horizontal" size="m">
-                        <Link href={portalSearchUrl(s.title)} external fontSize="body-s">
-                          포털에서 찾기
-                        </Link>
-                        <Link href={sessionCatalogUrl(s.code)} external fontSize="body-s">
-                          공식 카탈로그에서 보기
-                        </Link>
-                      </SpaceBetween>
+                      <Link href={s.url} external fontSize="body-s">
+                        {Date.parse(s.end) < nowMs ? "포털에서 다시 보기" : "포털에서 보기"}
+                      </Link>
                     ),
                   },
                 ],
