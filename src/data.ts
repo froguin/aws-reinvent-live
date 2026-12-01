@@ -3,6 +3,7 @@ import youtubeIds from "./youtube.json";
 import summaryUrls from "./summaries.json";
 import directLinks from "./links.json";
 import sessionYoutubeIds from "./session-youtube.json";
+import liveStatus from "./live-status.json";
 
 export const LIVE_URL = "https://livefromreinvent.virtual.awsevents.com";
 // 키노트는 Amazon Web Services 채널에서 중계된다(Developer Keynote 영상으로 확인).
@@ -167,7 +168,9 @@ export function sessionIsDone(s: { end: string }, nowMs: number): boolean {
 
 export function keynoteState(ev: Keynote, nowMs: number): KeynoteState {
   const startMs = Date.parse(ev.start);
-  const endMs = Date.parse(ev.end) + KEYNOTE_OVERRUN_MS;
+  // scripts/sync-live-status.mjs가 YouTube에서 실제 종료를 확인했으면 그 시각을, 아니면 예정 종료 + 여유 시간을 쓴다.
+  const endedAt = (liveStatus as Record<string, { endedAt?: string }>)[ev.id]?.endedAt;
+  const endMs = endedAt ? Date.parse(endedAt) : Date.parse(ev.end) + KEYNOTE_OVERRUN_MS;
   const preMs = startMs - 30 * 60 * 1000;
   if (nowMs >= startMs && nowMs <= endMs) return "live";
   if (nowMs >= preMs && nowMs < startMs) return "preshow";
