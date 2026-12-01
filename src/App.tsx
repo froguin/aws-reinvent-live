@@ -29,6 +29,8 @@ import {
   keynoteLiveUrl,
   SUMMARY_COLLECTION_URL,
   keynoteState,
+  sessionIsLive,
+  sessionIsDone,
   formatCountdown,
   downloadICS,
   type KeynoteState,
@@ -607,7 +609,7 @@ export default function App() {
                       <div className="session-card-top">
                         <span className="session-chip-row">
                           <span className="session-code-chip">{s.type}</span>
-                          {Date.parse(s.start) <= nowMs && nowMs <= Date.parse(s.end) && (
+                          {sessionIsLive(s, nowMs) && (
                             <span className="live-badge" role="status">
                               <span className="live-dot" aria-hidden="true" />
                               LIVE
@@ -668,13 +670,13 @@ export default function App() {
                     id: "link",
                     content: (s) => (
                       <Button
-                        variant={Date.parse(s.start) <= nowMs && nowMs <= Date.parse(s.end) ? "primary" : "normal"}
+                        variant={sessionIsLive(s, nowMs) ? "primary" : "normal"}
                         href={s.url}
                         target="_blank"
                         iconName="external"
                         iconAlign="right"
                       >
-                        {Date.parse(s.end) < nowMs
+                        {sessionIsDone(s, nowMs)
                           ? "포털에서 다시 보기"
                           : Date.parse(s.start) <= nowMs
                             ? "포털에서 라이브 시청"

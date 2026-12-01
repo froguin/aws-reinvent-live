@@ -145,9 +145,22 @@ export function pad(n: number): string {
   return String(n).padStart(2, "0");
 }
 
+// 키노트·세션은 예정 종료 시각을 넘겨 계속 중계되는 일이 잦다(CEO Keynote는 예정 03:45 KST를 넘겨 진행).
+// 예정 종료 뒤에도 이 시간만큼은 "진행 중"으로 본다.
+export const KEYNOTE_OVERRUN_MS = 45 * 60 * 1000;
+export const SESSION_OVERRUN_MS = 15 * 60 * 1000;
+
+export function sessionIsLive(s: { start: string; end: string }, nowMs: number): boolean {
+  return Date.parse(s.start) <= nowMs && nowMs <= Date.parse(s.end) + SESSION_OVERRUN_MS;
+}
+
+export function sessionIsDone(s: { end: string }, nowMs: number): boolean {
+  return nowMs > Date.parse(s.end) + SESSION_OVERRUN_MS;
+}
+
 export function keynoteState(ev: Keynote, nowMs: number): KeynoteState {
   const startMs = Date.parse(ev.start);
-  const endMs = Date.parse(ev.end);
+  const endMs = Date.parse(ev.end) + KEYNOTE_OVERRUN_MS;
   const preMs = startMs - 30 * 60 * 1000;
   if (nowMs >= startMs && nowMs <= endMs) return "live";
   if (nowMs >= preMs && nowMs < startMs) return "preshow";
