@@ -29,6 +29,7 @@ import {
   keynoteLiveUrl,
   SUMMARY_COLLECTION_URL,
   sessionCatalogUrl,
+  portalSearchUrl,
   keynoteState,
   formatCountdown,
   downloadICS,
@@ -657,9 +658,14 @@ export default function App() {
                   {
                     id: "link",
                     content: (s) => (
-                      <Link href={sessionCatalogUrl(s.code)} external fontSize="body-s">
-                        공식 카탈로그에서 보기
-                      </Link>
+                      <SpaceBetween direction="horizontal" size="m">
+                        <Link href={portalSearchUrl(s.title)} external fontSize="body-s">
+                          포털에서 찾기
+                        </Link>
+                        <Link href={sessionCatalogUrl(s.code)} external fontSize="body-s">
+                          공식 카탈로그에서 보기
+                        </Link>
+                      </SpaceBetween>
                     ),
                   },
                 ],
