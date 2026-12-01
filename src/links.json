@@ -1,5 +1,17 @@
 {
   "developer-keynote": {
     "live": "https://livefromreinvent.virtual.awsevents.com/media/Developer%20Keynote/1_p46kalc0"
+  },
+  "ceo-keynote": {
+    "live": "https://livefromreinvent.virtual.awsevents.com/media/CEO%20Keynote/1_830ptdi2"
+  },
+  "data-ai-keynote": {
+    "live": "https://livefromreinvent.virtual.awsevents.com/media/Data%20%20AI%20Keynote/1_ori4r7ea"
+  },
+  "partner-keynote": {
+    "live": "https://livefromreinvent.virtual.awsevents.com/media/Partner%20Keynote/1_eaf17v13"
+  },
+  "tech-innovations-keynote": {
+    "live": "https://livefromreinvent.virtual.awsevents.com/media/Technical%20Innovations%20Keynote/1_dlzq6jw5"
   }
 }
