@@ -1,6 +1,6 @@
 {
  "source": "https://catalog.awsevents.com/",
- "count": 161,
+ "count": 184,
  "sessions": [
   {
    "code": "COP344-S-SC2",
@@ -146,6 +146,21 @@
    "abstract": "Agentic workloads are reaching production, and governance has to keep up without slowing teams down. This session shows how to build a governance foundation for AI with AWS Control Tower, AWS Config, AWS Organizations, and automatic evidence collection, then extend it to autonomo"
   },
   {
+   "code": "AWS128",
+   "title": "Built for people: Frontline AI with the Now Go Build CTO Fellows",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Foundational",
+   "start": "2026-11-30T18:30:00Z",
+   "end": "2026-11-30T19:30:00Z",
+   "speakers": [
+    "Alexandra Kroenert, Soma Rights",
+    "Dr. Werner Vogels, Amazon.com",
+    "Brendan Michaelsen, Our Wave"
+   ],
+   "abstract": "Join Amazon.com VP and CTO Dr. Werner Vogels for a candid, practitioner-led conversation with four leaders from the Now Go Build CTO Fellowship. While most AI discussions focus on what technology can do, these nonprofit technologists show how AI directly serves real people—from t"
+  },
+  {
    "code": "CMP202-SC2",
    "title": "Amazon EC2: New silicon, new instances, new possibilities",
    "type": "Breakout session",
@@ -177,6 +192,20 @@
    "end": "2026-11-30T19:30:00Z",
    "speakers": [],
    "abstract": "As you delegate more complex development work to AI agents, manual coordination can limit how much you can take on. Learn how to automate multi-agent orchestration to reduce supervision while maintaining your quality standards. This session explores patterns for dividing work amo"
+  },
+  {
+   "code": "SNR304",
+   "title": "A leader's guide to how AI is changing Amazon’s ways of working",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Advanced",
+   "start": "2026-11-30T18:30:00Z",
+   "end": "2026-11-30T19:30:00Z",
+   "speakers": [
+    "Stephen Brozovich, Amazon Web Services",
+    "Ian Wilson, Amazon"
+   ],
+   "abstract": "AI is changing how Amazon hires, builds, manages, and deploys teams across every function to innovate and deliver on behalf of customers. This session shares Amazon's emerging framework: the mental models fueling transformation, a state model for understanding where teams are on "
   },
   {
    "code": "SNR304-SC2",
@@ -265,6 +294,34 @@
    "end": "2026-11-30T21:00:00Z",
    "speakers": [],
    "abstract": "Large language models transformed text. Large transaction models (LTMs) aim to do the same for payment and commerce data. Instead of brittle, hand-crafted feature pipelines feeding hundreds of specialized models, LTMs are transformer-based foundation models pre-trained directly o"
+  },
+  {
+   "code": "SNR301",
+   "title": "A leader's guide to predicting and proving AI value",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Advanced",
+   "start": "2026-11-30T20:00:00Z",
+   "end": "2026-11-30T21:00:00Z",
+   "speakers": [
+    "Chris Hennesey, AWS",
+    "Lindsey Drake, Amazon"
+   ],
+   "abstract": "Every organization faces the same AI questions: How do we predict and manage costs? How do we prove value when outcomes are hard to measure? How do we move fast without losing control? Two finance leaders, one advising enterprise executives and one managing AI economics at scale "
+  },
+  {
+   "code": "AWS206",
+   "title": "What AI can't automate",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Intermediate",
+   "start": "2026-11-30T20:30:00Z",
+   "end": "2026-11-30T21:30:00Z",
+   "speakers": [
+    "Kelsey Hightower, Me",
+    "David Nalley, AWS"
+   ],
+   "abstract": "You're being asked to automate more of your own work every quarter. Kelsey Hightower, one of the most trusted voices in cloud-native, talks through what intelligent automation actually means for platform engineering: which parts of building and running software it will absorb and"
   },
   {
    "code": "DAT441-SC2",
@@ -364,6 +421,21 @@
    "end": "2026-11-30T22:30:00Z",
    "speakers": [],
    "abstract": "Every enterprise faces the same sequencing problem: \"Before we can deploy AI, we need to fix our legacy systems.\" This is technology's most expensive false binary. Organizations that made real progress rejected that sequence. They use AI to understand undocumented code, decompose"
+  },
+  {
+   "code": "AWS205",
+   "title": "Beyond capability: Designing AI for an era of converged privacy & trust",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Intermediate",
+   "start": "2026-11-30T22:00:00Z",
+   "end": "2026-11-30T23:00:00Z",
+   "speakers": [
+    "Jamie Angell, Amazon Web Services",
+    "Emily Choi-Greene, Clearly AI",
+    "Gerald Friedland, AWS"
+   ],
+   "abstract": "As AI advances faster than the frameworks meant to govern it, technology, safety, and privacy are converging. The defining question of the next era is no longer just how fast we can build, but how we design AI systems that earn absolute trust. Getting this right turns governance "
   },
   {
    "code": "AIM370-SC3",
@@ -542,6 +614,20 @@
    "abstract": "Legacy applications across mainframe, midrange, and distributed platforms have long resisted modernization efforts. A new approach that combines deterministic methods with agentic AI is changing that by delivering speed and accuracy. Learn how United Airlines modernized crew oper"
   },
   {
+   "code": "SNR308",
+   "title": "A leader's guide to how Amazon built its data foundation for agents",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Advanced",
+   "start": "2026-12-01T00:30:00Z",
+   "end": "2026-12-01T01:30:00Z",
+   "speakers": [
+    "Anas Fattahi, Amazon",
+    "G2 Krishnamoorthy, Amazon"
+   ],
+   "abstract": "Organizations racing to put AI agents on top of their data keep hitting the same walls: security, privacy, scale, and data they can't trust. In this session, Anas Fattahi (VP, Amazon Business Data Technologies) and G2 Krishnamoorthy (VP, AWS Databases) share how years of foundati"
+  },
+  {
    "code": "AIM241-S-SC2",
    "title": "4 foundations for building the agentic enterprise on AWS​ (sponsored by IBM)",
    "type": "Breakout session",
@@ -628,6 +714,20 @@
    "end": "2026-12-01T21:00:00Z",
    "speakers": [],
    "abstract": "Running GPU workloads today means managing instance lifecycle, patching, scaling decisions, and integrating with event sources yourself. Lambda Managed Instances now support GPU-accelerated functions, bringing Lambda's programming model to accelerated compute. In this session, se"
+  },
+  {
+   "code": "AWS208",
+   "title": "How AI agents are changing the way engineering teams work",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Intermediate",
+   "start": "2026-12-01T20:30:00Z",
+   "end": "2026-12-01T21:30:00Z",
+   "speakers": [
+    "Darko Mesaros, Amazon Web Services",
+    "Angie Jones, Agentic AI Foundation"
+   ],
+   "abstract": "AI agents are changing software engineering, and the industry is still figuring out what it takes to make them work at scale. In this candid interview, Angie Jones, VP of the Agentic AI Foundation and former VP of Agentic Engineering at Block, shares lessons from leading enterpri"
   },
   {
    "code": "AIM122-S-SC2",
@@ -729,6 +829,21 @@
    "abstract": "In early 2026, the Reimagine research program interviewed senior technology leaders under conditions of candor: off-the-record, non-attributable, no marketing follow-up. What they said contradicts the prevailing conference narrative. Nobody is running agents autonomously, not one"
   },
   {
+   "code": "AWS207",
+   "title": "AI can predict your health. Can it change it?",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Intermediate",
+   "start": "2026-12-01T22:00:00Z",
+   "end": "2026-12-01T23:00:00Z",
+   "speakers": [
+    "Wilson To, Koninklijke Philips N.V.",
+    "Shan Jegatheeswaran, Johnson & Johnson, MedTech",
+    "Melissa Iftimie, Eve's Ark"
+   ],
+   "abstract": "Health AI has gotten very good at predicting who will get sick. Improving what happens next is much harder. Researchers and industry leaders working on that gap share what it takes to move a model from a published result to a better outcome for a real patient. They'll discuss how"
+  },
+  {
    "code": "AIM248-S-SC2",
    "title": "3-step blueprint for scaling AI with a modern enterprise core (sponsored by IBM)",
    "type": "Breakout session",
@@ -806,6 +921,19 @@
    "abstract": "You're accountable for what your AI agents do, but they act faster than anyone can review. So capable agents wait while the work piles up. There's a way out of that bind. Join this panel for a candid discussion of how you build trust across the agent lifecycle: scope the agent to"
   },
   {
+   "code": "SNR305",
+   "title": "A leader's guide to escaping proof-of-concept purgatory",
+   "type": "Mainstage",
+   "topic": "Analytics",
+   "level": "Advanced",
+   "start": "2026-12-01T23:00:00Z",
+   "end": "2026-12-02T00:00:00Z",
+   "speakers": [
+    "ラフール Pathak, Amazon Web Services"
+   ],
+   "abstract": "Drawing on 1,000+ customer conversations about building competitive advantage with data and AI, Rahul Pathak, VP of AWS Data & AI GTM, shares what separates organizations getting real value from agentic AI from those stuck in pilots. When everyone has the same models, your data i"
+  },
+  {
    "code": "AIM109-S-SC1",
    "title": "Build Trust in AI with Agent Observability​ (sponsored by Splunk by Cisco)",
    "type": "Breakout session",
@@ -826,6 +954,21 @@
    "end": "2026-12-02T01:00:00Z",
    "speakers": [],
    "abstract": "Every SRE knows the pattern: an alert fires, and the next 20 minutes disappear into triage before you've even confirmed what's broken. Context is scattered across dashboards, runbooks, and tribal knowledge, and much of incident response is just reconstructing what already happene"
+  },
+  {
+   "code": "AWS126",
+   "title": "Decoder with Nilay Patel, live at AWS re:Invent",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Foundational",
+   "start": "2026-12-02T00:00:00Z",
+   "end": "2026-12-02T01:30:00Z",
+   "speakers": [
+    "Andrew Melnizek, The Verge",
+    "Nilay Patel, The Verge",
+    "Oliver Cameron, Odyssey"
+   ],
+   "abstract": "The Decoder podcast comes to AWS re:Invent for a live conversation about big ideas shaping business and technology. Hosted by The Verge Editor-in-Chief Nilay Patel, Decoder features conversations with a diverse cast of innovators and policymakers at the frontiers of business and "
   },
   {
    "code": "COP304-SC2",
@@ -905,6 +1048,35 @@
    "abstract": "Instant, vast scale and elasticity. Infrastructure as Code. Eventual consistency. Immutable infrastructure. Serverless. Event-driven computing. Internet of Things. Chaos engineering. Zero trust. Pervasive observability. Twenty years of cloud have produced an extraordinary density"
   },
   {
+   "code": "SNR316",
+   "title": "A leader's guide to moving from AI investment gridlock to acceleration",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Advanced",
+   "start": "2026-12-02T00:30:00Z",
+   "end": "2026-12-02T01:30:00Z",
+   "speakers": [
+    "Chris Hennesey, AWS",
+    "Paul Krebs, AWS"
+   ],
+   "abstract": "Fund the platform or the use case? Demand proof before investing, or invest to generate the proof? These decisions determine whether AI compounds or stalls, and can't wait for the annual budget cycle. To move at the pace of AI, the CIO and CFO must be in lockstep. Two former oper"
+  },
+  {
+   "code": "AWS204",
+   "title": "The cost of compute",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Intermediate",
+   "start": "2026-12-02T18:30:00Z",
+   "end": "2026-12-02T19:30:00Z",
+   "speakers": [
+    "Alexander Rakow, Schneider Electric",
+    "Ts. Shahril Mokhtar, PETRONAS",
+    "Alexis Bateman, Amazon Web Services"
+   ],
+   "abstract": "AI demand is growing, which has downstream effects on the grid, the water supply, and the communities that host data centers. Voices from energy, policy, and global systems design lay out the real tradeoffs of scaling compute responsibly. Moving beyond isolated infrastructure met"
+  },
+  {
    "code": "CMP309-SC2",
    "title": "50k daily iOS builds with virtualization on Amazon EC2 Mac",
    "type": "Breakout session",
@@ -927,6 +1099,20 @@
    "abstract": "Deploying AI agents in production is just the beginning. Optimizing them at scale is the real challenge. In this session, Vanguard shares how they transformed their investor-facing AI agent from functional to fast, safe, and personal. Learn the techniques—from prompt caching to a"
   },
   {
+   "code": "SNR321",
+   "title": "A leader's guide to security at the speed of AI, powered by Mythos",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Advanced",
+   "start": "2026-12-02T18:30:00Z",
+   "end": "2026-12-02T19:30:00Z",
+   "speakers": [
+    "Sarah Davenport, Amazon",
+    "Rush Carskadden, Amazon"
+   ],
+   "abstract": "As AI capabilities advance, so do the capabilities of those who attack software. The pace of modern development has outgrown point-in-time security reviews, leaving vulnerabilities exploitable longer than any leader should accept. Periodic snapshots cannot keep up when code chang"
+  },
+  {
    "code": "AIM110-S-SC2",
    "title": "BARMER A³: Scaling Trusted Agentic AI Across the Enterprise (sponsored by Capgemini)",
    "type": "Breakout session",
@@ -935,7 +1121,7 @@
    "start": "2026-12-02T19:30:00Z",
    "end": "2026-12-02T20:30:00Z",
    "speakers": [],
-   "abstract": "How can a health insurer scale agentic AI while preserving trust, quality and human oversight? BARMER’s A³ programme addresses workforce shortages and growing administrative complexity through a reusable agentic AI platform on AWS. Together with Capgemini and AWS, BARMER is combi"
+   "abstract": "Barclays is transforming finance operations through an AWS-powered AI platform that combines Generative AI, Retrieval-Augmented Generation (RAG), vector knowledge bases, and Agentic AI. The platform unifies structured and unstructured finance data to automate SOX controls, enhanc"
   },
   {
    "code": "DVT226-SC2",
@@ -991,6 +1177,35 @@
    "end": "2026-12-02T21:00:00Z",
    "speakers": [],
    "abstract": "Amazon Linux powers the majority of workloads on AWS, from containers and AI/ML to enterprise applications and managed services. In this session, we introduce Amazon Linux 2027 (AL2027), cover its security enhancements, optimizations, and key features. Learn how AL2027 addresses "
+  },
+  {
+   "code": "SNR310",
+   "title": "A leader's guide to what your board must know about AI (and shouldn't)",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Advanced",
+   "start": "2026-12-02T20:00:00Z",
+   "end": "2026-12-02T21:00:00Z",
+   "speakers": [
+    "Mario Thomas, Amazon Web Services",
+    "Jennifer Nason, Nason Co",
+    "Taimur Rashid, Amazon Web Services"
+   ],
+   "abstract": "Your board is asking about AI — and that's a good thing. Their curiosity is the opening you need. But that attention can create more heat than light: dashboards and benchmarks that generate activity without moving the organization forward. The real opportunity is to channel that "
+  },
+  {
+   "code": "AWS209",
+   "title": "Testing in prod, building in public: An interview with Charity Majors",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Intermediate",
+   "start": "2026-12-02T20:30:00Z",
+   "end": "2026-12-02T21:30:00Z",
+   "speakers": [
+    "Charity Majors, Honeycomb",
+    "Laura Grit, AWS"
+   ],
+   "abstract": "AI has made our systems more difficult to reason about, and the right questions nearly impossible to anticipate. Charity Majors was asking those questions long before AI showed up, usually loudly, and often before anyone wanted to hear them. She ran databases at Facebook, Parse, "
   },
   {
    "code": "AIM2205-SC3",
@@ -1070,6 +1285,20 @@
    "abstract": "Nearly 15 years ago, Amazon DynamoDB promised predictable performance at any scale through a simple API. The API is unchanged, but almost everything under it is new. DynamoDB serves over one million customers and handles an average of over a billion requests every second. In this"
   },
   {
+   "code": "SNR306",
+   "title": "A leader’s guide to governing AI, on behalf of humans",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Advanced",
+   "start": "2026-12-02T21:30:00Z",
+   "end": "2026-12-02T22:30:00Z",
+   "speakers": [
+    "Dr. Bernadette Han, American Psychological Association",
+    "Ryan Seaman, Amazon"
+   ],
+   "abstract": "AI deployments can reason, problem-solve, and act with increasing agency. Leaving governance models built for deterministic software no longer sufficient. AWS Executive in Residence Ryan Seaman and Dr. Bernadette Han, organizational psychologist at the American Psychological Asso"
+  },
+  {
    "code": "SVS350-SC2",
    "title": "Lambda Web Functions: From Event Handlers to Standard HTTP on Lambda",
    "type": "Breakout session",
@@ -1079,6 +1308,21 @@
    "end": "2026-12-02T22:30:00Z",
    "speakers": [],
    "abstract": "If you're running Express, Hono, or Fastify on Lambda today, you're wrapping your HTTP server in an event-handler adapter. Lambda Web Functions drops that requirement. Your code listens on a port, same as localhost. Multi-concurrency keeps sandboxes warm across requests, deliveri"
+  },
+  {
+   "code": "AWS201",
+   "title": "Architects of literacy: Building AI tools for the next generation",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Intermediate",
+   "start": "2026-12-02T22:00:00Z",
+   "end": "2026-12-02T23:00:00Z",
+   "speakers": [
+    "Chris McAvoy, Pearson",
+    "Damian Creamer, StrongMind",
+    "Amanda Bickerstaff, AI for Education Foundation"
+   ],
+   "abstract": "AI arrived in classrooms before most schools had a policy for it. Students use it daily, teachers are improvising, and the skills employers want keep shifting. Bringing together architects shaping the future of global learning, this panel led by AI education strategist Amanda Bic"
   },
   {
    "code": "AIM242-S-SC2",
@@ -1224,6 +1468,33 @@
    "abstract": "Most enterprises use AI as an assistant, automating individual tasks for incremental 20% gains. The leaders unlocking profound productivity gains are doing something different: reimagining entire business processes from the outcome backward, so every step hands forward context, c"
   },
   {
+   "code": "AWS129",
+   "title": "Signal and noise: Robin Thede interviews Arvind Narayanan",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Foundational",
+   "start": "2026-12-03T17:00:00Z",
+   "end": "2026-12-03T18:00:00Z",
+   "speakers": [
+    "Robin Thede, N/A - Self"
+   ],
+   "abstract": "You’ve spent all week being told what AI will do. Now watch someone refuse to take “it’s complicated” for an answer. Robin Thede—comedian, writer, actor, producer, and creator of the Emmy Award–Winning A Black Lady Sketch Show—sits down with Princeton computer scientist and AI Sn"
+  },
+  {
+   "code": "SNR309",
+   "title": "A leader's guide to why agentic AI just made your data problem urgent ",
+   "type": "Mainstage",
+   "topic": "Analytics",
+   "level": "Advanced",
+   "start": "2026-12-03T17:00:00Z",
+   "end": "2026-12-03T18:00:00Z",
+   "speakers": [
+    "Tom Godden, AWS",
+    "Karolis Urbonas, AWS"
+   ],
+   "abstract": "The data problem you tolerated for years just became an emergency. Agents do not politely work around missing metadata. They guess confidently, and you find out three weeks later. Enterprises assumed they could solve AI first and data second. They can't. You get the framework tha"
+  },
+  {
    "code": "AIM206-SC2",
    "title": "AWS AI Factories: Bring production scale AI to your data center",
    "type": "Breakout session",
@@ -1233,6 +1504,21 @@
    "end": "2026-12-03T19:30:00Z",
    "speakers": [],
    "abstract": "Data sovereignty, data gravity, and latency requirements prevent many organizations from running all AI workloads in the public cloud. AWS AI Factories bring AWS and NVIDIA AI infrastructure directly into your data center, fully operated, maintained, and continuously updated by A"
+  },
+  {
+   "code": "AWS202",
+   "title": "Who's missing from your model?",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Intermediate",
+   "start": "2026-12-03T18:30:00Z",
+   "end": "2026-12-03T19:30:00Z",
+   "speakers": [
+    "Kimberly Bryant, Black Innovation Lab",
+    "Diya Wynn, AWS",
+    "Michael Running Wolf, First Languages AI Reality (FLAIR)"
+   ],
+   "abstract": "Every dataset reflects choices about who is included. Researchers working on fairness in machine learning and Indigenous language technology examine who's absent from the data, teams, and user bases behind today's AI. They'll show how those gaps turn into product failures and wha"
   },
   {
    "code": "COP302-SC2",
@@ -1272,7 +1558,7 @@
    "title": "The Future of Security",
    "type": "Mainstage",
    "topic": "Security & Identity",
-   "level": "No Level",
+   "level": "",
    "start": "2026-12-03T19:00:00Z",
    "end": "2026-12-03T20:00:00Z",
    "speakers": [],
@@ -1376,6 +1662,20 @@
    "end": "2026-12-03T21:00:00Z",
    "speakers": [],
    "abstract": "What if every connection was born secure, with no middle boxes, no connectors, no complexity? VPC SSE Connect provides a managed global network that connects distributed workforces and workloads to security services at scale, eliminating tunnels, connectors, and regional applianc"
+  },
+  {
+   "code": "AWS301",
+   "title": "The history of servers, the cloud, and what’s next",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Advanced",
+   "start": "2026-12-03T20:30:00Z",
+   "end": "2026-12-03T21:30:00Z",
+   "speakers": [
+    "Bryan Cantrill, Oxide Computer Company",
+    "Laura Tacho, AWS"
+   ],
+   "abstract": "From the dot-com boom and bust to the rise of the public cloud to today's AI-driven demand, infrastructure has changed as much as software has. What does that history teach us about what comes next? Every abstraction hides complexity, so when systems fail in ways nobody predicted"
   },
   {
    "code": "AIM367-SC2",
@@ -1488,6 +1788,21 @@
    "abstract": "Agents running generated code, multi-tenant platforms, and untrusted workloads all need strong isolation, but each traditional compute option forces a tradeoff. VMs isolate well but start slowly. Containers are fast but share a kernel. Functions scale to zero but limit state. Tea"
   },
   {
+   "code": "WOC102",
+   "title": "The rules for AI are being written right now and nobody’s watching ",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Foundational",
+   "start": "2026-12-03T22:00:00Z",
+   "end": "2026-12-03T23:00:00Z",
+   "speakers": [
+    "Soumya Srinagesh Tulloss, Fireworks AI",
+    "Sarah Eichten, OpenAI",
+    "Jill Fariss, Amazon Web Services"
+   ],
+   "abstract": "The question isn’t if AI will change our future. It will. The question is who gets to shape it. The rules that will govern AI for the next decade are being written right now, and the people in those rooms will shape how trustworthy and fair these systems become. Yet the people sh"
+  },
+  {
    "code": "AIM232-S-SC2",
    "title": "4 primitives for an AI SRE that runs on-call and improves reliability (sponsored by ResolveAI)",
    "type": "Breakout session",
@@ -1585,6 +1900,19 @@
    "end": "2026-12-04T00:00:00Z",
    "speakers": [],
    "abstract": "The window between a vulnerability existing and being exploited has collapsed from years to minutes. As a result, standard security practices, such as patching SLAs, shift-left reviews, and traditional AppSec, are dead. Join AWS Chief Information Security Officer Amy Herzog as sh"
+  },
+  {
+   "code": "AWS127",
+   "title": "Game on: AI’s past, present, and future in video games, a chat with Shawn Layden",
+   "type": "Mainstage",
+   "topic": "Artificial Intelligence",
+   "level": "Foundational",
+   "start": "2026-12-04T00:00:00Z",
+   "end": "2026-12-04T01:00:00Z",
+   "speakers": [
+    "Chris Melissinos, Amazon Web Services"
+   ],
+   "abstract": "For more than 45 years, video games have grown into the world’s largest entertainment medium, and AI/ML has been part of the story from the start. In this fireside chat, Chris Melissinos, AWS Principal Evangelist and award-winning video game historian, sits down with Shawn Layden"
   },
   {
    "code": "BIZ218-SC2",

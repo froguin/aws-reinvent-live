@@ -4,18 +4,20 @@
 //
 //   node scripts/sync-youtube.mjs
 //
-// 제목에 'keynote'와 키노트별 키워드가 모두 있는 영상만 받아들이고, 여러 개면 가장 위(최신) 영상을 쓴다.
+// 제목에 'keynote', '2026', 키노트별 키워드가 모두 있는 영상만 받아들인다(지난해 영상 오인 방지).
+// 한 영상은 하나의 키노트에만 배정하고, 같은 키노트에 여러 영상이 맞으면 목록에서 가장 위 영상을 쓴다.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const OUT = fileURLToPath(new URL("../src/youtube.json", import.meta.url));
 const CHANNEL = "https://www.youtube.com/@AWSEventsChannel";
 // 키노트 id는 src/data.ts의 KEYNOTES와 같다.
+const ID_RE = /^[\w-]{11}$/;
 const MATCH = {
-  "developer-keynote": [/developer/i],
-  "ceo-keynote": [/ceo|garman/i],
+  "developer-keynote": [/\bdeveloper\b/i],
+  "ceo-keynote": [/\bceo\b|garman/i],
   "data-ai-keynote": [/data\s*(&|and)\s*ai|swami/i],
-  "partner-keynote": [/partner|borno/i],
+  "partner-keynote": [/\bpartner\b|borno/i],
   "tech-innovations-keynote": [/technology innovations|tech(nical)? innovations|matt wood/i],
 };
 
@@ -34,7 +36,7 @@ async function page(path) {
 function videos(node, out = []) {
   if (Array.isArray(node)) node.forEach((n) => videos(n, out));
   else if (node && typeof node === "object") {
-    if (node.lockupViewModel?.contentId) {
+    if (node.lockupViewModel?.contentId && node.lockupViewModel.contentType === "LOCKUP_CONTENT_TYPE_VIDEO") {
       out.push({
         id: node.lockupViewModel.contentId,
         title: node.lockupViewModel.metadata?.lockupMetadataViewModel?.title?.content ?? "",
@@ -58,18 +60,21 @@ try {
   // 처음 실행
 }
 const found = {};
+let failed = 0;
 for (const path of ["streams", "live"]) {
   try {
     for (const v of videos(await page(path))) {
-      if (!/keynote/i.test(v.title)) continue;
-      for (const [key, res] of Object.entries(MATCH)) {
-        if (!found[key] && res.every((re) => re.test(v.title))) found[key] = v.id;
-      }
+      if (!ID_RE.test(v.id) || !/keynote/i.test(v.title) || !/2026/.test(v.title)) continue;
+      const key = Object.keys(MATCH).find((k) => MATCH[k].every((re) => re.test(v.title)));
+      if (key && !found[key]) found[key] = v.id;
     }
   } catch (e) {
+    failed++;
     console.warn(`skip ${path}: ${e.message}`);
   }
 }
+if (failed === 2) process.exitCode = 1; // 두 페이지 모두 읽지 못함
+// 잘못 저장된 ID는 src/youtube.json에서 직접 지운다.
 const next = { ...current, ...found };
 writeFileSync(OUT, JSON.stringify(next, null, 2) + "\n");
 console.log(Object.keys(found).length ? `found: ${JSON.stringify(found)}` : "no keynote videos on the channel yet");

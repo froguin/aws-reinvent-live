@@ -34,11 +34,11 @@ async function search(term, from) {
 async function fetchAll(term) {
   const out = [];
   let from = 0;
-  for (;;) {
+  for (let n = 0; n < 200; n++) {
     const page = await search(term, from);
     out.push(...(page.items ?? []));
     from += page.items?.length || 50;
-    if (!page.items?.length || from >= page.total) break;
+    if (!page.items?.length || from >= (page.total ?? Infinity)) break;
   }
   return out;
 }
@@ -51,24 +51,34 @@ function toUtcIso(s) {
   return s ? `${s.replace(/\//g, "-").replace(" ", "T")}Z` : "";
 }
 
-const raw = await fetchAll("Simulcast");
+// 'Simulcast'는 중계 표시가 붙은 세션, 'Mainstage'는 메인 스테이지 세션이다. 코드 기준으로 합친다.
+const byCode = new Map();
+for (const term of ["Simulcast", "Mainstage"]) {
+  for (const it of await fetchAll(term)) byCode.set(it.code, it);
+}
+const raw = [...byCode.values()];
 const seen = new Set();
+const skipped = [];
 const sessions = [];
 for (const it of raw) {
   const isLive = attr(it, "Session Appendices").includes("Simulcast") || it.type === "Mainstage";
   if (!isLive || it.type === "Keynote") continue;
   const t = it.times?.[0];
-  if (!t) continue;
+  if (!t?.utcStartTime || !t?.utcEndTime) continue;
   const start = toUtcIso(t.utcStartTime);
   const key = `${it.title}|${start}`;
-  if (seen.has(key)) continue; // 같은 제목·시간의 중복 중계 코드는 하나만 둔다
+  if (seen.has(key)) {
+    // 같은 제목·시작 시각의 중계 반복 코드(-SC2 등)는 하나만 둔다
+    skipped.push(it.code);
+    continue;
+  }
   seen.add(key);
   sessions.push({
     code: it.code,
     title: it.title,
     type: it.type,
     topic: attr(it, "Topic")[0] ?? (it.type === "Mainstage" ? "Mainstage" : "기타"),
-    level: attr(it, "Level")[0]?.replace(/^\d+\s*[–-]\s*/, "") ?? "",
+    level: (attr(it, "Level")[0] ?? "").replace(/^\d+\s*[–-]\s*/, "").replace(/^No Level$/i, ""),
     start,
     end: toUtcIso(t.utcEndTime),
     speakers: (it.participants ?? [])
@@ -80,4 +90,4 @@ for (const it of raw) {
 }
 sessions.sort((a, b) => a.start.localeCompare(b.start) || a.code.localeCompare(b.code));
 writeFileSync(OUT, JSON.stringify({ source: "https://catalog.awsevents.com/", count: sessions.length, sessions }, null, 1) + "\n");
-console.log(`${sessions.length} sessions -> ${OUT}`);
+console.log(`${sessions.length} sessions -> ${OUT} (같은 제목·시작 중복 ${skipped.length}개 제외: ${skipped.join(", ")})`);

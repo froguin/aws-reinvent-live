@@ -58,7 +58,9 @@ function useTheme(): ["light" | "dark", () => void] {
 
 function loadStarred(): Set<string> {
   try {
-    return new Set(JSON.parse(localStorage.getItem(STAR_KEY) || "[]"));
+    // 예전 수동 목록의 세션 코드는 카탈로그에 없으므로 현재 카탈로그에 있는 코드만 남긴다.
+    const known = new Set(SESSIONS.map((s) => s.code));
+    return new Set((JSON.parse(localStorage.getItem(STAR_KEY) || "[]") as string[]).filter((c) => known.has(c)));
   } catch {
     return new Set();
   }
