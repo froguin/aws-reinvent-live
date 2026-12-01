@@ -54,8 +54,11 @@ jobs:
           # GITHUB_TOKEN으로 push하면 다른 워크플로가 자동 실행되지 않으므로 배포를 직접 호출한다.
           gh workflow run deploy.yml --ref main
           # Readray에 넣을 영상 주소를 이슈로 알린다.
-          gh issue create --title "키노트 YouTube 영상이 확인됐습니다" --body "새로 확인된 키노트 영상:
-
-          $NEW
-
-          Readray에서 요약을 만든 뒤 주소를 \`src/summaries.json\`에 \`\"키노트-id\": \"https://readray.ai/...\"\` 형식으로 넣으면 카드에 '요약 보기' 버튼이 나옵니다. 컬렉션: https://readray.ai/collections/177777?s=1"
+          {
+            echo "새로 확인된 키노트 영상:"
+            echo
+            echo "$NEW"
+            echo
+            echo 'Readray에서 요약을 만든 뒤 주소를 `src/summaries.json`에 `"키노트-id": "https://readray.ai/..."` 형식으로 넣으면 카드에 "요약 보기" 버튼이 나옵니다. 컬렉션: https://readray.ai/collections/177777?s=1'
+          } > "$RUNNER_TEMP/issue-body.md"
+          gh issue create --title "키노트 YouTube 영상이 확인됐습니다" --body-file "$RUNNER_TEMP/issue-body.md"

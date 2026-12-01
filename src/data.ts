@@ -129,7 +129,7 @@ export const SUMMARY_COLLECTION_URL = "https://readray.ai/collections/177777?s=1
 
 export function keynoteSummaryUrl(ev: Keynote): string | undefined {
   const url = (summaryUrls as Record<string, string>)[ev.id];
-  return url && /^https:\/\//.test(url) ? url : undefined;
+  return url && /^https:\/\/(www\.)?readray\.ai\//.test(url) ? url : undefined;
 }
 
 export function hasYoutubeVideo(ev: Keynote): boolean {
