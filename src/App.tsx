@@ -25,17 +25,19 @@ import {
   kstDay,
   keynoteYoutubeUrl,
   hasYoutubeVideo,
-  keynoteSummaryUrl,
+  hasSummary,
+  summaryHref,
   keynoteLiveUrl,
-  SUMMARY_COLLECTION_URL,
   keynoteState,
   sessionIsLive,
   sessionIsDone,
   sessionYoutubeUrl,
   formatCountdown,
   downloadICS,
+  type Keynote,
   type KeynoteState,
 } from "./data";
+import SummaryView from "./SummaryView";
 
 const STAR_KEY = "reinvent2026_starred_sessions";
 const PAGE_SIZE = 12;
@@ -123,8 +125,53 @@ function sessionTime(s: { start: string; end: string }, zone: "kst" | "pt"): str
   return `${day} ${hm.format(new Date(s.start))} – ${hm.format(new Date(s.end))} ${zone === "kst" ? "KST" : "PT"}`;
 }
 
+// 주소의 #summary/<키노트 id>로 요약 화면을 연다(공유 가능한 주소).
+function useSummaryRoute(): Keynote | undefined {
+  const read = () => {
+    const id = window.location.hash.match(/^#summary\/([\w-]+)$/)?.[1];
+    return id && hasSummary(id) ? KEYNOTES.find((k) => k.id === id) : undefined;
+  };
+  const [keynote, setKeynote] = useState(read);
+  useEffect(() => {
+    const onHash = () => setKeynote(read());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+  return keynote;
+}
+
+function Footer() {
+  return (
+    <footer className="page-foot">
+      <div className="foot-row">
+        <Box variant="small" color="text-body-secondary">
+          AWS re:Invent 2026 라이브 일정표 · 비공식 프로젝트이며 AWS와 무관합니다.
+        </Box>
+        <SpaceBetween direction="horizontal" size="m">
+          <Link href="https://reinvent.awsevents.com/" external variant="secondary" fontSize="body-s">
+            공식 사이트
+          </Link>
+          <Link href={LIVE_URL} external variant="secondary" fontSize="body-s">
+            가상 라이브 포털
+          </Link>
+          <Link href="https://whats-new.awskr.net/" external variant="secondary" fontSize="body-s">
+            AWS What&apos;s New KR
+          </Link>
+          <Link href="https://bedrock-compare.awskr.net/" external variant="secondary" fontSize="body-s">
+            Bedrock 비용 비교
+          </Link>
+          <Link href="https://github.com/froguin/aws-reinvent-live" external variant="secondary" fontSize="body-s">
+            GitHub
+          </Link>
+        </SpaceBetween>
+      </div>
+    </footer>
+  );
+}
+
 export default function App() {
   const [theme, toggleTheme] = useTheme();
+  const summaryKeynote = useSummaryRoute();
   const [now, setNow] = useState(() => new Date());
   const [tzMode, setTzMode] = useState<"kst" | "pt">("kst");
   const [activeDay, setActiveDay] = useState<string>("all");
@@ -227,6 +274,12 @@ export default function App() {
       </header>
 
       <main className="page-main">
+        {summaryKeynote ? (
+          <SpaceBetween size="l">
+            <SummaryView keynote={summaryKeynote} />
+            <Footer />
+          </SpaceBetween>
+        ) : (
         <ContentLayout
           disableOverlap
           header={
@@ -263,9 +316,6 @@ export default function App() {
                   </Button>
                   <Button href={YOUTUBE_LIVE_URL} target="_blank" iconName="external" iconAlign="right">
                     YouTube 라이브
-                  </Button>
-                  <Button href={SUMMARY_COLLECTION_URL} target="_blank" iconName="external" iconAlign="right">
-                    Readray 요약 모음
                   </Button>
                 </SpaceBetween>
               }
@@ -444,12 +494,8 @@ export default function App() {
                           <Button href={keynoteYoutubeUrl(ev, st)} target="_blank" iconName="external" iconAlign="right">
                             YouTube
                           </Button>
-                          {/* 요약 버튼은 이 키노트의 Readray 요약(digest)이 확인된 경우에만 보여준다 */}
-                          {keynoteSummaryUrl(ev) && (
-                            <Button href={keynoteSummaryUrl(ev)} target="_blank" iconName="external" iconAlign="right">
-                              요약
-                            </Button>
-                          )}
+                          {/* 요약 버튼은 이 키노트의 요약(src/summaries/<id>.json)이 만들어진 뒤에만 보여준다 */}
+                          {hasSummary(ev.id) && <Button href={summaryHref(ev.id)}>요약</Button>}
                           {/* 캘린더 저장은 시작 전(프리쇼 이전)까지만 의미가 있다 */}
                           {st === "upcoming" && (
                             <Button iconName="calendar" onClick={() => downloadICS(ev)}>
@@ -684,33 +730,10 @@ export default function App() {
               }}
             />
 
-            {/* Footer */}
-            <footer className="page-foot">
-              <div className="foot-row">
-                <Box variant="small" color="text-body-secondary">
-                  AWS re:Invent 2026 라이브 일정표 · 비공식 프로젝트이며 AWS와 무관합니다.
-                </Box>
-                <SpaceBetween direction="horizontal" size="m">
-                  <Link href="https://reinvent.awsevents.com/" external variant="secondary" fontSize="body-s">
-                    공식 사이트
-                  </Link>
-                  <Link href={LIVE_URL} external variant="secondary" fontSize="body-s">
-                    가상 라이브 포털
-                  </Link>
-                  <Link href="https://whats-new.awskr.net/" external variant="secondary" fontSize="body-s">
-                    AWS What&apos;s New KR
-                  </Link>
-                  <Link href="https://bedrock-compare.awskr.net/" external variant="secondary" fontSize="body-s">
-                    Bedrock 비용 비교
-                  </Link>
-                  <Link href="https://github.com/froguin/aws-reinvent-live" external variant="secondary" fontSize="body-s">
-                    GitHub
-                  </Link>
-                </SpaceBetween>
-              </div>
-            </footer>
+            <Footer />
           </SpaceBetween>
         </ContentLayout>
+        )}
       </main>
     </>
   );
