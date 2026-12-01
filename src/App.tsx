@@ -76,7 +76,7 @@ function StateIndicator({ state }: { state: KeynoteState }) {
     return (
       <span className="live-badge" role="status">
         <span className="live-dot" aria-hidden="true" />
-        LIVE 진행 중
+        LIVE NOW
       </span>
     );
   }
@@ -282,13 +282,13 @@ export default function App() {
                   variant="h2"
                   info={
                     featured ? (
-                      <Badge color={featuredState === "live" ? "red" : featuredState === "preshow" ? "severity-medium" : "blue"}>
-                        {featuredState === "live"
-                          ? "LIVE NOW"
-                          : featuredState === "preshow"
-                          ? "PRE-SHOW"
-                          : "NEXT KEYNOTE"}
-                      </Badge>
+                      featuredState === "live" ? (
+                        <StateIndicator state="live" />
+                      ) : (
+                        <Badge color={featuredState === "preshow" ? "severity-medium" : "blue"}>
+                          {featuredState === "preshow" ? "PRE-SHOW" : "NEXT KEYNOTE"}
+                        </Badge>
+                      )
                     ) : (
                       <Badge color="grey">ON-DEMAND</Badge>
                     )
@@ -307,7 +307,8 @@ export default function App() {
             >
               <ColumnLayout columns={2} variant="text-grid">
                 <SpaceBetween size="xs">
-                  <StateIndicator state={featuredState} />
+                  {/* LIVE는 제목 옆 배지로 이미 표시하므로 여기서는 다른 상태만 보여준다 */}
+                  {featuredState !== "live" && <StateIndicator state={featuredState} />}
                   {featured && (
                     <>
                       <Box variant="p">{featured.focus}</Box>
@@ -322,14 +323,14 @@ export default function App() {
                   <Box variant="awsui-key-label">
                     {featured
                       ? featuredState === "live"
-                        ? "현재 생방송 진행 중"
+                        ? "진행 시간"
                         : "시작까지 남은 시간"
                       : "다시 보기"}
                   </Box>
                   <div className={`countdown-val${featuredState === "live" ? " is-live" : ""}`}>
                     {featured
                       ? featuredState === "live"
-                        ? "LIVE NOW"
+                        ? formatCountdown(nowMs - Date.parse(featured.start))
                         : formatCountdown(Date.parse(featured.start) - nowMs)
                       : "ARCHIVE"}
                   </div>
@@ -613,7 +614,7 @@ export default function App() {
                           {sessionIsLive(s, nowMs) && (
                             <span className="live-badge" role="status">
                               <span className="live-dot" aria-hidden="true" />
-                              LIVE
+                              LIVE NOW
                             </span>
                           )}
                         </span>
