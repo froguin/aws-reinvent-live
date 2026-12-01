@@ -308,11 +308,6 @@ body.awsui-dark-mode li:has(.live-badge) > div {
   flex-wrap: wrap;
 }
 
-li:has(.session-chip-row .live-badge) > div {
-  box-shadow: 0 0 0 2px #db0000 !important;
-  border-radius: 16px;
-}
-
 .session-card-top {
   display: flex;
   align-items: center;
