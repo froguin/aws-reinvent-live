@@ -2,7 +2,7 @@
 // AWS YouTube 채널(Amazon Web Services, AWS Events)의 라이브·예정 스트림 목록에서 키노트 영상 ID를 찾아 src/youtube.json에 저장한다.
 // 영상이 아직 올라오지 않았으면 해당 키노트는 비워 두고, 사이트는 채널 /live 주소로 대체한다.
 //
-//   node scripts/sync-youtube.mjs
+//   node scripts/sync-youtube.mjs [--due-only] [--now=<ISO>]
 //
 // 제목에 'keynote', '2026', 키노트별 키워드가 모두 있는 영상만 받아들인다(지난해 영상 오인 방지).
 // 한 영상은 하나의 키노트에만 배정하고, 같은 키노트에 여러 영상이 맞으면 목록에서 가장 위 영상을 쓴다.
@@ -63,6 +63,34 @@ try {
 } catch {
   // 처음 실행
 }
+
+// --due-only: 영상 ID가 아직 없는 키노트 중 '시작 45분 전 ~ 종료' 구간에 든 것이 있을 때만 채널을 확인한다.
+// 영상을 찾은 키노트는 youtube.json에 들어가므로 이후에는 확인하지 않는다(자동 중단).
+// 시험용으로 --now=<ISO 시각>을 줄 수 있다.
+let allowed = null; // --due-only에서는 확인 대상 키노트의 영상만 받아들인다(이미 있는 ID를 덮어쓰지 않음)
+if (process.argv.includes("--due-only")) {
+  const nowArg = process.argv.find((a) => a.startsWith("--now="))?.slice(6);
+  const now = nowArg ? Date.parse(nowArg) : Date.now();
+  if (Number.isNaN(now)) {
+    console.error(`--now 값이 올바른 ISO 형식이 아닙니다: ${nowArg}`);
+    process.exit(1);
+  }
+  const src = readFileSync(fileURLToPath(new URL("../src/data.ts", import.meta.url)), "utf8");
+  const keynotes = [...src.matchAll(/id:\s*"([^"]+-keynote)",[\s\S]*?start:\s*"([^"]+)",\s*end:\s*"([^"]+)"/g)].map(
+    (m) => ({ id: m[1], start: Date.parse(m[2]), end: Date.parse(m[3]) })
+  );
+  if (keynotes.length === 0) {
+    console.warn("data.ts에서 키노트 일정을 읽지 못해 전체를 확인합니다.");
+  } else {
+    const due = keynotes.filter((k) => !current[k.id] && now >= k.start - 45 * 60_000 && now <= k.end);
+    if (due.length === 0) {
+      console.log("확인할 키노트가 없습니다(시작 45분 전 전이거나 종료 후이거나 영상이 이미 있음).");
+      process.exit(0);
+    }
+    allowed = new Set(due.map((k) => k.id));
+    console.log(`확인 대상: ${due.map((k) => k.id).join(", ")}`);
+  }
+}
 const found = {};
 let failed = 0;
 for (const [channel, path] of CHANNELS.flatMap((c) => ["streams", "live"].map((p) => [c, p]))) {
@@ -73,7 +101,7 @@ for (const [channel, path] of CHANNELS.flatMap((c) => ["streams", "live"].map((p
       seen.add(v.id);
       if (!ID_RE.test(v.id) || !/keynote/i.test(v.title) || !/2026/.test(v.title)) continue;
       const key = Object.keys(MATCH).find((k) => MATCH[k].every((re) => re.test(v.title)));
-      if (key && !found[key]) found[key] = v.id;
+      if (key && !found[key] && (!allowed || allowed.has(key))) found[key] = v.id;
     }
   } catch (e) {
     failed++;
