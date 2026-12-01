@@ -293,7 +293,24 @@ body.awsui-dark-mode li:has(.live-badge) > div {
 .keynote-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
+}
+
+.keynote-actions > a,
+.keynote-actions > button {
+  padding-inline: 11px !important;
+}
+
+.session-chip-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+li:has(.session-chip-row .live-badge) > div {
+  box-shadow: 0 0 0 2px #db0000 !important;
+  border-radius: 16px;
 }
 
 .session-card-top {

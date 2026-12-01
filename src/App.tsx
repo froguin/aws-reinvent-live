@@ -262,7 +262,7 @@ export default function App() {
                     YouTube 라이브
                   </Button>
                   <Button href={SUMMARY_COLLECTION_URL} target="_blank" iconName="external" iconAlign="right">
-                    요약 모음
+                    Readray 요약 모음
                   </Button>
                 </SpaceBetween>
               }
@@ -427,27 +427,34 @@ export default function App() {
                       const st = keynoteState(ev, nowMs);
                       return (
                         <div className="keynote-actions">
-                          {/* 버튼 세 개가 한 줄에 들어가도록 외부 링크 아이콘은 생략한다(모두 새 탭으로 열림). */}
+                          {/* 세 버튼이 한 줄에 들어가도록 .keynote-actions에서 버튼 좌우 여백을 줄인다. */}
                           <Button
                             variant={st === "live" || st === "preshow" ? "primary" : "normal"}
                             href={keynoteLiveUrl(ev)}
                             target="_blank"
+                            iconName="external"
+                            iconAlign="right"
                           >
                             {st === "done" ? "다시 보기" : "라이브 시청"}
                           </Button>
-                          <Button href={keynoteYoutubeUrl(ev, st)} target="_blank">
+                          <Button href={keynoteYoutubeUrl(ev, st)} target="_blank" iconName="external" iconAlign="right">
                             YouTube
                           </Button>
                           {st === "done" ? (
                             // 지난 키노트는 캘린더 저장 대신 Readray 요약(digest)으로 연결한다. 요약 주소가 아직 없으면 컬렉션으로 보낸다.
-                            <Button href={keynoteSummaryUrl(ev) ?? SUMMARY_COLLECTION_URL} target="_blank">
-                              {keynoteSummaryUrl(ev) ? "Readray 요약" : "Readray 요약 모음"}
+                            <Button
+                              href={keynoteSummaryUrl(ev) ?? SUMMARY_COLLECTION_URL}
+                              target="_blank"
+                              iconName="external"
+                              iconAlign="right"
+                            >
+                              요약
                             </Button>
                           ) : (
                             <>
                               {keynoteSummaryUrl(ev) && (
-                                <Button href={keynoteSummaryUrl(ev)} target="_blank">
-                                  Readray 요약
+                                <Button href={keynoteSummaryUrl(ev)} target="_blank" iconName="external" iconAlign="right">
+                                  요약
                                 </Button>
                               )}
                               {/* 캘린더 저장은 시작 전(프리쇼 이전)까지만 의미가 있다 */}
@@ -598,7 +605,15 @@ export default function App() {
                   return (
                     <SpaceBetween size="xxs">
                       <div className="session-card-top">
-                        <span className="session-code-chip">{s.type}</span>
+                        <span className="session-chip-row">
+                          <span className="session-code-chip">{s.type}</span>
+                          {Date.parse(s.start) <= nowMs && nowMs <= Date.parse(s.end) && (
+                            <span className="live-badge" role="status">
+                              <span className="live-dot" aria-hidden="true" />
+                              LIVE
+                            </span>
+                          )}
+                        </span>
                         <Button
                           variant={isStar ? "primary" : "normal"}
                           onClick={() => toggleStar(s.code)}
@@ -652,9 +667,19 @@ export default function App() {
                   {
                     id: "link",
                     content: (s) => (
-                      <Link href={s.url} external fontSize="body-s">
-                        {Date.parse(s.end) < nowMs ? "포털에서 다시 보기" : "포털에서 보기"}
-                      </Link>
+                      <Button
+                        variant={Date.parse(s.start) <= nowMs && nowMs <= Date.parse(s.end) ? "primary" : "normal"}
+                        href={s.url}
+                        target="_blank"
+                        iconName="external"
+                        iconAlign="right"
+                      >
+                        {Date.parse(s.end) < nowMs
+                          ? "포털에서 다시 보기"
+                          : Date.parse(s.start) <= nowMs
+                            ? "포털에서 라이브 시청"
+                            : "포털에서 보기"}
+                      </Button>
                     ),
                   },
                 ],
