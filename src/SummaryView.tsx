@@ -41,9 +41,12 @@ export default function SummaryView({ keynote }: { keynote: Keynote }) {
     window.scrollTo(0, 0);
     setSummary(null);
     setError(false);
-    loadSummary(keynote.id)
-      ?.then(setSummary)
-      .catch(() => setError(true));
+    const pending = loadSummary(keynote.id);
+    if (!pending) {
+      setError(true);
+      return;
+    }
+    pending.then(setSummary).catch(() => setError(true));
   }, [keynote.id]);
 
   return (

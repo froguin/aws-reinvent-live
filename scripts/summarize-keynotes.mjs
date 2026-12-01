@@ -119,7 +119,9 @@ const ts = (sec) => {
   const p = (n) => String(n).padStart(2, "0");
   return h ? `${h}:${p(m)}:${p(s)}` : `${p(m)}:${p(s)}`;
 };
+// 모델은 "mm:ss"/"h:mm:ss" 문자열로 주고, 한 번 정리한 요약은 초(숫자)로 갖고 있다. 둘 다 받는다.
 const parseTs = (v) => {
+  if (typeof v === "number") return Number.isInteger(v) ? v : NaN;
   const m = String(v).trim().match(/^(?:(\d+):)?(\d{1,2}):(\d{2})$/);
   return m ? Number(m[1] || 0) * 3600 + Number(m[2]) * 60 + Number(m[3]) : NaN;
 };
@@ -337,7 +339,7 @@ if (!cap.lines.length) {
 }
 const startSec = keynoteStart(cap.lines);
 const body = cap.lines.filter((l) => l.sec >= startSec);
-const duration = cap.length || body.at(-1).sec;
+const duration = cap.length || cap.lines.at(-1).sec;
 const transcript = body.map((l) => `[${ts(l.sec)}] ${l.text}`).join("\n");
 console.log(`${k.id}: 자막 ${body.length}줄, 본편 시작 ${ts(startSec)}, ${transcript.split(/\s+/).length}단어`);
 
@@ -386,6 +388,13 @@ for (let round = 1; round <= MAX_ROUNDS; round++) {
 }
 if (!clean) {
   console.error(`${k.id}: 검증을 통과하지 못해 저장하지 않습니다.`);
+  process.exit(2);
+}
+
+const items = summary.sections.flatMap((s) => s.items);
+const timed = items.filter((it) => it.t.length).length;
+if (timed < items.length * 0.8) {
+  console.error(`${k.id}: 영상 시각이 있는 항목이 ${timed}/${items.length}개뿐이라 저장하지 않습니다.`);
   process.exit(2);
 }
 

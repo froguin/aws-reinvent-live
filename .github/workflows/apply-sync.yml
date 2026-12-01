@@ -81,6 +81,7 @@ jobs:
             const key = process.env.IN_SUMMARY_KEY.trim();
             const raw = process.env.IN_SUMMARY;
             if (key || raw.trim()) {
+              if (!key || !raw.trim()) throw new Error("summary_key와 summary는 함께 넣어야 함");
               const youtube = JSON.parse(fs.readFileSync("src/youtube.json", "utf8"));
               if (!/^[a-z0-9-]+-keynote$/.test(key) || !youtube[key]) throw new Error("summary_key가 영상이 있는 키노트가 아님: " + key);
               const s = JSON.parse(raw);
