@@ -2,6 +2,7 @@ name: Apply synced links
 
 # YouTube는 GitHub Actions의 IP에서 오는 요청을 막아, 키노트·세션 영상과 라이브 종료 확인은
 # 운영자 PC에서 scripts/sync-*.mjs로 돌리고 그 결과(JSON)를 이 워크플로에 넘긴다.
+# 키노트 요약(scripts/summarize-keynotes.mjs, Bedrock)도 같은 PC에서 만들어 summary_key/summary로 넘긴다.
 # 이 워크플로는 값을 검증해 src/에 쓰고, 바뀌었으면 커밋·배포하고 새 키노트 영상은 이슈로 알린다.
 
 on:
@@ -17,6 +18,14 @@ on:
         default: ""
       live_status:
         description: src/live-status.json 내용 (비우면 그대로)
+        required: false
+        default: ""
+      summary_key:
+        description: 요약을 넣을 키노트 id (summary와 함께)
+        required: false
+        default: ""
+      summary:
+        description: src/summaries/<키노트 id>.json 내용
         required: false
         default: ""
 
@@ -44,6 +53,8 @@ jobs:
           IN_YOUTUBE: ${{ inputs.youtube }}
           IN_SESSION_YOUTUBE: ${{ inputs.session_youtube }}
           IN_LIVE_STATUS: ${{ inputs.live_status }}
+          IN_SUMMARY_KEY: ${{ inputs.summary_key }}
+          IN_SUMMARY: ${{ inputs.summary }}
         run: |
           node -e '
             const fs = require("node:fs");
@@ -65,13 +76,50 @@ jobs:
               if (!v || typeof v !== "object" || Object.keys(v).some((x) => x !== "endedAt")) throw new Error("live " + k);
               if (v.endedAt !== undefined && Number.isNaN(Date.parse(v.endedAt))) throw new Error("live endedAt " + k);
             });
+
+            // 키노트 요약: 키는 src/youtube.json에 있는 키노트여야 하고, 형식과 길이를 확인한다(사이트는 텍스트로만 그린다).
+            const key = process.env.IN_SUMMARY_KEY.trim();
+            const raw = process.env.IN_SUMMARY;
+            if (key || raw.trim()) {
+              if (!key || !raw.trim()) throw new Error("summary_key와 summary는 함께 넣어야 함");
+              const youtube = JSON.parse(fs.readFileSync("src/youtube.json", "utf8"));
+              if (!/^[a-z0-9-]+-keynote$/.test(key) || !youtube[key]) throw new Error("summary_key가 영상이 있는 키노트가 아님: " + key);
+              const s = JSON.parse(raw);
+              const text = (v, max, what) => {
+                if (typeof v !== "string" || !v.trim() || v.length > max) throw new Error("summary " + what);
+              };
+              const times = (t, what) => {
+                if (!Array.isArray(t) || t.length > 3 || t.some((n) => !Number.isInteger(n) || n < 0 || n > 6 * 3600)) throw new Error("summary 시각 " + what);
+              };
+              if (s.videoId !== youtube[key]) throw new Error("summary videoId가 키노트 영상과 다름");
+              if (!Number.isInteger(s.startSec) || s.startSec < 0) throw new Error("summary startSec");
+              if (Number.isNaN(Date.parse(s.generatedAt))) throw new Error("summary generatedAt");
+              text(s.writer, 60, "writer");
+              text(s.verifier, 60, "verifier");
+              if (!Number.isInteger(s.corrections) || s.corrections < 0) throw new Error("summary corrections");
+              text(s.overview, 600, "overview");
+              if (!Array.isArray(s.sections) || s.sections.length < 2 || s.sections.length > 20) throw new Error("summary sections");
+              for (const sec of s.sections) {
+                text(sec.title, 80, "section title");
+                if (!Array.isArray(sec.items) || !sec.items.length || sec.items.length > 15) throw new Error("summary items");
+                for (const it of sec.items) { text(it.text, 700, "item"); times(it.t, "item"); }
+              }
+              if (!Array.isArray(s.announcements) || s.announcements.length > 40) throw new Error("summary announcements");
+              for (const a of s.announcements) { text(a.name, 120, "announcement name"); text(a.desc, 400, "announcement"); times(a.t, "announcement"); }
+              const allowed = ["videoId", "startSec", "generatedAt", "writer", "verifier", "corrections", "overview", "sections", "announcements"];
+              if (Object.keys(s).some((x) => !allowed.includes(x))) throw new Error("summary에 모르는 필드가 있음");
+              fs.mkdirSync("src/summaries", { recursive: true });
+              fs.writeFileSync(`src/summaries/${key}.json`, JSON.stringify(s, null, 2) + "\n");
+            }
           '
 
       - name: Commit and deploy if changed
         env:
           GH_TOKEN: ${{ github.token }}
+          SUMMARY_KEY: ${{ inputs.summary_key }}
         run: |
-          FILES="src/youtube.json src/session-youtube.json src/live-status.json"
+          FILES="src/youtube.json src/session-youtube.json src/live-status.json src/summaries"
+          git add -N src/summaries 2>/dev/null || true
           if git diff --quiet -- $FILES; then
             echo "변경 없음"
             exit 0
@@ -86,7 +134,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add $FILES
-          git commit -m "chore: 키노트·세션 YouTube 영상·라이브 종료 상태 갱신"
+          if [ -n "$SUMMARY_KEY" ]; then
+            git commit -m "chore: $SUMMARY_KEY 요약 게시"
+          else
+            git commit -m "chore: 키노트·세션 YouTube 영상·라이브 종료 상태 갱신"
+          fi
           git push origin HEAD:main
           # GITHUB_TOKEN으로 push하면 다른 워크플로가 자동 실행되지 않으므로 배포를 직접 호출한다.
           gh workflow run deploy.yml --ref main
@@ -96,6 +148,6 @@ jobs:
             echo
             echo "$NEW"
             echo
-            echo 'Live from re:Invent 포털의 영상 주소는 `src/links.json`에, Readray에서 요약을 만든 뒤 주소를 `src/summaries.json`에 `"키노트-id": "https://readray.ai/..."` 형식으로 넣으면 카드에 "요약" 버튼이 나옵니다. 컬렉션: https://readray.ai/collections/177777?s=1'
+            echo 'Live from re:Invent 포털의 영상 주소는 `src/links.json`에 넣습니다. 요약은 라이브가 끝나 자막이 생기면 운영자 PC의 예약 작업이 자동으로 만들어 게시합니다.'
           } > "$RUNNER_TEMP/issue-body.md"
           gh issue create --title "키노트 YouTube 영상이 확인됐습니다" --body-file "$RUNNER_TEMP/issue-body.md"

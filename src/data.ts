@@ -1,6 +1,5 @@
 import sessionData from "./sessions.json";
 import youtubeIds from "./youtube.json";
-import summaryUrls from "./summaries.json";
 import directLinks from "./links.json";
 import sessionYoutubeIds from "./session-youtube.json";
 import liveStatus from "./live-status.json";
@@ -124,12 +123,47 @@ export function keynoteYoutubeUrl(ev: Keynote, state: KeynoteState): string {
   return state === "live" || state === "preshow" ? YOUTUBE_LIVE_URL : YOUTUBE_STREAMS_URL;
 }
 
-// 키노트별 Readray 요약 주소. src/summaries.json에 { "ceo-keynote": "https://readray.ai/..." }처럼 넣으면 카드에 "요약 보기"가 나온다.
-export const SUMMARY_COLLECTION_URL = "https://readray.ai/collections/177777?s=1";
+// 키노트 한국어 요약. scripts/summarize-keynotes.mjs가 YouTube 자막으로 만들어 src/summaries/<키노트 id>.json에 저장한다.
+// 요약 파일은 따로 나눠 빌드되어(지연 로딩) 요약 화면을 열 때만 내려받는다.
+export interface SummaryItem {
+  text: string;
+  t: number[]; // 근거가 되는 영상 시점(초)
+}
 
-export function keynoteSummaryUrl(ev: Keynote): string | undefined {
-  const url = (summaryUrls as Record<string, string>)[ev.id];
-  return url && /^https:\/\/(www\.)?readray\.ai\//.test(url) ? url : undefined;
+export interface KeynoteSummary {
+  videoId: string;
+  startSec: number;
+  generatedAt: string;
+  writer: string;
+  verifier: string;
+  corrections: number;
+  overview: string;
+  sections: { title: string; items: SummaryItem[] }[];
+  announcements: { name: string; desc: string; t: number[] }[];
+}
+
+const summaryFiles = import.meta.glob<KeynoteSummary>("./summaries/*.json", { import: "default" });
+const summaryFile = (id: string) => summaryFiles[`./summaries/${id}.json`];
+
+export function hasSummary(id: string): boolean {
+  return Boolean(summaryFile(id));
+}
+
+export function loadSummary(id: string): Promise<KeynoteSummary> | undefined {
+  return summaryFile(id)?.();
+}
+
+export const summaryHref = (id: string): string => `#summary/${id}`;
+
+export function youtubeAt(videoId: string, sec: number): string {
+  return `https://www.youtube.com/watch?v=${videoId}&t=${Math.max(0, Math.floor(sec))}s`;
+}
+
+export function formatOffset(sec: number): string {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = Math.floor(sec % 60);
+  return h ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
 }
 
 // 키노트별 Live from re:Invent 포털의 영상(media) 주소. src/links.json에 { "ceo-keynote": { "live": "https://livefromreinvent.virtual.awsevents.com/media/..." } }로 넣는다.
@@ -158,19 +192,28 @@ export function pad(n: number): string {
 export const KEYNOTE_OVERRUN_MS = 45 * 60 * 1000;
 export const SESSION_OVERRUN_MS = 15 * 60 * 1000;
 
-export function sessionIsLive(s: { start: string; end: string }, nowMs: number): boolean {
-  return Date.parse(s.start) <= nowMs && nowMs <= Date.parse(s.end) + SESSION_OVERRUN_MS;
+// YouTube 다시보기가 확인된 시각(scripts/sync-live-status.mjs가 src/live-status.json에 기록). 키노트는 id, 세션은 code가 키다.
+function endedAt(key: string): number | undefined {
+  const v = (liveStatus as Record<string, { endedAt?: string }>)[key]?.endedAt;
+  return v ? Date.parse(v) : undefined;
 }
 
-export function sessionIsDone(s: { end: string }, nowMs: number): boolean {
-  return nowMs > Date.parse(s.end) + SESSION_OVERRUN_MS;
+function sessionEndMs(s: { code: string; end: string }): number {
+  return endedAt(s.code) ?? Date.parse(s.end) + SESSION_OVERRUN_MS;
+}
+
+export function sessionIsLive(s: { code: string; start: string; end: string }, nowMs: number): boolean {
+  return Date.parse(s.start) <= nowMs && nowMs <= sessionEndMs(s);
+}
+
+export function sessionIsDone(s: { code: string; end: string }, nowMs: number): boolean {
+  return nowMs > sessionEndMs(s);
 }
 
 export function keynoteState(ev: Keynote, nowMs: number): KeynoteState {
   const startMs = Date.parse(ev.start);
-  // scripts/sync-live-status.mjs가 YouTube에서 실제 종료를 확인했으면 그 시각을, 아니면 예정 종료 + 여유 시간을 쓴다.
-  const endedAt = (liveStatus as Record<string, { endedAt?: string }>)[ev.id]?.endedAt;
-  const endMs = endedAt ? Date.parse(endedAt) : Date.parse(ev.end) + KEYNOTE_OVERRUN_MS;
+  // scripts/sync-live-status.mjs가 YouTube에서 실제 종료(다시보기 전환)를 확인했으면 그 시각을, 아니면 예정 종료 + 여유 시간을 쓴다.
+  const endMs = endedAt(ev.id) ?? Date.parse(ev.end) + KEYNOTE_OVERRUN_MS;
   const preMs = startMs - 30 * 60 * 1000;
   if (nowMs >= startMs && nowMs <= endMs) return "live";
   if (nowMs >= preMs && nowMs < startMs) return "preshow";

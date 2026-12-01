@@ -367,3 +367,21 @@ body.awsui-dark-mode .page-foot {
   align-items: center;
   gap: 12px;
 }
+
+/* 키노트 요약 화면 */
+.summary-list {
+  margin: 0;
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.65;
+}
+
+.summary-times {
+  display: inline-flex;
+  gap: 6px;
+  margin-left: 4px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
