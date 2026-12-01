@@ -4,13 +4,14 @@
 //
 //   node scripts/sync-catalog.mjs          # src/catalog.json 갱신
 //
-// 위젯 ID와 API 토큰은 카탈로그 공개 페이지에 그대로 들어 있는 값이다. 바뀌면 아래 상수만 고친다.
+// 위젯 ID와 API 토큰은 카탈로그 공개 페이지의 HTML에 그대로 들어 있는 브라우저용 공개 값이라 비밀이 아니다.
+// 바뀌면 환경 변수 RF_WIDGET_ID, RF_API_TOKEN으로 덮어쓰거나 아래 기본값을 고친다.
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const API = "https://catalog.awsevents.com/api/search";
-const WIDGET_ID = "5ZObaaeh1TYrOM0R9vAsog0Rf416BSgN";
-const API_TOKEN = "lT7vhIXFzcEl7hytvV6Le6Ekr0BunchS";
+const WIDGET_ID = process.env.RF_WIDGET_ID ?? "5ZObaaeh1TYrOM0R9vAsog0Rf416BSgN";
+const API_TOKEN = process.env.RF_API_TOKEN ?? "lT7vhIXFzcEl7hytvV6Le6Ekr0BunchS";
 const OUT = fileURLToPath(new URL("../src/catalog.json", import.meta.url));
 
 async function search(term, from) {

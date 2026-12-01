@@ -1,12 +1,12 @@
+import catalogData from "./catalog.json";
+import youtubeIds from "./youtube.json";
+
 export const LIVE_URL = "https://livefromreinvent.virtual.awsevents.com";
 export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@AWSEventsChannel";
 // 채널의 /live 주소는 방송 중이면 그 라이브 영상으로 바로 이동한다.
 export const YOUTUBE_LIVE_URL = `${YOUTUBE_CHANNEL_URL}/live`;
 export const YOUTUBE_STREAMS_URL = `${YOUTUBE_CHANNEL_URL}/streams`;
 export const CATALOG_URL = "https://catalog.awsevents.com/widget/awsevents/reinvent2026/1789077166970001KExa";
-
-import catalogData from "./catalog.json";
-import youtubeIds from "./youtube.json";
 
 export type KeynoteState = "live" | "preshow" | "upcoming" | "done";
 

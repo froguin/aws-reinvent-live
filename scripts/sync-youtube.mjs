@@ -30,7 +30,9 @@ async function page(path) {
   const start = html.indexOf("var ytInitialData = ");
   if (start < 0) throw new Error("ytInitialData not found");
   const json = html.slice(start + "var ytInitialData = ".length);
-  return JSON.parse(json.slice(0, json.indexOf(";</script>")));
+  const end = json.indexOf(";</script>");
+  if (end < 0) throw new Error("ytInitialData end marker not found");
+  return JSON.parse(json.slice(0, end));
 }
 
 function videos(node, out = []) {
@@ -48,6 +50,7 @@ function videos(node, out = []) {
         title: (node.videoRenderer.title?.runs ?? []).map((r) => r.text).join(""),
       });
     }
+    // 같은 영상이 여러 위치에 나와도 한 번만 담는다
     Object.values(node).forEach((n) => videos(n, out));
   }
   return out;
@@ -63,7 +66,10 @@ const found = {};
 let failed = 0;
 for (const path of ["streams", "live"]) {
   try {
+    const seen = new Set();
     for (const v of videos(await page(path))) {
+      if (seen.has(v.id)) continue;
+      seen.add(v.id);
       if (!ID_RE.test(v.id) || !/keynote/i.test(v.title) || !/2026/.test(v.title)) continue;
       const key = Object.keys(MATCH).find((k) => MATCH[k].every((re) => re.test(v.title)));
       if (key && !found[key]) found[key] = v.id;
