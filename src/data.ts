@@ -113,6 +113,11 @@ export const KST_DAYS: { key: string; label: string }[] = Array.from(
     return { key, label: `${key.slice(5).replace("-", "/")} (${wd})` };
   });
 
+// Live from re:Invent 포털에서 세션 제목으로 검색. 온라인으로 중계·다시보기되는 세션이면 결과에 나온다.
+export function portalSearchUrl(title: string): string {
+  return `${LIVE_URL}/search?keyword=${encodeURIComponent(title)}`;
+}
+
 export function sessionCatalogUrl(code: string): string {
   return `${CATALOG_URL}?search=${encodeURIComponent(code)}`;
 }
