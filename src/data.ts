@@ -1,5 +1,12 @@
+import catalogData from "./catalog.json";
+import youtubeIds from "./youtube.json";
+
 export const LIVE_URL = "https://livefromreinvent.virtual.awsevents.com";
-export const YOUTUBE_URL = "https://www.youtube.com/@AWSEventsChannel";
+export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@AWSEventsChannel";
+// 채널의 /live 주소는 방송 중이면 그 라이브 영상으로 바로 이동한다.
+export const YOUTUBE_LIVE_URL = `${YOUTUBE_CHANNEL_URL}/live`;
+export const YOUTUBE_STREAMS_URL = `${YOUTUBE_CHANNEL_URL}/streams`;
+export const CATALOG_URL = "https://catalog.awsevents.com/widget/awsevents/reinvent2026/1789077166970001KExa";
 
 export type KeynoteState = "live" | "preshow" | "upcoming" | "done";
 
@@ -16,10 +23,14 @@ export interface Keynote {
 
 export interface Session {
   code: string;
-  track: "ai" | "k8s" | "serverless" | "data";
-  trackLabel: string;
   title: string;
-  desc: string;
+  type: string;
+  topic: string;
+  level: string;
+  start: string;
+  end: string;
+  speakers: string[];
+  abstract: string;
 }
 
 export const KEYNOTES: Keynote[] = [
@@ -77,73 +88,43 @@ export const KEYNOTES: Keynote[] = [
   },
 ];
 
-export const SESSIONS: Session[] = [
-  {
-    code: "AIM204 / AIM364",
-    track: "ai",
-    trackLabel: "AI · Bedrock · AgentCore",
-    title: "Modern AI Stack: Bedrock, SageMaker AI & AgentCore 프로덕션 운영",
-    desc: "Amazon Bedrock과 SageMaker AI 선택 기준 및 AgentCore 기반 프로덕션 AI 에이전트 배포 패턴",
-  },
-  {
-    code: "AIM340",
-    track: "ai",
-    trackLabel: "AI · Bedrock · AgentCore",
-    title: "Amazon Bedrock AgentCore 기반 엔터프라이즈 고객 에이전트 구축",
-    desc: "PepsiCo 등 실제 엔터프라이즈 환경에서 AgentCore를 적용한 자율 고객 대응 아키텍처",
-  },
-  {
-    code: "DAT416",
-    track: "ai",
-    trackLabel: "AI · Bedrock · AgentCore",
-    title: "Aurora, RDS & Bedrock AgentCore 기반 거버넌스 에이전틱 검색",
-    desc: "하이브리드 벡터 검색과 데이터베이스 거버넌스를 결합한 프로덕션 에이전틱 RAG 패턴",
-  },
-  {
-    code: "ARC312-R / COM325",
-    track: "ai",
-    trackLabel: "AI · Bedrock · AgentCore",
-    title: "멀티 에이전트 오케스트레이션 vs 코레오그래피",
-    desc: "Step Functions와 EventBridge를 활용한 대규모 AgentCore 멀티 에이전트 워크플로 설계 비교",
-  },
-  {
-    code: "CON201",
-    track: "k8s",
-    trackLabel: "Kubernetes · EKS",
-    title: "The Future of Kubernetes on AWS (Amazon EKS 리더십)",
-    desc: "멀티 클러스터 플랫폼 엔지니어링, 엣지 실행, 대규모 Amazon EKS 신기능 및 스케일링 전략",
-  },
-  {
-    code: "SVS207",
-    track: "serverless",
-    trackLabel: "Serverless · Lambda",
-    title: "Lambda 신형 실행 모델로 컴퓨트 스택 현대화",
-    desc: "Durable Functions, Lambda Managed Instances, Lambda MicroVMs 등 차세대 실행 패러다임",
-  },
-  {
-    code: "API314-R",
-    track: "serverless",
-    trackLabel: "Serverless · Lambda",
-    title: "AWS Lambda Durable Functions 딥다이브",
-    desc: "장기 실행·상태 유지 서버리스 워크플로와 AI 에이전트 연동 패턴 심층 해설",
-  },
-  {
-    code: "ANT314",
-    track: "data",
-    trackLabel: "S3 · Data",
-    title: "Amazon S3 Tables & Apache Iceberg 고성능 분석 아키텍처",
-    desc: "S3 Tables 기반 레이크하우스 가속화 및 스토리지 티어 비용 최적화 전략",
-  },
-];
+// scripts/sync-catalog.mjs가 공식 카탈로그에서 받아 둔 라이브 중계(Simulcast·Mainstage) 세션.
+export const SESSIONS: Session[] = (catalogData as { sessions: Session[] }).sessions;
 
-export const TRACK_OPTIONS = [
-  { key: "all", label: "전체" },
-  { key: "ai", label: "AI · Bedrock · AgentCore" },
-  { key: "k8s", label: "Kubernetes · EKS" },
-  { key: "serverless", label: "Serverless · Lambda" },
-  { key: "data", label: "S3 · Data" },
-  { key: "starred", label: "★ 관심 세션" },
-] as const;
+export const TOPICS: string[] = Array.from(new Set(SESSIONS.map((s) => s.topic))).sort((a, b) => {
+  const ca = SESSIONS.filter((s) => s.topic === a).length;
+  const cb = SESSIONS.filter((s) => s.topic === b).length;
+  return cb - ca || a.localeCompare(b);
+});
+
+const kstDayFmt = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" });
+export const kstDay = (iso: string): string => kstDayFmt.format(new Date(iso));
+
+export const KST_DAYS: { key: string; label: string }[] = Array.from(
+  new Set(SESSIONS.map((s) => kstDay(s.start)))
+)
+  .sort()
+  .map((key) => {
+    const d = new Date(`${key}T00:00:00+09:00`);
+    const wd = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", weekday: "short" }).format(d);
+    return { key, label: `${key.slice(5).replace("-", "/")} (${wd})` };
+  });
+
+export function sessionCatalogUrl(code: string): string {
+  return `${CATALOG_URL}?search=${encodeURIComponent(code)}`;
+}
+
+// 키노트 YouTube 주소. scripts/sync-youtube.mjs가 찾은 영상 ID가 있으면 그 영상으로 바로 연결하고,
+// 없으면 방송 중일 때는 채널 /live(현재 라이브로 바로 이동), 그 외에는 채널 스트림 목록으로 연결한다.
+export function keynoteYoutubeUrl(ev: Keynote, state: KeynoteState): string {
+  const id = (youtubeIds as Record<string, string>)[ev.id];
+  if (id) return `https://www.youtube.com/watch?v=${id}`;
+  return state === "live" || state === "preshow" ? YOUTUBE_LIVE_URL : YOUTUBE_STREAMS_URL;
+}
+
+export function hasYoutubeVideo(ev: Keynote): boolean {
+  return Boolean((youtubeIds as Record<string, string>)[ev.id]);
+}
 
 export function pad(n: number): string {
   return String(n).padStart(2, "0");
