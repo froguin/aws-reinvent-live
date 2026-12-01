@@ -16,5 +16,5 @@ AWS re:Invent 2026(Nov 30 – Dec 4, 2026) 5대 공식 키노트와 주요 라�
 
 - 키노트 요약 링크: Readray 공개 컬렉션의 요약(digest)을 `scripts/sync-summaries.mjs`가 YouTube 영상 ID로 키노트와 맞춰 `src/summaries.json`에 저장합니다(15분마다 자동, 행사 후 중단). 지난 키노트 카드에는 `.ics` 대신 이 요약 링크가 나오고, 요약이 아직 없으면 컬렉션으로 연결됩니다. 직접 넣을 수도 있습니다(`readray.ai` 주소만 허용). Readray는 공개 API 문서가 없어 컬렉션 페이지가 쓰는 조회 주소를 읽으므로 형식이 바뀌면 동기화가 실패할 수 있습니다.
 
-- 세션 카탈로그: `node scripts/sync-catalog.mjs` — 공식 카탈로그(catalog.awsevents.com)의 라이브 중계(Simulcast·Mainstage) 세션을 `src/catalog.json`에 저장합니다. 키노트는 `src/data.ts`의 `KEYNOTES`에서 따로 관리합니다.
+- 온라인 세션 목록: `src/sessions.json` — Live from re:Invent 포털 [아젠다](https://livefromreinvent.virtual.awsevents.com/agenda)의 세션(키노트 제외)과 각 세션의 포털 영상 주소입니다. 포털은 브라우저에서만 목록을 불러오므로, 아젠다 페이지에서 "View Earlier/Later Sessions"를 끝까지 펼친 뒤 카드 정보를 모아 갱신합니다. 키노트는 `src/data.ts`의 `KEYNOTES`에서 따로 관리합니다.
 - 키노트 YouTube 영상: `node scripts/sync-youtube.mjs` — Amazon Web Services·AWS Events 채널의 스트림 목록에서 키노트 영상 ID를 찾아 `src/youtube.json`에 저장합니다. ID가 있으면 해당 영상으로 바로 연결하고, 없으면 방송 중에는 Amazon Web Services 채널 `/live`(현재 라이브로 바로 이동), 그 외에는 채널 스트림 목록으로 연결합니다.

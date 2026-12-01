@@ -1,0 +1,577 @@
+{
+ "source": "https://livefromreinvent.virtual.awsevents.com/agenda",
+ "collected": "2026-12-01",
+ "count": 39,
+ "sessions": [
+  {
+   "code": "1_gaxqu4hq",
+   "title": "A leader's guide to the AI you haven't seen yet",
+   "type": "Senior Leaders",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-11-30T17:00:00Z",
+   "end": "2026-11-30T18:00:00Z",
+   "speakers": [
+    "Dr. Matt Wood (Chief AI and Tech Officer, AWS)",
+    "Ishit Vachhrajani (Director, Tech Evangelism, AWS)"
+   ],
+   "abstract": "Most AI strategy is built for the AI leaders can see. The models in production today are the constrained ones, gated by capacity and cost, and that gate is lifting. When it lifts, a dozen breakthrough applications become…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leaders%20guide%20to%20the%20AI%20you%20havent%20seen%20yet/1_gaxqu4hq"
+  },
+  {
+   "code": "1_brlgfpn6",
+   "title": "What makes a model trustworthy?",
+   "type": "Showcase",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-11-30T17:00:00Z",
+   "end": "2026-11-30T18:00:00Z",
+   "speakers": [
+    "Kay Firth-Butterfield (Good Tech Advisory)",
+    "Chris Vanderschuere (Executive in Residence, Reflection)"
+   ],
+   "abstract": "Every team shipping AI has to pick a model that fits the use case and own the trade-offs that come with it. Kay Firth-Butterfield leads Anthropic, NVIDIA, and Reflection through how they think about that choice: what wei…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/What%20makes%20a%20model%20trustworthy/1_brlgfpn6"
+  },
+  {
+   "code": "1_jhze36z0",
+   "title": "A leader's guide to how AI is changing Amazon’s ways of working",
+   "type": "Senior Leaders",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-11-30T18:30:00Z",
+   "end": "2026-11-30T19:30:00Z",
+   "speakers": [
+    "Stephen Brozovich (Executive in Residence, AWS)",
+    "Ian Wilson (Amazon)"
+   ],
+   "abstract": "AI is changing how Amazon hires, builds, manages, and deploys teams across every function to innovate and deliver on behalf of customers. This session shares Amazon's emerging framework: the mental models fueling transfo…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leaders%20guide%20to%20how%20AI%20is%20changing%20Amazon%E2%80%99s%20ways%20of%20working/1_jhze36z0"
+  },
+  {
+   "code": "1_zaohoh2d",
+   "title": "Built for people: Frontline AI with the Now Go Build CTO Fellows",
+   "type": "Showcase",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-11-30T18:30:00Z",
+   "end": "2026-11-30T19:30:00Z",
+   "speakers": [
+    "Alexandra Kroenert (Soma Rights)",
+    "Miriam Chickering (The Frank Foundation)"
+   ],
+   "abstract": "Join Amazon.com VP and CTO Dr. Werner Vogels for a candid, practitioner-led conversation with four leaders from the Now Go Build CTO Fellowship. While most AI discussions focus on what technology can do, these nonprofit…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/Built%20for%20people%3A%20Frontline%20AI%20with%20the%20Now%20Go%20Build%20CTO%20Fellows/1_zaohoh2d"
+  },
+  {
+   "code": "1_nnuw3adr",
+   "title": "A leader's guide to predicting and proving AI value",
+   "type": "Senior Leaders",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-11-30T20:00:00Z",
+   "end": "2026-11-30T21:00:00Z",
+   "speakers": [
+    "Chris Hennesey (Executive in Residence, AWS)",
+    "Lindsey Drake (VP, Amazon)"
+   ],
+   "abstract": "Every organization faces the same AI questions: How do we predict and manage costs? How do we prove value when outcomes are hard to measure? How do we move fast without losing control? Two finance leaders, one advising e…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leaders%20guide%20to%20predicting%20and%20proving%20AI%20value/1_nnuw3adr"
+  },
+  {
+   "code": "1_ofewyw81",
+   "title": "What AI can't automate",
+   "type": "Showcase",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-11-30T20:30:00Z",
+   "end": "2026-11-30T21:30:00Z",
+   "speakers": [
+    "David Nalley (Director Developer Experience, AWS)",
+    "Kelsey Hightower (AWS)"
+   ],
+   "abstract": "You're being asked to automate more of your own work every quarter. Kelsey Hightower, one of the most trusted voices in cloud-native, talks through what intelligent automation actually means for platform engineering: whi…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/What%20AI%20cant%20automate/1_ofewyw81"
+  },
+  {
+   "code": "1_biw8s9vk",
+   "title": "A leader's guide to modernizing systems for AI, with AI",
+   "type": "Senior Leaders",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-11-30T21:30:00Z",
+   "end": "2026-11-30T22:30:00Z",
+   "speakers": [
+    "Matthias Patzak (Executive in Residence, AWS)",
+    "Sree Ratnasinghe (Director, Customer Solutions, AWS)"
+   ],
+   "abstract": "Every enterprise faces the same sequencing problem: \"Before we can deploy AI, we need to fix our legacy systems.\" This is technology's most expensive false binary. Organizations that made real progress rejected that sequ…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leaders%20guide%20to%20modernizing%20systems%20for%20AI%2C%20with%20AI/1_biw8s9vk"
+  },
+  {
+   "code": "1_sj8ynpld",
+   "title": "Beyond capability: Designing AI for an era of converged privacy & trust",
+   "type": "Showcase",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-11-30T22:00:00Z",
+   "end": "2026-11-30T23:00:00Z",
+   "speakers": [
+    "Jamie Angell (Director, AWS)",
+    "Gerald Friedland (Principal Scientist - AuroML, AWS)"
+   ],
+   "abstract": "As AI advances faster than the frameworks meant to govern it, technology, safety, and privacy are converging. The defining question of the next era is no longer just how fast we can build, but how we design AI systems th…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/Beyond%20capability%3A%20Designing%20AI%20for%20an%20era%20of%20converged%20privacy%20%20trust/1_sj8ynpld"
+  },
+  {
+   "code": "1_mya9r329",
+   "title": "A leader's guide to advanced teams models in an agentic world",
+   "type": "Senior Leaders",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-11-30T23:00:00Z",
+   "end": "2026-12-01T00:00:00Z",
+   "speakers": [
+    "Carrie Wood (Amazon)",
+    "Jonathan Allen (Executive in Residence, AWS)"
+   ],
+   "abstract": "Agents made execution cheap. The work did not disappear. It moved into deciding what should exist, checking what agents produce, and owning it when something breaks. Most team designs were not built for that. This sessio…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leaders%20guide%20to%20advanced%20teams%20models%20in%20an%20agentic%20world/1_mya9r329"
+  },
+  {
+   "code": "1_5z5xj17a",
+   "title": "Securing AI Agents on AgentCore",
+   "type": "Build & Innovate",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-01T00:00:00Z",
+   "end": "2026-12-01T01:30:00Z",
+   "speakers": [
+    "Prabhu G (SMB Focus, Solutions Architect, AWS)",
+    "Joe Huang (Technical Trainer, AWS)"
+   ],
+   "abstract": "A customer runs a support agent on Amazon Bedrock AgentCore that reaches destinations nobody reviewed and takes requests from any caller. In this SimuLearn session, you work the case as their security expert. Behind Amaz…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/Securing%20AI%20Agents%20on%20AgentCore/1_5z5xj17a"
+  },
+  {
+   "code": "1_fee4zu9y",
+   "title": "Why do we want robots to be like us?",
+   "type": "Showcase",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-01T00:00:00Z",
+   "end": "2026-12-01T01:00:00Z",
+   "speakers": [
+    "Dr. Catie Cuan (Founder and CEO, ART Lab)",
+    "Simone Giertz (Founder, Yetch)"
+   ],
+   "abstract": "Robots don't need faces, personalities, or a sense of humor, yet we keep building them in our own image. AWS's Director of Frontier AI Science and Engineering Sri Elaprolu digs into that instinct with Catie Cuan, a chore…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/Why%20do%20we%20want%20robots%20to%20be%20like%20us/1_fee4zu9y"
+  },
+  {
+   "code": "1_ccsv5udx",
+   "title": "A leader's guide to how Amazon built its data foundation for agents",
+   "type": "Senior Leaders",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-01T00:30:00Z",
+   "end": "2026-12-01T01:30:00Z",
+   "speakers": [
+    "G2 Krishnamoorthy (VP, AWS Database Services, AWS)",
+    "Anas Fattahi (VP, Amazon)"
+   ],
+   "abstract": "Organizations racing to put AI agents on top of their data keep hitting the same walls: security, privacy, scale, and data they can't trust. In this session, Anas Fattahi (VP, Amazon Business Data Technologies) and G2 Kr…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leaders%20guide%20to%20how%20Amazon%20built%20its%20data%20foundation%20for%20agents/1_ccsv5udx"
+  },
+  {
+   "code": "1_fyd70xur",
+   "title": "Inside Amazon S3: How a one-page design reached planetary scale",
+   "type": "Build & Innovate",
+   "topic": "Storage",
+   "level": "",
+   "start": "2026-12-01T19:00:00Z",
+   "end": "2026-12-01T20:00:00Z",
+   "speakers": [
+    "George Porter (Sr. Principal Engineer, AWS)",
+    "James Bornholt (Sr. Principal Engineer, AWS)"
+   ],
+   "abstract": "When Amazon S3 launched in 2006, its design requirements fit one page: scalable, reliable, fast, inexpensive, simple, with no single points of failure. The system was built to treat component failure as normal and use sc…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/Inside%20Amazon%20S3%3A%20How%20a%20one-page%20design%20reached%20planetary%20scale/1_fyd70xur"
+  },
+  {
+   "code": "1_m3m73b50",
+   "title": "A leader's guide to scaling AI adoption without losing control",
+   "type": "Senior Leaders",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-01T20:00:00Z",
+   "end": "2026-12-01T21:00:00Z",
+   "speakers": [
+    "Erin Kraemer (Sr. Principal, PMT-ES, AWS)",
+    "Daniel Slater (Executive in Residence, AWS)"
+   ],
+   "abstract": "I gave the organization AI tools — why did adoption stall? Most enterprises equip teams with AI and expect transformation to follow. It doesn't. Amazon scaled agentic AI to thousands of production deployments not by mand…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leaders%20guide%20to%20scaling%20AI%20adoption%20without%20losing%20control/1_m3m73b50"
+  },
+  {
+   "code": "1_52af7z7j",
+   "title": "How AI agents are changing the way engineering teams work",
+   "type": "Showcase",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-01T20:30:00Z",
+   "end": "2026-12-01T21:30:00Z",
+   "speakers": [
+    "Darko Mesaros (Principal Evangelist, Tech, AWS)",
+    "Angie Jones (VP, Agentic AI Foundation)"
+   ],
+   "abstract": "AI agents are changing software engineering, and the industry is still figuring out what it takes to make them work at scale. In this candid interview, Angie Jones, VP of the Agentic AI Foundation and former VP of Agenti…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/How%20AI%20agents%20are%20changing%20the%20way%20engineering%20teams%20work/1_52af7z7j"
+  },
+  {
+   "code": "1_hlcvb1wc",
+   "title": "A leader's guide to what separates AI leaders from the rest",
+   "type": "Senior Leaders",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-01T21:30:00Z",
+   "end": "2026-12-01T22:30:00Z",
+   "speakers": [
+    "Tom Godden (Executive in Residence, AWS)"
+   ],
+   "abstract": "In early 2026, the Reimagine research program interviewed senior technology leaders under conditions of candor: off-the-record, non-attributable, no marketing follow-up. What they said contradicts the prevailing conferen…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leaders%20guide%20to%20what%20separates%20AI%20leaders%20from%20the%20rest/1_hlcvb1wc"
+  },
+  {
+   "code": "1_inibyad6",
+   "title": "AI can predict your health. Can it change it?",
+   "type": "Showcase",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-01T22:00:00Z",
+   "end": "2026-12-01T23:00:00Z",
+   "speakers": [
+    "Melissa Iftimie (Founder and Executice Director, Eve's Ark)",
+    "Shan Jegatheeswaran (Senior Vice President, J&J MedTech)"
+   ],
+   "abstract": "Health AI has gotten very good at predicting who will get sick. Improving what happens next is much harder. Researchers and industry leaders working on that gap share what it takes to move a model from a published result…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/AI%20can%20predict%20your%20health.%20Can%20it%20change%20it/1_inibyad6"
+  },
+  {
+   "code": "1_9d609h7k",
+   "title": "A leader's guide to escaping proof-of-concept purgatory",
+   "type": "Senior Leaders",
+   "topic": "Analytics",
+   "level": "",
+   "start": "2026-12-01T23:00:00Z",
+   "end": "2026-12-02T00:00:00Z",
+   "speakers": [
+    "Rahul Pathak (VP, Data & AI GTM, AWS)"
+   ],
+   "abstract": "Drawing on 1,000+ customer conversations about building competitive advantage with data and AI, Rahul Pathak, VP of AWS Data & AI GTM, shares what separates organizations getting real value from agentic AI from those stu…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leaders%20guide%20to%20escaping%20proof-of-concept%20purgatory/1_9d609h7k"
+  },
+  {
+   "code": "1_ds2suedd",
+   "title": "Automate Investigations to Resolve Application Failures with AWS DevOps Agent",
+   "type": "Build & Innovate",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-02T00:00:00Z",
+   "end": "2026-12-02T01:30:00Z",
+   "speakers": [
+    "David Carbone (Technical Trainer, AWS)"
+   ],
+   "abstract": "Every minute of downtime is a minute your customers notice. What if an agent could correlate your logs, metrics, and change history the moment an application fails? In this hands-on lab, use AWS DevOps Agent to autonomou…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/Automate%20Investigations%20to%20Resolve%20Application%20Failures%20with%20AWS%20DevOps%20Agent/1_ds2suedd"
+  },
+  {
+   "code": "1_i3t4h046",
+   "title": "A leader's guide to moving from AI investment gridlock to acceleration",
+   "type": "Senior Leaders",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-02T00:30:00Z",
+   "end": "2026-12-02T01:30:00Z",
+   "speakers": [
+    "Paul Krebs (Executive in Residence, AWS)",
+    "Chris Hennesey (Executive in Residence, AWS)"
+   ],
+   "abstract": "Fund the platform or the use case? Demand proof before investing, or invest to generate the proof? These decisions determine whether AI compounds or stalls, and can't wait for the annual budget cycle. To move at the pace…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leaders%20guide%20to%20moving%20from%20AI%20investment%20gridlock%20to%20acceleration/1_i3t4h046"
+  },
+  {
+   "code": "1_8y2tbfmi",
+   "title": "A leader's guide to security at the speed of AI, powered by Mythos",
+   "type": "Senior Leaders",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-02T18:30:00Z",
+   "end": "2026-12-02T19:30:00Z",
+   "speakers": [
+    "Rush Carskadden (Director, Amazon)",
+    "Sarah Davenport (Director, Amazon)"
+   ],
+   "abstract": "As AI capabilities advance, so do the capabilities of those who attack software. The pace of modern development has outgrown point-in-time security reviews, leaving vulnerabilities exploitable longer than any leader shou…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leaders%20guide%20to%20security%20at%20the%20speed%20of%20AI%2C%20powered%20by%20Mythos/1_8y2tbfmi"
+  },
+  {
+   "code": "1_d56s5dl9",
+   "title": "The cost of compute",
+   "type": "Showcase",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-02T18:30:00Z",
+   "end": "2026-12-02T19:30:00Z",
+   "speakers": [
+    "Alexis Bateman (Director of Global Sustainability, AWS)",
+    "Ts. Shahril Mokhtar (Head of Technology & Digital, Malaysia Petroleum Management (MPM))"
+   ],
+   "abstract": "AI demand is growing, which has downstream effects on the grid, the water supply, and the communities that host data centers. Voices from energy, policy, and global systems design lay out the real tradeoffs of scaling co…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/The%20cost%20of%20compute/1_d56s5dl9"
+  },
+  {
+   "code": "1_ckv7dozg",
+   "title": "A leader's guide to what your board must know about AI (and shouldn't)",
+   "type": "Senior Leaders",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-02T20:00:00Z",
+   "end": "2026-12-02T21:00:00Z",
+   "speakers": [
+    "Mario Thomas (Head of Applied AI/ET Strategy, AWS)",
+    "Jennifer Nason (Rio Tinto)"
+   ],
+   "abstract": "Your board is asking about AI — and that's a good thing. Their curiosity is the opening you need. But that attention can create more heat than light: dashboards and benchmarks that generate activity without moving the or…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leaders%20guide%20to%20what%20your%20board%20must%20know%20about%20AI%20(and%20shouldnt)/1_ckv7dozg"
+  },
+  {
+   "code": "1_5h2ylrlp",
+   "title": "Testing in prod, building in public: An interview with Charity Majors",
+   "type": "Showcase",
+   "topic": "Developer Tools",
+   "level": "",
+   "start": "2026-12-02T20:30:00Z",
+   "end": "2026-12-02T21:30:00Z",
+   "speakers": [
+    "Laura Grit (VP and Distinguished Engineer, AWS)",
+    "Charity Majors (Co-founder and CEO, Honeycomb.io)"
+   ],
+   "abstract": "AI has made our systems more difficult to reason about, and the right questions nearly impossible to anticipate. Charity Majors was asking those questions long before AI showed up, usually loudly, and often before anyone…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/Testing%20in%20prod%2C%20building%20in%20public%3A%20An%20interview%20with%20Charity%20Majors/1_5h2ylrlp"
+  },
+  {
+   "code": "1_4gtakryr",
+   "title": "A leader’s guide to governing AI, on behalf of humans",
+   "type": "Senior Leaders",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-02T21:30:00Z",
+   "end": "2026-12-02T22:30:00Z",
+   "speakers": [
+    "Dr. Bernadette Han (Executive in Residence, American Psychological Association)",
+    "Ryan Seaman (Executive in Residence, AWS)"
+   ],
+   "abstract": "AI deployments can reason, problem-solve, and act with increasing agency. Leaving governance models built for deterministic software no longer sufficient. AWS Executive in Residence Ryan Seaman and Dr. Bernadette Han, or…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leader%E2%80%99s%20guide%20to%20governing%20AI%2C%20on%20behalf%20of%20humans/1_4gtakryr"
+  },
+  {
+   "code": "1_ss455i1v",
+   "title": "Architects of literacy: Building AI tools for the next generation",
+   "type": "Showcase",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-02T22:00:00Z",
+   "end": "2026-12-02T23:00:00Z",
+   "speakers": [
+    "Chris Melissinos (Principal Evangelist, AoA, AWS)",
+    "Amanda Bickerstaff (Co-Founder & CEO, AI for Education)"
+   ],
+   "abstract": "AI arrived in classrooms before most schools had a policy for it. Students use it daily, teachers are improvising, and the skills employers want keep shifting. Bringing together architects shaping the future of global le…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/Architects%20of%20literacy%3A%20Building%20AI%20tools%20for%20the%20next%20generation/1_ss455i1v"
+  },
+  {
+   "code": "1_mqyangsv",
+   "title": "A leader’s guide to master AI-native software development",
+   "type": "Senior Leaders",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-02T23:00:00Z",
+   "end": "2026-12-03T00:00:00Z",
+   "speakers": [
+    "Matthias Patzak (Executive in Residence, AWS)",
+    "Laura Tacho (Senior Principal, Technologist, AWS)"
+   ],
+   "abstract": "Your developers are faster with AI. Your organization isn't. AI tools accelerate individual teams, but organizational outcomes depend on what happens between teams: coordination, dependencies, and end-to-end value stream…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leader%E2%80%99s%20guide%20to%20master%20AI-native%20software%20development/1_mqyangsv"
+  },
+  {
+   "code": "1_f6a3uf2i",
+   "title": "Build Reliable AI Agents on AWS with Amazon SageMaker AI and Amazon Bedrock",
+   "type": "Build & Innovate",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-02T23:30:00Z",
+   "end": "2026-12-03T01:30:00Z",
+   "speakers": [
+    "Marilia Brito (Technical Training Leader, AWS)"
+   ],
+   "abstract": "When your data changes frequently, RAG helps your agent access the latest information at query time. Fine-tuning an LLM with domain data brings precision in how the agent responds and executes. In this hands-on lab, buil…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/Build%20Reliable%20AI%20Agents%20on%20AWS%20with%20Amazon%20SageMaker%20AI%20and%20Amazon%20Bedrock/1_f6a3uf2i"
+  },
+  {
+   "code": "1_4b5ka6wj",
+   "title": "Who gets to decide the future?",
+   "type": "Showcase",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-03T00:00:00Z",
+   "end": "2026-12-03T01:00:00Z",
+   "speakers": [
+    "Baratunde Thurston",
+    "Arvind Narayanan (Professor of Computer Science, Princeton University)"
+   ],
+   "abstract": "All week you'll hear what technology will do. This conversation argues that you're the ones deciding. One of tech's most compelling storytellers, joins an expert in tech societal impacts, and an acclaimed novelist who im…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/Who%20gets%20to%20decide%20the%20future/1_4b5ka6wj"
+  },
+  {
+   "code": "1_5je8spsf",
+   "title": "A leader's guide to reimagining complex business processes with agents",
+   "type": "Senior Leaders",
+   "topic": "Application Integration",
+   "level": "",
+   "start": "2026-12-03T00:30:00Z",
+   "end": "2026-12-03T01:30:00Z",
+   "speakers": [
+    "Romeo Radanyi (VP, AI Ventures & Tech M&A, Thomson Reuters)",
+    "Simone Zucchet (Solutions Architecture Manager, AWS)"
+   ],
+   "abstract": "Most enterprises use AI as an assistant, automating individual tasks for incremental 20% gains. The leaders unlocking profound productivity gains are doing something different: reimagining entire business processes from…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leaders%20guide%20to%20reimagining%20complex%20business%20processes%20with%20agents/1_5je8spsf"
+  },
+  {
+   "code": "1_x3leah2j",
+   "title": "A leader's guide to why agentic AI just made your data problem urgent",
+   "type": "Senior Leaders",
+   "topic": "Analytics",
+   "level": "",
+   "start": "2026-12-03T17:00:00Z",
+   "end": "2026-12-03T18:00:00Z",
+   "speakers": [
+    "Tom Godden (Executive in Residence, AWS)",
+    "Karolis Urbonas (Director, Science & Analytics, AWS)"
+   ],
+   "abstract": "The data problem you tolerated for years just became an emergency. Agents do not politely work around missing metadata. They guess confidently, and you find out three weeks later. Enterprises assumed they could solve AI…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/A%20leaders%20guide%20to%20why%20agentic%20AI%20just%20made%20your%20data%20problem%20urgent/1_x3leah2j"
+  },
+  {
+   "code": "1_8ievugh4",
+   "title": "Signal and noise: Robin Thede interviews Arvind Narayanan",
+   "type": "Showcase",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-03T17:00:00Z",
+   "end": "2026-12-03T18:00:00Z",
+   "speakers": [
+    "Robin Thede (Author)",
+    "Arvind Narayanan (Professor of Computer Science, Princeton University)"
+   ],
+   "abstract": "You’ve spent all week being told what AI will do. Now watch someone refuse to take “it’s complicated” for an answer. Robin Thede—comedian, writer, actor, producer, and creator of the Emmy Award–Winning A Black Lady Sketc…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/Signal%20and%20noise%3A%20Robin%20Thede%20interviews%20Arvind%20Narayanan/1_8ievugh4"
+  },
+  {
+   "code": "1_l147zzm6",
+   "title": "Who's missing from your model?",
+   "type": "Showcase",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-03T18:30:00Z",
+   "end": "2026-12-03T19:30:00Z",
+   "speakers": [
+    "Michael Running Wolf (Co-founder, First Languages AI Reality (FLAIR))",
+    "Diya Wynn (Principal Evangelist, Tech, AWS)"
+   ],
+   "abstract": "Every dataset reflects choices about who is included. Researchers working on fairness in machine learning and Indigenous language technology examine who's absent from the data, teams, and user bases behind today's AI. Th…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/Whos%20missing%20from%20your%20model/1_l147zzm6"
+  },
+  {
+   "code": "1_4b1lhelw",
+   "title": "The Future of Security",
+   "type": "Security",
+   "topic": "Security & Identity",
+   "level": "",
+   "start": "2026-12-03T19:00:00Z",
+   "end": "2026-12-03T20:00:00Z",
+   "speakers": [],
+   "abstract": "AI has changed security forever. For decades, security was built for humans: dashboards, queries, alerts. That model can no longer keep up when the system and threats are both moving at machine speed. The future of secur…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/The%20Future%20of%20Security/1_4b1lhelw"
+  },
+  {
+   "code": "1_f7jv1cjs",
+   "title": "The history of servers, the cloud, and what’s next",
+   "type": "Showcase",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-03T20:30:00Z",
+   "end": "2026-12-03T21:30:00Z",
+   "speakers": [
+    "Laura Tacho (Senior Principal, Technologist, AWS)",
+    "Bryan Cantrill (Co-founder and CTO, Oxide Computer Company)"
+   ],
+   "abstract": "From the dot-com boom and bust to the rise of the public cloud to today's AI-driven demand, infrastructure has changed as much as software has. What does that history teach us about what comes next? Every abstraction hid…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/The%20history%20of%20servers%2C%20the%20cloud%2C%20and%20what%E2%80%99s%20next/1_f7jv1cjs"
+  },
+  {
+   "code": "1_c4kjes63",
+   "title": "EC2 at 20: Rebuilding the control plane while it is running",
+   "type": "Build & Innovate",
+   "topic": "Compute",
+   "level": "",
+   "start": "2026-12-03T21:00:00Z",
+   "end": "2026-12-03T22:00:00Z",
+   "speakers": [
+    "Don McGarry (Principal Engineer, AWS)"
+   ],
+   "abstract": "Amazon EC2 launched in 2006 as four services backed by a single MySQL database. Twenty years later, it is one of the largest distributed systems ever built — and most of that original architecture had to be replaced wh…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/EC2%20at%2020%3A%20Rebuilding%20the%20control%20plane%20while%20it%20is%20running/1_c4kjes63"
+  },
+  {
+   "code": "1_0iamwdwk",
+   "title": "Your new playbook: Operationalizing security in a world of AI",
+   "type": "Security",
+   "topic": "Security & Identity",
+   "level": "",
+   "start": "2026-12-03T21:00:00Z",
+   "end": "2026-12-03T22:00:00Z",
+   "speakers": [],
+   "abstract": "The window between a vulnerability existing and being exploited has collapsed from years to minutes. As a result, standard security practices, such as patching SLAs, shift-left reviews, and traditional AppSec, are dead.",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/Your%20new%20playbook%3A%20Operationalizing%20security%20in%20a%20world%20of%20AI/1_0iamwdwk"
+  },
+  {
+   "code": "1_wqbmn05p",
+   "title": "The Old Security Playbook Is Dead",
+   "type": "Security",
+   "topic": "Security & Identity",
+   "level": "",
+   "start": "2026-12-03T23:00:00Z",
+   "end": "2026-12-04T00:00:00Z",
+   "speakers": [],
+   "abstract": "The timeline for responding to a security issue has compressed. Change is now constant and can be bewildering, and as security professionals we still need to deliver on our promises to customers. In this session, Eric Br…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/The%20Old%20Security%20Playbook%20Is%20Dead/1_wqbmn05p"
+  },
+  {
+   "code": "1_glymka4j",
+   "title": "Game on: AI’s past, present, and future in video games, a chat with Shawn Layden",
+   "type": "Showcase",
+   "topic": "Artificial Intelligence",
+   "level": "",
+   "start": "2026-12-04T00:00:00Z",
+   "end": "2026-12-04T01:00:00Z",
+   "speakers": [
+    "Chris Melissinos (Principal Evangelist, AoA, AWS)"
+   ],
+   "abstract": "For more than 45 years, video games have grown into the world’s largest entertainment medium, and AI/ML has been part of the story from the start. In this fireside chat, Chris Melissinos, AWS Principal Evangelist and awa…",
+   "url": "https://livefromreinvent.virtual.awsevents.com/media/Game%20on%3A%20AI%E2%80%99s%20past%2C%20present%2C%20and%20future%20in%20video%20games%2C%20a%20chat%20with%20Shawn%20Layden/1_glymka4j"
+  }
+ ]
+}
