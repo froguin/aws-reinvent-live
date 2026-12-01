@@ -101,7 +101,8 @@ for (const [channel, path] of CHANNELS.flatMap((c) => ["streams", "live"].map((p
       seen.add(v.id);
       if (!ID_RE.test(v.id) || !/keynote/i.test(v.title) || !/2026/.test(v.title)) continue;
       const key = Object.keys(MATCH).find((k) => MATCH[k].every((re) => re.test(v.title)));
-      if (key && !found[key] && (!allowed || allowed.has(key))) found[key] = v.id;
+      // 이미 저장된 ID(직접 넣은 것 포함)는 덮어쓰지 않는다.
+      if (key && !found[key] && !current[key] && (!allowed || allowed.has(key))) found[key] = v.id;
     }
   } catch (e) {
     failed++;
