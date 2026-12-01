@@ -1,5 +1,6 @@
 import catalogData from "./catalog.json";
 import youtubeIds from "./youtube.json";
+import summaryUrls from "./summaries.json";
 
 export const LIVE_URL = "https://livefromreinvent.virtual.awsevents.com";
 // 키노트는 Amazon Web Services 채널에서 중계된다(Developer Keynote 영상으로 확인).
@@ -121,6 +122,14 @@ export function keynoteYoutubeUrl(ev: Keynote, state: KeynoteState): string {
   const id = (youtubeIds as Record<string, string>)[ev.id];
   if (id) return `https://www.youtube.com/watch?v=${id}`;
   return state === "live" || state === "preshow" ? YOUTUBE_LIVE_URL : YOUTUBE_STREAMS_URL;
+}
+
+// 키노트별 Readray 요약 주소. src/summaries.json에 { "ceo-keynote": "https://readray.ai/..." }처럼 넣으면 카드에 "요약 보기"가 나온다.
+export const SUMMARY_COLLECTION_URL = "https://readray.ai/collections/177777?s=1";
+
+export function keynoteSummaryUrl(ev: Keynote): string | undefined {
+  const url = (summaryUrls as Record<string, string>)[ev.id];
+  return url && /^https:\/\/(www\.)?readray\.ai\//.test(url) ? url : undefined;
 }
 
 export function hasYoutubeVideo(ev: Keynote): boolean {
