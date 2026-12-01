@@ -239,7 +239,6 @@ export default function App() {
     <>
       <header id="top-nav">
         <a className="top-nav-brand" href="/" aria-label="AWS re:Invent 2026 라이브 홈">
-          <img src="/favicon.svg" alt="AWS re:Invent 2026" className="top-nav-logo" />
           <span className="top-nav-product">AWS re:Invent 2026 라이브</span>
         </a>
         <div className="top-nav-aside">

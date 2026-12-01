@@ -22,8 +22,12 @@ body.awsui-dark-mode {
   gap: 12px;
   min-height: 44px;
   padding: 4px 16px;
-  background: #0f1b2d;
-  border-bottom: 1px solid var(--color-border-divider-default, #354150);
+  /* re:Invent 2026 YouTube 썸네일의 위쪽 색 띠(빨강 -> 주황 -> 노랑 -> 초록 -> 청록)를 그대로 따르고,
+     썸네일처럼 아래로 갈수록 짙은 보라(#1f0046)로 내려앉게 겹쳐 흰 글자가 읽히게 한다. */
+  background:
+    linear-gradient(180deg, rgba(31, 0, 70, 0.3) 0%, rgba(31, 0, 70, 0.78) 100%),
+    linear-gradient(90deg, #e3005c 0%, #fc1610 12%, #fe5200 26%, #ff7800 40%, #dd9b01 54%, #b7b836 66%, #86db5a 78%, #39ff74 89%, #26f289 100%);
+  border-bottom: 1px solid #1f0046;
 }
 
 .top-nav-brand {
@@ -34,18 +38,12 @@ body.awsui-dark-mode {
   text-decoration: none;
 }
 
-.top-nav-logo {
-  height: 26px;
-  width: 26px;
-  flex-shrink: 0;
-  border-radius: 4px;
-}
-
 .top-nav-product {
   font-family: "Ember Modern Text UI", "Freesentation", "Noto Sans KR", -apple-system, system-ui, sans-serif;
   font-size: 15px;
   font-weight: 700;
   color: #ffffff;
+  text-shadow: 0 1px 2px rgba(20, 0, 50, 0.55);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -65,8 +63,12 @@ body.awsui-dark-mode {
   gap: 12px;
   font-family: "Ember Modern Text UI", "Freesentation", "Noto Sans KR", -apple-system, system-ui, sans-serif;
   font-size: 13px;
-  color: #d1d5db;
+  color: #ffffff;
   font-variant-numeric: tabular-nums;
+  /* 오른쪽은 밝은 초록·청록 위라 시계 뒤에 짙은 보라 바탕을 깐다 */
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(31, 0, 70, 0.55);
 }
 
 .top-nav-clock-item {
@@ -74,7 +76,7 @@ body.awsui-dark-mode {
 }
 
 .top-nav-clock-label {
-  color: #9ca3af;
+  color: #d9ccff;
   margin-right: 4px;
   font-weight: 500;
 }
@@ -85,7 +87,9 @@ body.awsui-dark-mode {
 }
 
 .top-nav-aside button {
-  color: #d1d5db !important;
+  color: #ffffff !important;
+  border-radius: 6px;
+  background: rgba(31, 0, 70, 0.55) !important;
 }
 
 @media (max-width: 720px) {
