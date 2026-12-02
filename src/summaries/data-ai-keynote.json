@@ -547,7 +547,8 @@
       "t": [
         2536,
         2596
-      ]
+      ],
+      "wn": "6ba1805b15092e895b3fe58b6f76949086b7138c"
     },
     {
       "name": "Data groups for Amazon Aurora",
@@ -555,7 +556,8 @@
       "t": [
         2689,
         2733
-      ]
+      ],
+      "wn": "97a1e5577fde870baff54e71912d88a1883a4d28"
     },
     {
       "name": "Aurora PostgreSQL integration with Amazon S3 Tables",
@@ -563,7 +565,8 @@
       "t": [
         2786,
         2840
-      ]
+      ],
+      "wn": "9953e1203be0531ee0af2ae61a15f4e8d0245df5"
     },
     {
       "name": "Data grants",
@@ -578,7 +581,8 @@
       "t": [
         5501,
         5617
-      ]
+      ],
+      "wn": "871b0110d0bc3ae8e583d91578823c335aca87fd"
     },
     {
       "name": "AWS Quick for Industries",
@@ -612,5 +616,6 @@
       ]
     }
   ],
-  "timing": "intro-core"
+  "timing": "intro-core",
+  "whatsNewHash": "84709e8ec54705b624fce6250481ee20ddb0883c"
 }
