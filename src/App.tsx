@@ -239,6 +239,7 @@ export default function App() {
     <>
       <header id="top-nav">
         <a className="top-nav-brand" href="/" aria-label="AWS re:Invent 2026 라이브 홈">
+          <img src="/favicon.svg" alt="" aria-hidden="true" className="top-nav-logo" />
           <span className="top-nav-product">AWS re:Invent 2026 라이브</span>
         </a>
         <div className="top-nav-aside">
@@ -319,7 +320,9 @@ export default function App() {
                 </SpaceBetween>
               }
             >
-              <span className="title-grad">AWS re:Invent 2026</span> 키노트 &amp; 주요 라이브 일정
+              {/* 좁은 화면에서는 "키노트 & 주요 라이브 일정"이 통째로 다음 줄로 내려가게 한 덩어리로 묶는다 */}
+              <span className="title-grad">AWS re:Invent 2026</span>{" "}
+              <span className="title-rest">키노트 &amp; 주요 라이브 일정</span>
             </Header>
           }
         >
