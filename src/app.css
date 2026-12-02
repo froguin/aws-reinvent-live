@@ -2,12 +2,16 @@
    neutrals, aligned with bedrock-compare.awskr.net and whats-new.awskr.net. */
 body {
   margin: 0;
-  background: #f9f9f9;
+  background-color: #f9f9f9;
+  /* 타이틀바 아래로 은은한 보랏빛이 번지게 해 바와 본문을 잇는다 */
+  background-image: radial-gradient(900px 260px at 50% 0, rgba(106, 43, 217, 0.07), transparent 70%);
+  background-repeat: no-repeat;
   color: #201e1b;
 }
 
 body.awsui-dark-mode {
-  background: #100f0d;
+  background-color: #100f0d;
+  background-image: radial-gradient(900px 260px at 50% 0, rgba(80, 30, 190, 0.24), transparent 70%);
   color: #bab7b0;
 }
 
@@ -20,14 +24,39 @@ body.awsui-dark-mode {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 44px;
+  min-height: 48px;
   padding: 4px 16px;
-  /* re:Invent 2026 YouTube 썸네일의 위쪽 색 띠(빨강 -> 주황 -> 노랑 -> 초록 -> 청록)를 그대로 따르고,
-     썸네일처럼 아래로 갈수록 짙은 보라(#1f0046)로 내려앉게 겹쳐 흰 글자가 읽히게 한다. */
+  /* re:Invent 2026 YouTube 썸네일처럼 짙은 보라 바탕 위로 왼쪽 마젠타, 위쪽 주황·앰버, 오른쪽 초록·청록이 번지고
+     26초에 걸쳐 천천히 흐른다(오로라). 아래 테두리는 썸네일 위쪽 색 띠를 쓴다. */
   background:
-    linear-gradient(180deg, rgba(31, 0, 70, 0.3) 0%, rgba(31, 0, 70, 0.78) 100%),
-    linear-gradient(90deg, #e3005c 0%, #fc1610 12%, #fe5200 26%, #ff7800 40%, #dd9b01 54%, #b7b836 66%, #86db5a 78%, #39ff74 89%, #26f289 100%);
-  border-bottom: 1px solid #1f0046;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09), transparent 45%),
+    radial-gradient(ellipse 380px 130px at 100% 120%, rgba(2, 189, 202, 0.6), transparent 70%),
+    radial-gradient(ellipse 18% 170% at 78% -35%, rgba(57, 255, 116, 0.4), transparent 70%),
+    radial-gradient(ellipse 20% 180% at 50% -45%, rgba(255, 120, 0, 0.5), transparent 70%),
+    radial-gradient(ellipse 22% 180% at 22% -30%, rgba(227, 0, 92, 0.55), transparent 70%),
+    radial-gradient(ellipse 260px 130px at 0% 130%, rgba(70, 40, 230, 0.55), transparent 70%),
+    linear-gradient(100deg, #1f0046 0%, #200357 62%, #0a2150 100%);
+  background-size: 100% 100%, 100% 100%, 160% 100%, 160% 100%, 160% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, #e3005c, #ff7800, #dd9b01, #39ff74, #02bdca, #6a3dff) 1;
+  box-shadow: 0 6px 18px -10px rgba(31, 0, 70, 0.65);
+  animation: nav-aurora 26s ease-in-out infinite alternate;
+}
+
+@keyframes nav-aurora {
+  from {
+    background-position: 0 0, 0 0, 0% 0, 0% 0, 0% 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 0 0, 100% 0, 80% 0, 60% 0, 0 0, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #top-nav {
+    animation: none;
+  }
 }
 
 .top-nav-brand {
@@ -43,7 +72,7 @@ body.awsui-dark-mode {
   font-size: 15px;
   font-weight: 700;
   color: #ffffff;
-  text-shadow: 0 1px 2px rgba(20, 0, 50, 0.55);
+  text-shadow: 0 1px 3px rgba(20, 0, 50, 0.7);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -65,10 +94,13 @@ body.awsui-dark-mode {
   font-size: 13px;
   color: #ffffff;
   font-variant-numeric: tabular-nums;
-  /* 오른쪽은 밝은 초록·청록 위라 시계 뒤에 짙은 보라 바탕을 깐다 */
+  /* 오른쪽은 밝은 초록·청록 위라 시계 뒤에 짙은 보라 바탕을 깐다(흰 글자 대비 7:1 이상) */
   padding: 3px 10px;
-  border-radius: 6px;
-  background: rgba(31, 0, 70, 0.55);
+  border-radius: 999px;
+  background: rgba(16, 0, 40, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(8px) saturate(1.3);
+  backdrop-filter: blur(8px) saturate(1.3);
 }
 
 .top-nav-clock-item {
@@ -76,7 +108,7 @@ body.awsui-dark-mode {
 }
 
 .top-nav-clock-label {
-  color: #d9ccff;
+  color: #e2d8ff;
   margin-right: 4px;
   font-weight: 500;
 }
@@ -88,8 +120,18 @@ body.awsui-dark-mode {
 
 .top-nav-aside button {
   color: #ffffff !important;
-  border-radius: 6px;
-  background: rgba(31, 0, 70, 0.55) !important;
+  border-radius: 999px;
+  background: rgba(16, 0, 40, 0.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+.top-nav-aside button:hover {
+  background: rgba(16, 0, 40, 0.82) !important;
+}
+
+.top-nav-aside button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }
 
 @media (max-width: 720px) {
@@ -117,10 +159,10 @@ body.awsui-dark-mode {
   }
 }
 
-/* Headline accent = Cloudscape's gen-AI gradient (from bedrock-compare) */
+/* Headline accent = re:Invent 2026 썸네일의 마젠타 -> 주황 -> 앰버(라이트는 흰 배경 대비 4.5:1 이상으로 어둡게) */
 .title-grad {
   display: inline-block;
-  background: linear-gradient(90deg, #0073e6 0%, #4d6bff 35%, #7a5cff 65%, #8a1fff 100%);
+  background: linear-gradient(90deg, #d6005c 0%, #c2410c 55%, #a16207 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -128,7 +170,7 @@ body.awsui-dark-mode {
 }
 
 body.awsui-dark-mode .title-grad {
-  background-image: linear-gradient(90deg, #0099ff 0%, #5c7fff 35%, #8575ff 65%, #962eff 100%);
+  background-image: linear-gradient(90deg, #ff6b9a 0%, #ff8a3d 50%, #ffc247 100%);
 }
 
 @media (forced-colors: active) {
@@ -139,7 +181,7 @@ body.awsui-dark-mode .title-grad {
   }
 }
 
-/* Toggle buttons — blue selected state (matching bedrock-compare) */
+/* Toggle buttons — 선택 상태는 타이틀바와 맞춘 보라 */
 .toggle-row {
   display: flex;
   flex-wrap: wrap;
@@ -148,16 +190,16 @@ body.awsui-dark-mode .title-grad {
 
 .toggle-row > button[data-selected="true"],
 .toggle-row > button[data-selected="true"]:hover {
-  background: #295eff !important;
-  border-color: #295eff !important;
+  background: #5b2fd6 !important;
+  border-color: #5b2fd6 !important;
   color: #ffffff !important;
   font-weight: 600 !important;
 }
 
 body.awsui-dark-mode .toggle-row > button[data-selected="true"],
 body.awsui-dark-mode .toggle-row > button[data-selected="true"]:hover {
-  background: #7598ff !important;
-  border-color: #7598ff !important;
+  background: #b49cff !important;
+  border-color: #b49cff !important;
   color: #10131c !important;
 }
 
@@ -220,11 +262,11 @@ body.awsui-dark-mode .toggle-row-segmented > button:not(:first-child) {
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   line-height: 1.15;
-  color: #295eff;
+  color: #5b2fd6;
 }
 
 body.awsui-dark-mode .countdown-val {
-  color: #7598ff;
+  color: #b49cff;
 }
 
 .countdown-val.is-live {
@@ -328,15 +370,15 @@ body.awsui-dark-mode li:has(.live-badge) > div {
   line-height: 20px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: #295eff;
-  background: #f5f7ff;
-  box-shadow: inset 0 0 0 1px #295eff;
+  color: #5b2fd6;
+  background: #f6f2ff;
+  box-shadow: inset 0 0 0 1px #5b2fd6;
 }
 
 body.awsui-dark-mode .session-code-chip {
-  color: #94afff;
-  background: rgba(92, 127, 255, 0.2);
-  box-shadow: inset 0 0 0 1px #5c7fff;
+  color: #c9b8ff;
+  background: rgba(124, 77, 255, 0.2);
+  box-shadow: inset 0 0 0 1px #8f6bff;
 }
 
 .filter-toolbar {
