@@ -30,11 +30,12 @@ body.awsui-dark-mode {
      26초에 걸쳐 천천히 흐른다(오로라). 아래 테두리는 썸네일 위쪽 색 띠를 쓴다. */
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.09), transparent 45%),
-    radial-gradient(ellipse 380px 130px at 100% 120%, rgba(2, 189, 202, 0.6), transparent 70%),
-    radial-gradient(ellipse 18% 170% at 78% -35%, rgba(57, 255, 116, 0.4), transparent 70%),
-    radial-gradient(ellipse 20% 180% at 50% -45%, rgba(255, 120, 0, 0.5), transparent 70%),
-    radial-gradient(ellipse 22% 180% at 22% -30%, rgba(227, 0, 92, 0.55), transparent 70%),
-    radial-gradient(ellipse 260px 130px at 0% 130%, rgba(70, 40, 230, 0.55), transparent 70%),
+    /* 번짐 크기는 바 폭(%) 기준이라 넓은 화면에서도 색이 가운데까지 이어진다 */
+    radial-gradient(ellipse 34% 210% at 100% 110%, rgba(2, 189, 202, 0.62), transparent 70%),
+    radial-gradient(ellipse 30% 230% at 80% -40%, rgba(57, 255, 116, 0.4), transparent 72%),
+    radial-gradient(ellipse 32% 240% at 55% -50%, rgba(255, 120, 0, 0.52), transparent 72%),
+    radial-gradient(ellipse 34% 240% at 26% -40%, rgba(227, 0, 92, 0.56), transparent 72%),
+    radial-gradient(ellipse 26% 210% at 0% 120%, rgba(70, 40, 230, 0.55), transparent 70%),
     linear-gradient(100deg, #1f0046 0%, #200357 62%, #0a2150 100%);
   background-size: 100% 100%, 100% 100%, 160% 100%, 160% 100%, 160% 100%, 100% 100%, 100% 100%;
   background-repeat: no-repeat;

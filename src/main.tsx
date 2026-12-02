@@ -45,6 +45,13 @@ const B = {
   900: "#001a99",
   1000: "#000833",
 };
+// re:Invent 2026 보라 강조색(흰 배경 대비 약 7:1, 다크 배경 대비 약 8:1)
+const P = {
+  text: "#5b2fd6",
+  textDark: "#b49cff",
+  badgeBg: "#ece5ff",
+  badgeBgDark: "rgba(124, 77, 255, .22)",
+};
 const ld = (light: string, dark: string) => ({ light, dark });
 
 applyTheme({
@@ -107,13 +114,14 @@ applyTheme({
       colorBorderItemFocused: ld(B[600], "#5c7fff"),
       colorBorderItemSelected: ld(B[600], "#5c7fff"),
       colorTextStatusSuccess: ld("#00802f", "#aeffa8"),
-      colorTextStatusInfo: ld(B[600], "#94afff"),
+      // 날짜 줄·"예정" 상태·파란 배지는 타이틀바(re:Invent 썸네일 보라)와 맞춘 보라를 쓴다. app.css의 #5b2fd6 / #b49cff와 같은 값.
+      colorTextStatusInfo: ld(P.text, P.textDark),
       colorTextStatusWarning: ld("#855900", "#fced69"),
       colorTextStatusError: ld("#db0000", "#ff7a7a"),
       colorBackgroundBadgeGrey: ld(N[250], "#3e3b35"),
       colorTextBadgeGrey: ld(N[850], "#e3e1de"),
-      colorBackgroundBadgeBlue: ld(B[100], "rgba(92, 127, 255, .2)"),
-      colorTextBadgeBlue: ld(B[600], "#94afff"),
+      colorBackgroundBadgeBlue: ld(P.badgeBg, P.badgeBgDark),
+      colorTextBadgeBlue: ld(P.text, P.textDark),
       colorBackgroundBadgeGreen: ld("#d9f7de", "rgba(43, 181, 52, .2)"),
       colorTextBadgeGreen: ld("#00802f", "#aeffa8"),
       fontWeightHeadingXl: "500",
