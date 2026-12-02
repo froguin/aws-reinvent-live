@@ -29,6 +29,18 @@ const arg = (name) => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.l
 const now = arg("now") ? Date.parse(arg("now")) : Date.now();
 const SEARCH_PER_RUN = Number(arg("search") ?? 8);
 const dry = args.includes("--dry-run");
+// --codes=<파일>: 포털 녹화본 자막 묶음({ sessions: { "<세션 code>": { name: "AWS re:Invent 2026 - SNR321" } } }).
+// 녹화본 이름에 든 행사 세션 코드(SNR321 등)로도 YouTube 영상을 찾는다. 파일이 없으면 제목으로만 찾는다.
+const catalog = {};
+try {
+  const bundle = arg("codes") ? JSON.parse(readFileSync(arg("codes"), "utf8")).sessions ?? {} : {};
+  for (const [code, v] of Object.entries(bundle)) {
+    const m = String(v?.name ?? "").match(/\b([A-Z]{3}\d{3})\b/);
+    if (m) catalog[code] = m[1];
+  }
+} catch (e) {
+  console.warn(`--codes 읽기 실패: ${e.message}`);
+}
 
 const norm = (s) =>
   s
@@ -163,7 +175,8 @@ for (const s of toSearch) {
   let error;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      await search(`"${s.title}" re:Invent 2026`, videos);
+      // 세션 코드(예: SNR321)를 알면 코드로 찾는다. 2025년 영상 제목이 "... (SNR201)" 형식이었다.
+      await search(catalog[s.code] ? `"re:Invent 2026" ${catalog[s.code]}` : `"${s.title}" re:Invent 2026`, videos);
       error = undefined;
       searched++;
       break;
@@ -186,7 +199,10 @@ for (const s of SESSIONS) {
   for (const [id, v] of videos) {
     if (!ID_RE.test(id) || !CHANNEL_IDS.has(v.channel)) continue;
     if (v.length != null && v.length < MIN_LENGTH_SEC) continue;
-    const score = match(s.title, v.title);
+    // 제목에 그 세션의 코드가 단어로 들어 있으면(2026 영상만) 같은 제목만큼 확실하다.
+    const code = catalog[s.code];
+    const byCode = code && /2026/.test(v.title) && new RegExp(`\\b${code}\\b`).test(v.title) ? 1 : 0;
+    const score = byCode || match(s.title, v.title);
     if (score) candidates.set(s.code, [...(candidates.get(s.code) ?? []), { id, score, title: v.title }]);
   }
 }
