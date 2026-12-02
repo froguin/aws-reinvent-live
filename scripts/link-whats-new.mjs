@@ -30,6 +30,9 @@ const DIR = path("../src/summaries/");
 const args = process.argv.slice(2);
 const only = args.find((a) => a.startsWith("--id="))?.slice(5);
 const force = args.includes("--force");
+// --max=N: 바꿀 요약 수 상한(예약 작업은 1. apply-sync 한 번에 요약 하나만 넘기기 때문)
+const max = Number(args.find((a) => a.startsWith("--max="))?.slice(6) || Infinity);
+let written = 0;
 
 const dataSrc = readFileSync(path("../src/data.ts"), "utf8");
 const starts = Object.fromEntries(
@@ -84,6 +87,7 @@ const CHECK_SYSTEM = `AWS 신규 발표와 AWS What's New 소식 짝을 확인�
 출력은 JSON 객체 하나뿐입니다. 예: {"P1":true,"P2":false}`;
 
 for (const id of targets) {
+  if (written >= max) break;
   const file = join(DIR, `${id}.json`);
   const s = JSON.parse(readFileSync(file, "utf8"));
   if (!s.announcements?.length) continue;
@@ -134,5 +138,6 @@ for (const id of targets) {
   if (JSON.stringify(s) !== before) {
     writeFileSync(file, JSON.stringify(s, null, 2) + "\n");
     console.log(file);
+    written++;
   }
 }
