@@ -71,7 +71,9 @@ async function channelVideos() {
     try {
       const html = await fetchText(`${c}/${tab}?hl=en&gl=US`, { headers: { "User-Agent": "Mozilla/5.0", "Accept-Language": "en-US,en;q=0.9" } });
       const s = html.indexOf("var ytInitialData = ");
+      if (s < 0) throw new Error("ytInitialData not found");
       const j = html.slice(s + "var ytInitialData = ".length);
+      if (j.indexOf(";</script>") < 0) throw new Error("ytInitialData end marker not found");
       const walk = (n) => {
         if (Array.isArray(n)) return n.forEach(walk);
         if (!n || typeof n !== "object") return;
@@ -136,17 +138,32 @@ for (const [key, id] of Object.entries(youtube)) {
     log(`${key}: ${id} -> ${next.id} (${next.title})`);
     youtube[key] = next.id;
     changedYoutube = true;
+    // 뒤에서 실패해도 영상 ID와 요약이 어긋나지 않게 바로 저장한다.
+    if (!dry) writeFileSync(YT, JSON.stringify(youtube, null, 2) + "\n");
   }
   const file = join(DIR, `${key}.json`);
   if (!existsSync(file)) continue;
   const summary = JSON.parse(readFileSync(file, "utf8"));
   if (summary.videoId === youtube[key]) continue;
-  const q = await player(youtube[key]);
-  const lines = await captionLines(q);
-  const welcome = lines.find((l) => l.sec <= 30 * 60 && /please welcome/i.test(l.text));
-  if (!welcome) { log(`${key}: 새 영상에서 본편 시작("Please welcome")을 찾지 못해 요약 시각을 옮기지 않습니다`); continue; }
-  const offset = summary.startSec - welcome.sec;
-  const v = verify(summary, offset, lines);
+  let q, lines;
+  try {
+    q = playable(p) && youtube[key] === id ? p : await player(youtube[key]);
+    lines = await captionLines(q);
+  } catch (e) { log(`${key}: 새 영상 자막을 받지 못했습니다 ${e.message}`); continue; }
+  // 본편 시작 후보: 앞 30분 안의 "Please welcome"(두 줄에 나뉜 경우는 "welcome"이 있는 줄 시각).
+  // 사회자가 여러 번 부를 수 있어 후보마다 신규 발표 위치로 확인하고 오차가 가장 작은 것을 쓴다.
+  const cands = [];
+  lines.forEach((l, i) => {
+    if (l.sec > 30 * 60) return;
+    if (/please\s+welcome/i.test(l.text)) cands.push(l);
+    else if (/please\s*$/i.test(l.text) && /^\W*welcome/i.test(lines[i + 1]?.text ?? "")) cands.push(lines[i + 1]);
+  });
+  const tried = cands.map((w) => ({ w, offset: summary.startSec - w.sec }))
+    .map((c) => ({ ...c, v: verify(summary, c.offset, lines) }))
+    .filter((c) => c.v.median != null)
+    .sort((a, b) => Math.abs(a.v.median) - Math.abs(b.v.median));
+  if (!tried.length) { log(`${key}: 새 영상에서 본편 시작("Please welcome")을 찾지 못해 요약 시각을 옮기지 않습니다`); continue; }
+  const { w: welcome, offset, v } = tried[0];
   log(`${key}: 시각 차이 ${offset.toFixed(1)}초, 신규 발표 ${v.checked}건 확인, 중앙값 오차 ${v.median}초`);
   if (!v.ok) { log(`${key}: 확인 결과가 맞지 않아 요약 시각을 옮기지 않습니다`); continue; }
   const next = shift(summary, offset, Number(q.videoDetails?.lengthSeconds || 0), youtube[key], Math.floor(welcome.sec));
