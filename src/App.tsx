@@ -21,7 +21,7 @@ import {
   TOPICS,
   KST_DAYS,
   LIVE_URL,
-  YOUTUBE_LIVE_URL,
+  YOUTUBE_STREAMS_URL,
   kstDay,
   keynoteYoutubeUrl,
   hasYoutubeVideo,
@@ -314,7 +314,7 @@ export default function App() {
                   <Button variant="primary" href={LIVE_URL} target="_blank" iconName="external" iconAlign="right">
                     라이브 포털
                   </Button>
-                  <Button href={YOUTUBE_LIVE_URL} target="_blank" iconName="external" iconAlign="right">
+                  <Button href={YOUTUBE_STREAMS_URL} target="_blank" iconName="external" iconAlign="right">
                     YouTube 라이브
                   </Button>
                 </SpaceBetween>
@@ -396,14 +396,17 @@ export default function App() {
                     >
                       {featured ? "라이브 시청 열기" : "온디맨드 포털"}
                     </Button>
-                    <Button
-                      href={featured ? keynoteYoutubeUrl(featured, featuredState) : YOUTUBE_LIVE_URL}
-                      target="_blank"
-                      iconName="external"
-                      iconAlign="right"
-                    >
-                      {featured && hasYoutubeVideo(featured) ? "YouTube 영상" : "YouTube 라이브"}
-                    </Button>
+                    {/* 예정인 키노트는 YouTube 주소가 확정되지 않았으므로 버튼을 두지 않는다 */}
+                    {(!featured || featuredState !== "upcoming") && (
+                      <Button
+                        href={featured ? keynoteYoutubeUrl(featured, featuredState) : YOUTUBE_STREAMS_URL}
+                        target="_blank"
+                        iconName="external"
+                        iconAlign="right"
+                      >
+                        {featured && hasYoutubeVideo(featured) ? "YouTube 영상" : "YouTube 라이브"}
+                      </Button>
+                    )}
                     {featured && featuredState === "upcoming" && (
                       <Button iconName="calendar" onClick={() => downloadICS(featured)}>
                         캘린더 (.ics)
@@ -493,9 +496,12 @@ export default function App() {
                           >
                             {st === "done" ? "다시 보기" : "라이브 시청"}
                           </Button>
-                          <Button href={keynoteYoutubeUrl(ev, st)} target="_blank" iconName="external" iconAlign="right">
-                            YouTube
-                          </Button>
+                          {/* 예정인 키노트는 YouTube 주소가 확정되지 않았으므로 버튼을 두지 않는다 */}
+                          {st !== "upcoming" && (
+                            <Button href={keynoteYoutubeUrl(ev, st)} target="_blank" iconName="external" iconAlign="right">
+                              YouTube
+                            </Button>
+                          )}
                           {/* 요약 버튼은 이 키노트의 요약(src/summaries/<id>.json)이 만들어진 뒤에만 보여준다 */}
                           {hasSummary(ev.id) && <Button href={summaryHref(ev.id)}>요약</Button>}
                           {/* 캘린더 저장은 시작 전(프리쇼 이전)까지만 의미가 있다 */}
