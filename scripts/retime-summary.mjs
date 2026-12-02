@@ -34,6 +34,7 @@ const decode = (x) => x.replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, n) => S
 async function captions(videoId) {
   const page = await fetchText(`https://www.youtube.com/watch?v=${videoId}&hl=en`, { headers: { "User-Agent": "Mozilla/5.0", "Accept-Language": "en-US" } });
   const key = page.match(/"INNERTUBE_API_KEY":"([^"]+)"/)?.[1];
+  if (!key) throw new Error("YouTube API 키를 찾지 못했습니다");
   const p = JSON.parse(await fetchText(`https://www.youtube.com/youtubei/v1/player?key=${key}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "User-Agent": "com.google.android.youtube/20.10.38 (Linux; U; Android 11) gzip" },
@@ -101,5 +102,5 @@ for (const x of items) {
 }
 moves.sort((a, b) => a - b);
 const q = (p) => moves[Math.floor((moves.length - 1) * p)] ?? 0;
-console.error(`${id}: 바꿈 ${moves.length}, 원래 시각 유지 ${kept}, 자막에서 못 찾음 ${missing}. 이동 폭 중앙값 ${q(0.5)}초, 10%~90% ${q(0.1)}~${q(0.9)}초, 최대 |${Math.max(...moves.map(Math.abs))}|초`);
+console.error(`${id}: 바꿈 ${moves.length}, 원래 시각 유지 ${kept}, 자막에서 못 찾음 ${missing}. 이동 폭 중앙값 ${q(0.5)}초, 10%~90% ${q(0.1)}~${q(0.9)}초, 최대 |${moves.length ? Math.max(...moves.map(Math.abs)) : 0}|초`);
 if (!dry) writeFileSync(file, JSON.stringify(s, null, 2) + "\n");
