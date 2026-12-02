@@ -111,7 +111,8 @@ jobs:
                 if (Object.keys(a).some((x) => !["name", "desc", "t", "wn"].includes(x))) throw new Error("summary announcement에 모르는 필드가 있음");
               }
               if (s.whatsNewHash !== undefined && !/^[0-9a-f]{40}$/.test(s.whatsNewHash)) throw new Error("summary whatsNewHash");
-              const allowed = ["videoId", "startSec", "generatedAt", "writer", "verifier", "corrections", "overview", "sections", "announcements", "whatsNewHash"];
+              if (s.timing !== undefined && s.timing !== "intro-core") throw new Error("summary timing");
+              const allowed = ["videoId", "startSec", "generatedAt", "writer", "verifier", "corrections", "overview", "sections", "announcements", "whatsNewHash", "timing"];
               if (Object.keys(s).some((x) => !allowed.includes(x))) throw new Error("summary에 모르는 필드가 있음");
               fs.mkdirSync("src/summaries", { recursive: true });
               fs.writeFileSync(`src/summaries/${key}.json`, JSON.stringify(s, null, 2) + "\n");

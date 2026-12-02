@@ -142,6 +142,8 @@ export interface KeynoteSummary {
   // wn: 같은 출시를 알리는 whats-new.awskr.net 소식의 id(scripts/link-whats-new.mjs가 채운다)
   announcements: { name: string; desc: string; t: number[]; wn?: string }[];
   whatsNewHash?: string;
+  // "intro-core"면 각 t가 [배경 시각, 핵심 시각] 또는 [핵심 시각](scripts/retime-summary.mjs)
+  timing?: "intro-core";
 }
 
 const summaryFiles = import.meta.glob<KeynoteSummary>("./summaries/*.json", { import: "default" });
