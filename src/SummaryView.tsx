@@ -20,11 +20,12 @@ const generatedFmt = new Intl.DateTimeFormat("ko-KR", {
   hour12: false,
 });
 
+// 항목마다 그 내용이 시작되는 시각 하나만 링크한다(scripts/retime-summary.mjs가 맞춘 시각).
 function Times({ videoId, t }: { videoId: string; t: number[] }) {
   if (!t.length) return null;
   return (
     <span className="summary-times">
-      {t.map((sec) => (
+      {t.slice(0, 1).map((sec) => (
         <Link key={sec} href={youtubeAt(videoId, sec)} external fontSize="body-s" ariaLabel={`영상 ${formatOffset(sec)} 지점 열기`}>
           {formatOffset(sec)}
         </Link>
