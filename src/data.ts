@@ -139,7 +139,9 @@ export interface KeynoteSummary {
   corrections: number;
   overview: string;
   sections: { title: string; items: SummaryItem[] }[];
-  announcements: { name: string; desc: string; t: number[] }[];
+  // wn: 같은 출시를 알리는 whats-new.awskr.net 소식의 id(scripts/link-whats-new.mjs가 채운다)
+  announcements: { name: string; desc: string; t: number[]; wn?: string }[];
+  whatsNewHash?: string;
 }
 
 const summaryFiles = import.meta.glob<KeynoteSummary>("./summaries/*.json", { import: "default" });
@@ -154,6 +156,9 @@ export function loadSummary(id: string): Promise<KeynoteSummary> | undefined {
 }
 
 export const summaryHref = (id: string): string => `#summary/${id}`;
+
+// whats-new.awskr.net 소식 퍼머링크(#a/<id>)
+export const whatsNewUrl = (id: string): string => `https://whats-new.awskr.net/#a/${id}`;
 
 export function youtubeAt(videoId: string, sec: number): string {
   return `https://www.youtube.com/watch?v=${videoId}&t=${Math.max(0, Math.floor(sec))}s`;
