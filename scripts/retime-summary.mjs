@@ -105,6 +105,7 @@ for (let i = 0; i < items.length; i += BATCH) {
   Object.assign(answer, parseJson(converse(SYSTEM, `[영어 자막]\n${transcript}\n\n[요약 항목]\n${ask}`, 48000)));
 }
 
+for (const x of items) { const a = answer[x.key]; x.core = parseTs(a?.core ?? a); }
 const moves = [], leads = [];
 let kept = 0, missing = 0, single = 0;
 for (const x of items) {
@@ -114,7 +115,10 @@ for (const x of items) {
   const before = x.before;
   if (!Number.isFinite(core)) { missing++; if (before != null) x.ref.t = [before]; continue; }
   // 크게 옮기는 답은 같은 섹션 앞뒤 항목의 핵심 시각 사이에 들어갈 때만 받는다(발표 순서와 맞으므로).
-  const fitsOrder = x.prev != null && x.next != null && x.prev.before <= core && core <= x.next.before;
+  // 앞뒤 항목은 이번에 받은 새 핵심 시각을 쓰고, 없으면 지금 시각을 쓴다.
+  const near = (y) => (y ? (Number.isFinite(y.core) && Math.abs(y.core - y.before) <= MAX_MOVE ? y.core : y.before) : null);
+  const lo = near(x.prev), hi = near(x.next);
+  const fitsOrder = lo != null && hi != null && lo <= core && core <= hi;
   if (before != null && Math.abs(core - before) > MAX_MOVE && !fitsOrder) { kept++; x.ref.t = [before]; console.error(`  ${x.key}: ${ts(before)} -> ${ts(core)} 버림(${MAX_MOVE}초 초과)`); continue; }
   if (before != null && Math.abs(core - before) > MAX_MOVE) console.error(`  ${x.key}: ${ts(before)} -> ${ts(core)} 앞뒤 항목 순서와 맞아 받음`);
   moves.push(before == null ? 0 : core - before);
