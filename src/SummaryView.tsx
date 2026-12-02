@@ -8,7 +8,14 @@ import Box from "@cloudscape-design/components/box";
 import Alert from "@cloudscape-design/components/alert";
 import Link from "@cloudscape-design/components/link";
 import Spinner from "@cloudscape-design/components/spinner";
-import { type Keynote, type KeynoteSummary, loadSummary, youtubeAt, formatOffset, whatsNewUrl } from "./data";
+import { type KeynoteSummary, loadSummary, youtubeAt, formatOffset, whatsNewUrl } from "./data";
+
+// 요약 화면에 띄울 대상(키노트 또는 온라인 중계 세션). id는 src/summaries/<id>.json의 이름이다.
+export interface SummaryTarget {
+  id: string;
+  title: string;
+  description: string;
+}
 
 const generatedFmt = new Intl.DateTimeFormat("ko-KR", {
   timeZone: "Asia/Seoul",
@@ -40,7 +47,7 @@ function Times({ videoId, t, timing }: { videoId: string; t: number[]; timing?: 
   );
 }
 
-export default function SummaryView({ keynote }: { keynote: Keynote }) {
+export default function SummaryView({ target: keynote }: { target: SummaryTarget }) {
   const [summary, setSummary] = useState<KeynoteSummary | null>(null);
   const [error, setError] = useState(false);
 
@@ -62,7 +69,7 @@ export default function SummaryView({ keynote }: { keynote: Keynote }) {
       header={
         <Header
           variant="h1"
-          description={`${keynote.kstLabel} · ${keynote.speakers}`}
+          description={keynote.description}
           actions={
             <SpaceBetween direction="horizontal" size="xs">
               <Button href="#" iconName="arrow-left">

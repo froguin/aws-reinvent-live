@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// 끝난 키노트의 YouTube 자막으로 한국어 요약을 만들어 src/summaries/<키노트 id>.json에 저장한다.
+// 끝난 키노트·온라인 중계 세션의 YouTube 자막으로 한국어 요약을 만들어 src/summaries/<키노트 id 또는 세션 code>.json에 저장한다.
 //
-//   node scripts/summarize-keynotes.mjs [--id=<키노트 id>] [--force] [--skip=<id,id>] [--now=<ISO>]
+//   node scripts/summarize-keynotes.mjs [--id=<키노트 id 또는 세션 code>] [--force] [--skip=<id,id>] [--now=<ISO>]
 //
-// 1. 대상: src/youtube.json에 영상이 있고, 끝났고(src/live-status.json의 endedAt 또는 예정 종료 + 45분),
-//    아직 요약 파일이 없는 키노트. 한 번에 하나만 처리한다.
+// 1. 대상: 영상(키노트는 src/youtube.json, 세션은 src/session-youtube.json)이 있고, 끝났고(src/live-status.json의
+//    endedAt 또는 예정 종료 + 키노트 45분·세션 15분), 아직 요약 파일이 없는 것. 키노트를 먼저, 한 번에 하나만 처리한다.
 // 2. YouTube 자막(영어)을 받는다. 자막이 아직 없으면(다시보기 처리 전) 아무것도 하지 않고 끝낸다.
-// 3. 키노트 시작 전 프리쇼는 뺀다. 자막에서 "Please welcome"이 처음 나오는 곳을 본편 시작으로 본다.
+// 3. 키노트 시작 전 프리쇼는 뺀다. 자막에서 "Please welcome"이 처음 나오는 곳을 본편 시작으로 본다. 세션은 처음부터 쓴다.
 // 4. Amazon Ergo가 요약(JSON)을 쓰고, Claude Opus가 자막과 대조해 틀린 항목을 찾아 고친다.
 //    지적된 항목은 검증자가 준 문장(자막 근거 포함)으로 고치고 다시 검증한다. 최대 세 번 검증하며,
 //    지적이 0건이 되거나 세 번째 검증의 지적이 3건 이하이면(그 수정까지 반영) 저장한다. 그보다 많으면
@@ -35,28 +35,42 @@ const arg = (name) => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.l
 const force = args.includes("--force");
 const now = arg("now") ? Date.parse(arg("now")) : Date.now();
 
-const youtube = JSON.parse(readFileSync(path("../src/youtube.json"), "utf8"));
+const keynoteYoutube = JSON.parse(readFileSync(path("../src/youtube.json"), "utf8"));
+const sessionYoutube = JSON.parse(readFileSync(path("../src/session-youtube.json"), "utf8"));
 const liveStatus = JSON.parse(readFileSync(path("../src/live-status.json"), "utf8"));
 const dataSrc = readFileSync(path("../src/data.ts"), "utf8");
 const keynotes = [
   ...dataSrc.matchAll(/id:\s*"([^"]+-keynote)",\s*title:\s*"([^"]+)",\s*start:\s*"([^"]+)",\s*end:\s*"([^"]+)",[\s\S]*?speakers:\s*\n?\s*"([^"]*)"/g),
-].map((m) => ({ id: m[1], title: m[2], start: Date.parse(m[3]), end: Date.parse(m[4]), speakers: m[5] }));
+].map((m) => ({ id: m[1], kind: "keynote", title: m[2], start: Date.parse(m[3]), end: Date.parse(m[4]), speakers: m[5], video: keynoteYoutube[m[1]] }));
+// 온라인 중계 세션: 영상(src/session-youtube.json, scripts/sync-session-youtube.mjs)이 있으면 같은 방식으로 요약한다.
+const sessions = JSON.parse(readFileSync(path("../src/sessions.json"), "utf8")).sessions.map((s) => ({
+  id: s.code,
+  kind: "session",
+  title: s.title,
+  start: Date.parse(s.start),
+  end: Date.parse(s.end),
+  speakers: s.speakers.join(", "),
+  video: sessionYoutube[s.code],
+}));
+const SESSION_OVERRUN_MS = 15 * 60 * 1000;
+const KIND = { keynote: "키노트", session: "세션" };
 
 const ended = (k) => {
   const endedAt = liveStatus[k.id]?.endedAt;
-  return now > (endedAt ? Date.parse(endedAt) : k.end + KEYNOTE_OVERRUN_MS);
+  return now > (endedAt ? Date.parse(endedAt) : k.end + (k.kind === "keynote" ? KEYNOTE_OVERRUN_MS : SESSION_OVERRUN_MS));
 };
 const only = arg("id");
-const skip = new Set((arg("skip") || "").split(",").filter(Boolean)); // 여러 번 실패한 키노트(예약 작업이 넘긴다)
-const due = keynotes.filter(
+const skip = new Set((arg("skip") || "").split(",").filter(Boolean)); // 여러 번 실패한 키노트·세션(예약 작업이 넘긴다)
+// 키노트를 먼저 처리한다.
+const due = [...keynotes, ...sessions].filter(
   (k) =>
-    youtube[k.id] &&
+    k.video &&
     !skip.has(k.id) &&
     (only ? k.id === only : ended(k)) &&
     (force || !existsSync(join(OUT_DIR, `${k.id}.json`)))
 );
 if (due.length === 0) {
-  console.log("요약할 키노트가 없습니다.");
+  console.log("요약할 키노트·세션이 없습니다.");
   process.exit(0);
 }
 
@@ -212,7 +226,7 @@ function glossary(k) {
 }
 
 const SCHEMA = `{
-  "overview": "키노트 전체를 2~3문장으로 요약",
+  "overview": "영상 전체를 2~3문장으로 요약",
   "sections": [
     { "title": "주제 제목(한 줄)", "items": [ { "text": "완결된 문장 1~3개", "t": ["mm:ss" 또는 "h:mm:ss", ...] } ] }
   ],
@@ -220,17 +234,28 @@ const SCHEMA = `{
 }`;
 
 function writerSystem(k) {
-  return `AWS re:Invent 2026 키노트 자막을 한국어로 요약하는 편집자입니다.
+  const sessionRules =
+    k.kind === "session"
+      ? `
+- 이 영상은 키노트가 아닌 세션(발표, 대담, 인터뷰)입니다. 대담이면 누가 한 말인지 자막으로 알 수 있을 때만 이름을 씁니다.
+- 세션은 보통 30~60분이므로 섹션은 3~8개로 나눕니다.
+- 세션은 발표자가 만든 영어 개념어가 많습니다. 제품명·회사명·사람 이름이 아닌 영어 표현은 한국어로 옮기고,
+  원문이 꼭 필요하면 한국어 뒤 괄호에 한 번만 씁니다. 예: "trading floor식 운영"→"트레이딩 플로어 방식 운영",
+  "continuously learning하는 문화"→"계속 배우는 문화", "builder에서 orchestrator로"→"직접 만드는 사람에서 조율하는 사람으로",
+  "near real-time"→"거의 실시간", "routine 분석"→"일상 분석".
+- announcements는 세션에서 처음 발표된 서비스·기능이 있을 때만 넣고, 없으면 빈 배열 []입니다.`
+      : "";
+  return `AWS re:Invent 2026 ${KIND[k.kind]} 자막을 한국어로 요약하는 편집자입니다.
 
 <rules>
 - 자막에 있는 내용만 씁니다. 자막에 없는 사실, 수치, 평가, 배경 설명은 쓰지 않습니다.
-- 발표 순서대로 주제별 섹션을 나눕니다. 섹션은 4~12개, 섹션마다 항목 2~6개입니다.
+- 발표 순서대로 주제별 섹션을 나눕니다. 섹션은 4~12개, 섹션마다 항목 2~6개입니다.${sessionRules}
 - 항목마다 근거가 되는 자막 타임스탬프를 t에 1~3개 넣습니다. 자막 줄 앞의 [시각]을 그대로 씁니다.
 - 수치(가격, 비율, 성능, 날짜)는 자막 그대로 옮깁니다.
 - 자동 자막은 고유명사를 자주 잘못 받아 적습니다. 아래 용어집과 발음이 비슷하고 문맥이 맞으면 용어집 표기로 바로잡습니다.
   확신이 없으면 자막 표기를 그대로 두고 "(자막 표기 확인 필요)"를 붙입니다.
 - 용어집: ${glossary(k)}
-- announcements에는 이 키노트에서 새로 발표되거나 출시된 서비스·기능만 넣습니다. 이미 있던 서비스 소개, 방법론, 고객 사례는 넣지 않습니다.
+- announcements에는 이 ${KIND[k.kind]}에서 새로 발표되거나 출시된 서비스·기능만 넣습니다. 이미 있던 서비스 소개, 방법론, 고객 사례는 넣지 않습니다.
 - 출력은 아래 형식의 JSON 객체 하나뿐입니다. 마크다운, 코드펜스, 설명 문장을 붙이지 않습니다. 텍스트 안에 마크다운 기호(**, #, \`)를 쓰지 않습니다.
 </rules>
 ${TERMS}
@@ -240,7 +265,7 @@ ${SCHEMA}
 </format>`;
 }
 
-const VERIFIER_SYSTEM = `AWS re:Invent 키노트 한국어 요약을 영어 자막과 대조해 검증하는 검수자입니다.
+const VERIFIER_SYSTEM = `AWS re:Invent 키노트·세션 한국어 요약을 영어 자막과 대조해 검증하는 검수자입니다.
 
 <rules>
 - 요약의 각 항목(id)을 자막과 대조해, 자막과 다르거나 자막에 근거가 없는 항목만 찾습니다.
@@ -326,7 +351,7 @@ function applyFixes(s, issues) {
 // ---------- 실행 ----------
 
 const k = due[0];
-const videoId = youtube[k.id];
+const videoId = k.video;
 console.log(`${k.id}: 영상 ${videoId}`);
 const cap = await fetchCaptions(videoId);
 if (cap.live) {
@@ -337,13 +362,15 @@ if (!cap.lines.length) {
   console.log(`${k.id}: 영어 자막이 아직 없습니다. 다시보기 처리가 끝나면 요약합니다.`);
   process.exit(0);
 }
-const startSec = keynoteStart(cap.lines);
+// 세션 다시보기는 프리쇼 없이 바로 시작하므로 처음부터 쓴다.
+const startSec = k.kind === "keynote" ? keynoteStart(cap.lines) : 0;
 const body = cap.lines.filter((l) => l.sec >= startSec);
 const duration = cap.length || cap.lines.at(-1).sec;
 const transcript = body.map((l) => `[${ts(l.sec)}] ${l.text}`).join("\n");
 console.log(`${k.id}: 자막 ${body.length}줄, 본편 시작 ${ts(startSec)}, ${transcript.split(/\s+/).length}단어`);
 
-const userMsg = `다음은 AWS re:Invent 2026 ${k.title} 본편의 YouTube ${cap.asr ? "자동 " : ""}자막(영어)입니다. 요약 JSON을 출력하세요.\n\n${transcript}`;
+const what = k.kind === "keynote" ? `${k.title} 본편` : `세션 "${k.title}"(연사: ${k.speakers || "자막 참고"})`;
+const userMsg = `다음은 AWS re:Invent 2026 ${what}의 YouTube ${cap.asr ? "자동 " : ""}자막(영어)입니다. 요약 JSON을 출력하세요.\n\n${transcript}`;
 
 let summary;
 for (let attempt = 1; attempt <= 2 && !summary; attempt++) {

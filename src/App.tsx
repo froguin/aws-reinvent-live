@@ -37,7 +37,7 @@ import {
   type Keynote,
   type KeynoteState,
 } from "./data";
-import SummaryView from "./SummaryView";
+import SummaryView, { type SummaryTarget } from "./SummaryView";
 
 const STAR_KEY = "reinvent2026_starred_sessions";
 const PAGE_SIZE = 12;
@@ -125,11 +125,16 @@ function sessionTime(s: { start: string; end: string }, zone: "kst" | "pt"): str
   return `${day} ${hm.format(new Date(s.start))} – ${hm.format(new Date(s.end))} ${zone === "kst" ? "KST" : "PT"}`;
 }
 
-// 주소의 #summary/<키노트 id>로 요약 화면을 연다(공유 가능한 주소).
-function useSummaryRoute(): Keynote | undefined {
-  const read = () => {
+// 주소의 #summary/<키노트 id 또는 세션 code>로 요약 화면을 연다(공유 가능한 주소).
+function useSummaryRoute(): SummaryTarget | undefined {
+  const read = (): SummaryTarget | undefined => {
     const id = window.location.hash.match(/^#summary\/([\w-]+)$/)?.[1];
-    return id && hasSummary(id) ? KEYNOTES.find((k) => k.id === id) : undefined;
+    if (!id || !hasSummary(id)) return undefined;
+    const k = KEYNOTES.find((x) => x.id === id);
+    if (k) return { id, title: k.title, description: `${k.kstLabel} · ${k.speakers}` };
+    const s = SESSIONS.find((x) => x.code === id);
+    if (s) return { id, title: s.title, description: [`${s.type} · ${sessionTime(s, "kst")}`, ...s.speakers].join(" · ") };
+    return undefined;
   };
   const [keynote, setKeynote] = useState(read);
   useEffect(() => {
@@ -276,7 +281,7 @@ export default function App() {
       <main className="page-main">
         {summaryKeynote ? (
           <SpaceBetween size="l">
-            <SummaryView keynote={summaryKeynote} />
+            <SummaryView target={summaryKeynote} />
             <Footer />
           </SpaceBetween>
         ) : (
@@ -731,6 +736,8 @@ export default function App() {
                           YouTube
                         </Button>
                       )}
+                      {/* 요약 버튼은 이 세션의 요약(src/summaries/<세션 code>.json)이 만들어진 뒤에만 보여준다 */}
+                      {hasSummary(s.code) && <Button href={summaryHref(s.code)}>요약</Button>}
                       </div>
                     ),
                   },
