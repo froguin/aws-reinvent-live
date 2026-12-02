@@ -85,17 +85,20 @@ jobs:
               // 키노트 id는 src/youtube.json, 온라인 중계 세션 code는 src/session-youtube.json에 영상이 있어야 한다.
               const isKeynote = /^[a-z0-9-]+-keynote$/.test(key);
               const isSession = /^1_[a-z0-9]{8}$/.test(key);
+              // 세션은 포털 녹화본으로 만든 요약(source "portal", videoId 없음)도 받는다.
               const youtube = JSON.parse(fs.readFileSync(isSession ? "src/session-youtube.json" : "src/youtube.json", "utf8"));
-              if (!(isKeynote || isSession) || !youtube[key]) throw new Error("summary_key가 영상이 있는 키노트·세션이 아님: " + key);
-              if (isSession && !JSON.parse(fs.readFileSync("src/sessions.json", "utf8")).sessions.some((x) => x.code === key)) throw new Error("summary_key가 세션 목록에 없음: " + key);
               const s = JSON.parse(raw);
+              const fromPortal = isSession && s.source === "portal" && s.videoId === undefined;
+              if (!(isKeynote || isSession) || !(youtube[key] || fromPortal)) throw new Error("summary_key가 영상이 있는 키노트·세션이 아님: " + key);
+              if (isSession && !JSON.parse(fs.readFileSync("src/sessions.json", "utf8")).sessions.some((x) => x.code === key)) throw new Error("summary_key가 세션 목록에 없음: " + key);
               const text = (v, max, what) => {
                 if (typeof v !== "string" || !v.trim() || v.length > max) throw new Error("summary " + what);
               };
               const times = (t, what) => {
                 if (!Array.isArray(t) || t.length > 3 || t.some((n) => !Number.isInteger(n) || n < 0 || n > 6 * 3600)) throw new Error("summary 시각 " + what);
               };
-              if (s.videoId !== youtube[key]) throw new Error("summary videoId가 키노트·세션 영상과 다름");
+              if (!fromPortal && s.videoId !== youtube[key]) throw new Error("summary videoId가 키노트·세션 영상과 다름");
+              if (s.source !== undefined && !fromPortal) throw new Error("summary source");
               if (!Number.isInteger(s.startSec) || s.startSec < 0) throw new Error("summary startSec");
               if (Number.isNaN(Date.parse(s.generatedAt))) throw new Error("summary generatedAt");
               text(s.writer, 60, "writer");
@@ -116,7 +119,7 @@ jobs:
               }
               if (s.whatsNewHash !== undefined && !/^[0-9a-f]{40}$/.test(s.whatsNewHash)) throw new Error("summary whatsNewHash");
               if (s.timing !== undefined && s.timing !== "intro-core") throw new Error("summary timing");
-              const allowed = ["videoId", "startSec", "generatedAt", "writer", "verifier", "corrections", "overview", "sections", "announcements", "whatsNewHash", "timing"];
+              const allowed = ["videoId", "source", "startSec", "generatedAt", "writer", "verifier", "corrections", "overview", "sections", "announcements", "whatsNewHash", "timing"];
               if (Object.keys(s).some((x) => !allowed.includes(x))) throw new Error("summary에 모르는 필드가 있음");
               fs.mkdirSync("src/summaries", { recursive: true });
               fs.writeFileSync(`src/summaries/${key}.json`, JSON.stringify(s, null, 2) + "\n");

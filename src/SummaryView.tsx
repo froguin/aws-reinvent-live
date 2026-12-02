@@ -15,6 +15,7 @@ export interface SummaryTarget {
   id: string;
   title: string;
   description: string;
+  portalUrl?: string; // 포털 녹화본 요약일 때 "포털에서 다시 보기" 버튼 주소
 }
 
 const generatedFmt = new Intl.DateTimeFormat("ko-KR", {
@@ -30,14 +31,20 @@ const generatedFmt = new Intl.DateTimeFormat("ko-KR", {
 // 영상 시각 링크. timing이 "intro-core"면 t = [배경, 핵심](scripts/retime-summary.mjs):
 // 배경은 그 주제를 꺼내며 배경을 말하기 시작하는 곳, 핵심은 핵심 내용이 처음 나오는 곳이다.
 // 배경이 따로 없으면 t = [핵심] 하나다. 그 밖의 요약은 첫 시각만 보여준다.
-function Times({ videoId, t, timing }: { videoId: string; t: number[]; timing?: string }) {
+// videoId가 없으면(포털 녹화본 요약) 포털은 시각 지정 링크를 지원하지 않아 시각을 글자로만 보여준다.
+function Times({ videoId, t, timing }: { videoId?: string; t: number[]; timing?: string }) {
   if (!t.length) return null;
-  const link = (sec: number, label?: string) => (
-    <Link key={`${label}-${sec}`} href={youtubeAt(videoId, sec)} external fontSize="body-s"
-      ariaLabel={`영상 ${label ? `${label} ` : ""}${formatOffset(sec)} 지점 열기`}>
-      {label ? `${label} ${formatOffset(sec)}` : formatOffset(sec)}
-    </Link>
-  );
+  const link = (sec: number, label?: string) => {
+    const text = label ? `${label} ${formatOffset(sec)}` : formatOffset(sec);
+    return videoId ? (
+      <Link key={`${label}-${sec}`} href={youtubeAt(videoId, sec)} external fontSize="body-s"
+        ariaLabel={`영상 ${label ? `${label} ` : ""}${formatOffset(sec)} 지점 열기`}>
+        {text}
+      </Link>
+    ) : (
+      <span key={`${label}-${sec}`} className="summary-time-text">{text}</span>
+    );
+  };
   return (
     <span className="summary-times">
       {timing === "intro-core" && t.length >= 2
@@ -75,9 +82,14 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
               <Button href="#" iconName="arrow-left">
                 일정으로
               </Button>
-              {summary && (
+              {summary?.videoId && (
                 <Button href={youtubeAt(summary.videoId, summary.startSec)} target="_blank" iconName="external" iconAlign="right">
                   YouTube 영상
+                </Button>
+              )}
+              {summary && !summary.videoId && keynote.portalUrl && (
+                <Button href={keynote.portalUrl} target="_blank" iconName="external" iconAlign="right">
+                  포털에서 다시 보기
                 </Button>
               )}
             </SpaceBetween>
@@ -96,9 +108,13 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
       ) : (
         <SpaceBetween size="l">
           <Alert type="info">
-            YouTube 자막(영어)을 바탕으로 {summary.writer}가 작성하고 {summary.verifier}가 자막과 대조해 검증한 AI
+            {summary.videoId ? "YouTube 자막(영어)" : "Live from re:Invent 포털 녹화본의 영어 자막"}을 바탕으로 {summary.writer}가 작성하고 {summary.verifier}가 자막과 대조해 검증한 AI
             요약입니다{summary.corrections > 0 ? ` (검증에서 ${summary.corrections}건 수정)` : ""}. 자동 자막과 AI의 한계로 이름이나
-            세부 내용이 틀릴 수 있으니, 중요한 내용은 시각 링크로 영상을 확인하세요. 작성: {generatedFmt.format(new Date(summary.generatedAt))} KST
+            세부 내용이 틀릴 수 있으니,{" "}
+            {summary.videoId
+              ? "중요한 내용은 시각 링크로 영상을 확인하세요."
+              : "중요한 내용은 포털 녹화본의 해당 시각에서 확인하세요. YouTube 다시보기가 올라오면 시각을 영상 링크로 바꿉니다."}{" "}
+            작성: {generatedFmt.format(new Date(summary.generatedAt))} KST
           </Alert>
 
           <Container header={<Header variant="h2">개요</Header>}>

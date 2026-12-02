@@ -131,7 +131,10 @@ export interface SummaryItem {
 }
 
 export interface KeynoteSummary {
-  videoId: string;
+  // YouTube 영상으로 만든 요약은 videoId가 있다. Live from re:Invent 포털 녹화본(로그인 필요)으로 만든 세션 요약은
+  // source가 "portal"이고 videoId가 없다. 이때 t는 포털 녹화본 기준 시각이며 링크 없이 글자로만 보여준다.
+  videoId?: string;
+  source?: "portal";
   startSec: number;
   generatedAt: string;
   writer: string;
