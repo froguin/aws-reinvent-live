@@ -88,7 +88,9 @@ async function channelVideos() {
 }
 
 // 다시보기 기준 시각 = 라이브 시각 - offset
-function shift(summary, offset, length, videoId, startSec) {
+// 일괄로 옮긴 시각은 항목마다 조금씩 어긋날 수 있어 timing 표시를 지운다. 예약 작업은 timing이 없는 키노트 요약을
+// 새 영상 자막으로 다시 맞춘다(Summarize 워크플로 retime, retime-summary.mjs가 timing을 다시 넣는다).
+function shift({ timing: _timing, ...summary }, offset, length, videoId, startSec) {
   const move = (t) => t.map((x) => Math.round(x - offset)).filter((x) => x >= 0 && x <= length + 60);
   return {
     ...summary,

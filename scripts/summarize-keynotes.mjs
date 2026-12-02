@@ -59,8 +59,15 @@ const KIND = { keynote: "키노트", session: "세션" };
 // { sessions: { "<세션 code>": { name, duration, lines: [[초, "문장"], ...] } } } 형식이다. 포털은 로그인이 필요해
 // 예약 작업은 쓰지 않고 운영자가 직접 돌린다. 이 자막으로 만든 요약은 source "portal"이며 videoId가 없다.
 // 자막 원문은 저장소에 넣지 않는다(요약만 게시).
-const portal = arg("captions") ? JSON.parse(readFileSync(arg("captions"), "utf8")).sessions ?? {} : {};
+// 같은 파일의 captions에는 YouTube 자막도 넣을 수 있다: { captions: { "<id>": { videoId, asr, length, lines } } }.
+// GitHub Actions에서는 YouTube가 요청을 막아 자막을 못 받으므로, 운영자 PC가 --fetch-only로 받아 넘기고
+// Actions(.github/workflows/summarize.yml)가 그 파일로 요약한다. videoId가 지금 영상과 같을 때만 쓴다.
+const bundle = arg("captions") ? JSON.parse(readFileSync(arg("captions"), "utf8")) : {};
+const portal = bundle.sessions ?? {};
+const ytCaptions = bundle.captions ?? {};
 for (const s of sessions) if (!s.video && portal[s.id]?.lines?.length) s.portal = portal[s.id];
+// --fetch-only=<파일>: 대상 하나의 YouTube 자막만 받아 위 형식으로 저장하고 끝낸다(Bedrock 호출 없음).
+const fetchOnly = arg("fetch-only");
 
 const ended = (k) => {
   const endedAt = liveStatus[k.id]?.endedAt;
@@ -361,15 +368,28 @@ const k = due[0];
 const videoId = k.video;
 console.log(`${k.id}: 영상 ${videoId ?? `포털 녹화본 ${k.portal.name}`}`);
 // 포털 녹화본 자막은 사람이 다듬은 자막이다(자동 자막 아님).
-const cap = videoId
-  ? await fetchCaptions(videoId)
-  : { live: false, asr: false, length: Math.round(k.portal.duration || 0), lines: k.portal.lines.map(([sec, text]) => ({ sec, text })) };
+const given = videoId && ytCaptions[k.id]?.videoId === videoId ? ytCaptions[k.id] : null;
+const cap = given
+  ? { live: false, asr: Boolean(given.asr), length: given.length || 0, lines: given.lines.map(([sec, text]) => ({ sec, text })) }
+  : videoId
+    ? await fetchCaptions(videoId)
+    : { live: false, asr: false, length: Math.round(k.portal.duration || 0), lines: k.portal.lines.map(([sec, text]) => ({ sec, text })) };
 if (cap.live) {
   console.log(`${k.id}: 아직 라이브 중입니다. 다시보기가 되면 요약합니다.`);
   process.exit(0);
 }
 if (!cap.lines.length) {
   console.log(`${k.id}: 영어 자막이 아직 없습니다. 다시보기 처리가 끝나면 요약합니다.`);
+  process.exit(0);
+}
+if (fetchOnly) {
+  if (!videoId) {
+    console.log(`${k.id}: YouTube 영상이 없어 받을 자막이 없습니다.`);
+    process.exit(0);
+  }
+  const out = { captions: { [k.id]: { videoId, asr: Boolean(cap.asr), length: cap.length || 0, lines: cap.lines.map((l) => [l.sec, l.text]) } } };
+  writeFileSync(fetchOnly, JSON.stringify(out));
+  console.log(`${k.id}: 자막 저장 ${fetchOnly} (${cap.lines.length}줄)`);
   process.exit(0);
 }
 // 세션 다시보기는 프리쇼 없이 바로 시작하므로 처음부터 쓴다.

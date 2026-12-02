@@ -109,7 +109,8 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
         <SpaceBetween size="l">
           <Alert type="info">
             {summary.videoId ? "YouTube 자막(영어)" : "Live from re:Invent 포털 녹화본의 영어 자막"}을 바탕으로 {summary.writer}가 작성하고 {summary.verifier}가 자막과 대조해 검증한 AI
-            요약입니다{summary.corrections > 0 ? ` (검증에서 ${summary.corrections}건 수정)` : ""}. 자동 자막과 AI의 한계로 이름이나
+            요약입니다{summary.corrections > 0 ? ` (검증에서 ${summary.corrections}건 수정)` : ""}.{" "}
+            {summary.videoId ? "자동 자막과 AI의 한계로" : "AI의 한계로"} 이름이나
             세부 내용이 틀릴 수 있으니,{" "}
             {summary.videoId
               ? "중요한 내용은 시각 링크로 영상을 확인하세요."
