@@ -68,6 +68,21 @@ body.awsui-dark-mode {
   text-decoration: none;
 }
 
+/* 사이트 아이콘(public/favicon.svg). 보라 바탕이 타이틀바와 겹치지 않게 얇은 밝은 테두리를 둔다 */
+.top-nav-logo {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+/* 헤드라인 뒷부분은 한 덩어리로: 좁은 화면에서 중간에 끊기지 않고 통째로 다음 줄로 */
+.title-rest {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .top-nav-product {
   font-family: "Ember Modern Text UI", "Freesentation", "Noto Sans KR", -apple-system, system-ui, sans-serif;
   font-size: 15px;
