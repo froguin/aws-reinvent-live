@@ -623,7 +623,8 @@
         3468,
         3483,
         3488
-      ]
+      ],
+      "wn": "8d87281fee35ce70ce9f62028fab711475db164d"
     },
     {
       "name": "DuckDB Scales",
@@ -640,21 +641,24 @@
       "t": [
         5136,
         5175
-      ]
+      ],
+      "wn": "793bca4d05c207e74a644a303444e277fb644734"
     },
     {
       "name": "AWS Glue Graviton 지원",
       "desc": "AWS Glue에서 Graviton을 사용해 x86 워커보다 최대 30% 빠른 성능과 30% 낮은 비용을 제공합니다.",
       "t": [
         5240
-      ]
+      ],
+      "wn": "a029d5c0d5218e3c90e5596d33816629f88f36c0"
     },
     {
       "name": "Amazon Redshift Serverless 즉시 프로비저닝",
       "desc": "네트워크나 컴퓨팅을 설정하지 않고 몇 초 안에 SQL을 실행할 수 있는 Redshift Serverless 기능을 제공합니다.",
       "t": [
         5251
-      ]
+      ],
+      "wn": "113f563b82d5acd38cc561147a42737f59965061"
     },
     {
       "name": "AWS Context 정식 출시",
@@ -662,7 +666,8 @@
       "t": [
         5543,
         5596
-      ]
+      ],
+      "wn": "871b0110d0bc3ae8e583d91578823c335aca87fd"
     },
     {
       "name": "AWS Context 코드 저장소 지원",
@@ -678,7 +683,8 @@
         6110,
         6325,
         6798
-      ]
+      ],
+      "wn": "43918637c45be14418a3f45f66758e6dfda20553"
     },
     {
       "name": "AWS Trainium3 SR",
@@ -703,7 +709,8 @@
         7021,
         7052,
         7101
-      ]
+      ],
+      "wn": "f94e69b81441c96632b63a21c0526a6fb3abd507"
     },
     {
       "name": "AWS IAM for Agents",
@@ -711,7 +718,8 @@
       "t": [
         7581,
         7595
-      ]
+      ],
+      "wn": "8fc9a06be8cab25bae6669e96c6473607341d375"
     },
     {
       "name": "AWS Greenlight",
@@ -719,7 +727,8 @@
       "t": [
         8076,
         8152
-      ]
+      ],
+      "wn": "cb303bfff5ba475343806dbf0fbb88168a2b7fb5"
     },
     {
       "name": "AWS Assurance",
@@ -727,7 +736,8 @@
       "t": [
         8518,
         8530
-      ]
+      ],
+      "wn": "f0e3f49a7ddcb56f2cc754f1059ed7e77c84cf7f"
     },
     {
       "name": "Amazon Quick 문서·스프레드시트·슬라이드 공동 작업",
@@ -743,7 +753,8 @@
       "t": [
         9834,
         9851
-      ]
+      ],
+      "wn": "8e73e95db6c21d7866e3aadc4c7c8a3b69a22527"
     },
     {
       "name": "AWS Continuum for Agents",
@@ -751,7 +762,8 @@
       "t": [
         9922,
         9940
-      ]
+      ],
+      "wn": "fa7475d21ad992c9f939bb0b8b2cfc812a7b94c2"
     },
     {
       "name": "AWS Continuum for Threats",
@@ -759,7 +771,8 @@
       "t": [
         9995,
         10020
-      ]
+      ],
+      "wn": "74978cbf8264dd33316adccde02037561032d1f3"
     },
     {
       "name": "AWS Continuum for Pentesting",
@@ -767,7 +780,8 @@
       "t": [
         10040,
         10051
-      ]
+      ],
+      "wn": "d9f794faa529d0d738502dc54db3b45b0ca8ec26"
     },
     {
       "name": "Amazon Bedrock의 GPT-6 Cyber",
@@ -775,7 +789,9 @@
       "t": [
         10348,
         10362
-      ]
+      ],
+      "wn": "ff2d869430eec35af26c94f67950bf37fd489565"
     }
-  ]
+  ],
+  "whatsNewHash": "f569ea29a59c7a2ecffc8f4982f5090cdab24612"
 }

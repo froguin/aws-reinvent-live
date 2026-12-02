@@ -432,3 +432,9 @@ body.awsui-dark-mode .page-foot {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+
+/* 신규 발표 줄 끝의 What's New 소식 링크 */
+.summary-wn {
+  margin-left: 8px;
+  white-space: nowrap;
+}

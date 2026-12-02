@@ -8,7 +8,7 @@ import Box from "@cloudscape-design/components/box";
 import Alert from "@cloudscape-design/components/alert";
 import Link from "@cloudscape-design/components/link";
 import Spinner from "@cloudscape-design/components/spinner";
-import { type Keynote, type KeynoteSummary, loadSummary, youtubeAt, formatOffset } from "./data";
+import { type Keynote, type KeynoteSummary, loadSummary, youtubeAt, formatOffset, whatsNewUrl } from "./data";
 
 const generatedFmt = new Intl.DateTimeFormat("ko-KR", {
   timeZone: "Asia/Seoul",
@@ -97,6 +97,13 @@ export default function SummaryView({ keynote }: { keynote: Keynote }) {
                 {summary.announcements.map((a, i) => (
                   <li key={i}>
                     <strong>{a.name}</strong>: {a.desc} <Times videoId={summary.videoId} t={a.t} />
+                    {a.wn && /^[0-9a-f]{40}$/.test(a.wn) && (
+                      <span className="summary-wn">
+                        <Link href={whatsNewUrl(a.wn)} external fontSize="body-s" ariaLabel={`${a.name} What's New 한국어 소식 열기`}>
+                          What&apos;s New
+                        </Link>
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
