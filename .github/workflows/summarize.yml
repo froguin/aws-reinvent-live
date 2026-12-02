@@ -1,0 +1,129 @@
+name: Summarize
+# 예약 작업이 같은 키·모드의 최근 실행을 이 이름으로 찾는다.
+run-name: Summarize ${{ inputs.key }} (${{ inputs.mode }})
+
+# 키노트·세션 한국어 요약을 GitHub Actions에서 만든다(Amazon Ergo 작성, Claude Opus 검증, Bedrock은 OIDC 역할).
+# YouTube는 Actions의 IP에서 오는 요청을 막으므로, 자막은 운영자 PC의 예약 작업이 받아 비밀 gist에 올리고
+# 그 gist id를 넘긴다(gist는 예약 작업이 몇 시간 뒤 지운다). 자막 묶음 형식은 scripts/summarize-keynotes.mjs 참고.
+#
+# mode
+#   new     요약이 없는 키노트·세션을 새로 요약하고 시각을 맞춘다(키노트는 whats-new 연결까지).
+#   retime  이미 있는 요약의 시각을 주어진 자막에 다시 맞춘다(다시보기 영상으로 바뀌었거나 포털 요약을 YouTube로 옮길 때).
+#   link    키노트 요약의 신규 발표를 whats-new 소식과 다시 잇는다(자막 불필요).
+
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: 키노트 id 또는 세션 code
+        required: true
+      mode:
+        description: new | retime | link
+        required: true
+        default: new
+      captions_gist:
+        description: 자막 묶음 JSON이 든 gist id (link에는 불필요)
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+  id-token: write
+
+concurrency:
+  group: summarize-${{ inputs.key }}
+  cancel-in-progress: false
+
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check inputs
+        env:
+          KEY: ${{ inputs.key }}
+          MODE: ${{ inputs.mode }}
+          GIST: ${{ inputs.captions_gist }}
+        run: |
+          [[ "$KEY" =~ ^([a-z0-9-]+-keynote|1_[a-z0-9]{8})$ ]] || { echo "잘못된 key: $KEY" >&2; exit 1; }
+          [[ "$MODE" =~ ^(new|retime|link)$ ]] || { echo "잘못된 mode: $MODE" >&2; exit 1; }
+          [[ -z "$GIST" || "$GIST" =~ ^[0-9a-f]{20,40}$ ]] || { echo "잘못된 gist id" >&2; exit 1; }
+          [[ "$MODE" == link || -n "$GIST" ]] || { echo "$MODE에는 captions_gist가 필요합니다" >&2; exit 1; }
+
+      - name: Download captions
+        if: inputs.captions_gist != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIST: ${{ inputs.captions_gist }}
+          OWNER: ${{ github.repository_owner }}
+          KEY: ${{ inputs.key }}
+        run: |
+          # 저장소 주인이 올린 gist만 받는다. 파일이 크면 API 응답이 잘리므로 raw_url로 받는다.
+          # 비밀 gist도 id로 읽을 수 있다. Actions 토큰으로 안 되면 인증 없이 받는다.
+          gh api "gists/$GIST" > "$RUNNER_TEMP/gist.json" 2>/dev/null \
+            || curl -fsSL "https://api.github.com/gists/$GIST" -o "$RUNNER_TEMP/gist.json"
+          [ "$(jq -r '.owner.login' "$RUNNER_TEMP/gist.json")" = "$OWNER" ] || { echo "gist 주인이 저장소 주인이 아님" >&2; exit 1; }
+          url="$(jq -r '[.files[]][0].raw_url' "$RUNNER_TEMP/gist.json")"
+          [[ "$url" == https://gist.githubusercontent.com/* ]] || { echo "gist raw_url이 이상합니다" >&2; exit 1; }
+          curl -fsSL "$url" -o "$RUNNER_TEMP/captions.json"
+          node -e 'const b=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); const k=process.argv[2];
+            if (!(b.captions?.[k]?.lines?.length || b.sessions?.[k]?.lines?.length)) { console.error("자막 묶음에 " + k + "이 없습니다"); process.exit(1); }' \
+            "$RUNNER_TEMP/captions.json" "$KEY"
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_SITE_ROLE_ARN }}
+          aws-region: ap-northeast-2
+
+      - name: Summarize
+        env:
+          KEY: ${{ inputs.key }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -e
+          CAP="$RUNNER_TEMP/captions.json"
+          F="src/summaries/$KEY.json"
+          if [ "$MODE" = new ]; then
+            if [ -f "$F" ]; then echo "$KEY 요약이 이미 있습니다"; exit 0; fi
+            node scripts/summarize-keynotes.mjs --id="$KEY" --captions="$CAP"
+            [ -f "$F" ] || { echo "요약을 만들지 못했습니다" >&2; exit 1; }
+          fi
+          if [ "$MODE" != link ]; then
+            # 시각 맞추기가 실패해도 원래 시각으로 게시한다.
+            node scripts/retime-summary.mjs --id="$KEY" --captions="$CAP" || echo "::warning::시각 맞추기 실패, 원래 시각으로 게시"
+          fi
+          if [[ "$KEY" == *-keynote ]]; then
+            node scripts/link-whats-new.mjs --id="$KEY" || echo "::warning::whats-new 연결 실패"
+          fi
+
+      - name: Validate, commit and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ inputs.key }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          F="src/summaries/$KEY.json"
+          git add -N "$F" 2>/dev/null || true
+          if git diff --quiet -- "$F"; then
+            echo "변경 없음"
+            exit 0
+          fi
+          node scripts/validate-summary.mjs --key="$KEY" --file="$F"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$F"
+          git commit -m "chore: $KEY 요약 $MODE"
+          # 요약에는 몇 분이 걸려 그사이 main이 바뀔 수 있다(apply-sync 등). 다시 받아 얹고 보낸다.
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push origin HEAD:main && break
+            sleep 5
+          done
+          gh workflow run deploy.yml --ref main
