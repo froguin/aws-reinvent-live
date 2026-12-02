@@ -55,6 +55,13 @@ const sessions = JSON.parse(readFileSync(path("../src/sessions.json"), "utf8")).
 const SESSION_OVERRUN_MS = 15 * 60 * 1000;
 const KIND = { keynote: "키노트", session: "세션" };
 
+// --captions=<파일>: Live from re:Invent 포털 녹화본의 영어 자막 묶음(운영자가 로그인한 브라우저에서 받은 것).
+// { sessions: { "<세션 code>": { name, duration, lines: [[초, "문장"], ...] } } } 형식이다. 포털은 로그인이 필요해
+// 예약 작업은 쓰지 않고 운영자가 직접 돌린다. 이 자막으로 만든 요약은 source "portal"이며 videoId가 없다.
+// 자막 원문은 저장소에 넣지 않는다(요약만 게시).
+const portal = arg("captions") ? JSON.parse(readFileSync(arg("captions"), "utf8")).sessions ?? {} : {};
+for (const s of sessions) if (!s.video && portal[s.id]?.lines?.length) s.portal = portal[s.id];
+
 const ended = (k) => {
   const endedAt = liveStatus[k.id]?.endedAt;
   return now > (endedAt ? Date.parse(endedAt) : k.end + (k.kind === "keynote" ? KEYNOTE_OVERRUN_MS : SESSION_OVERRUN_MS));
@@ -64,7 +71,7 @@ const skip = new Set((arg("skip") || "").split(",").filter(Boolean)); // 여러 
 // 키노트를 먼저 처리한다.
 const due = [...keynotes, ...sessions].filter(
   (k) =>
-    k.video &&
+    (k.video || k.portal) &&
     !skip.has(k.id) &&
     (only ? k.id === only : ended(k)) &&
     (force || !existsSync(join(OUT_DIR, `${k.id}.json`)))
@@ -352,8 +359,11 @@ function applyFixes(s, issues) {
 
 const k = due[0];
 const videoId = k.video;
-console.log(`${k.id}: 영상 ${videoId}`);
-const cap = await fetchCaptions(videoId);
+console.log(`${k.id}: 영상 ${videoId ?? `포털 녹화본 ${k.portal.name}`}`);
+// 포털 녹화본 자막은 사람이 다듬은 자막이다(자동 자막 아님).
+const cap = videoId
+  ? await fetchCaptions(videoId)
+  : { live: false, asr: false, length: Math.round(k.portal.duration || 0), lines: k.portal.lines.map(([sec, text]) => ({ sec, text })) };
 if (cap.live) {
   console.log(`${k.id}: 아직 라이브 중입니다. 다시보기가 되면 요약합니다.`);
   process.exit(0);
@@ -370,7 +380,8 @@ const transcript = body.map((l) => `[${ts(l.sec)}] ${l.text}`).join("\n");
 console.log(`${k.id}: 자막 ${body.length}줄, 본편 시작 ${ts(startSec)}, ${transcript.split(/\s+/).length}단어`);
 
 const what = k.kind === "keynote" ? `${k.title} 본편` : `세션 "${k.title}"(연사: ${k.speakers || "자막 참고"})`;
-const userMsg = `다음은 AWS re:Invent 2026 ${what}의 YouTube ${cap.asr ? "자동 " : ""}자막(영어)입니다. 요약 JSON을 출력하세요.\n\n${transcript}`;
+const where = videoId ? "YouTube " : "Live from re:Invent 포털 녹화본의 ";
+const userMsg = `다음은 AWS re:Invent 2026 ${what}의 ${where}${cap.asr ? "자동 " : ""}자막(영어)입니다. 요약 JSON을 출력하세요.\n\n${transcript}`;
 
 let summary;
 for (let attempt = 1; attempt <= 2 && !summary; attempt++) {
@@ -427,7 +438,7 @@ if (timed < items.length * 0.8) {
 
 mkdirSync(OUT_DIR, { recursive: true });
 const out = {
-  videoId,
+  ...(videoId ? { videoId } : { source: "portal" }),
   startSec,
   generatedAt: new Date().toISOString(),
   writer: WRITER_NAME,

@@ -133,7 +133,7 @@ function useSummaryRoute(): SummaryTarget | undefined {
     const k = KEYNOTES.find((x) => x.id === id);
     if (k) return { id, title: k.title, description: `${k.kstLabel} · ${k.speakers}` };
     const s = SESSIONS.find((x) => x.code === id);
-    if (s) return { id, title: s.title, description: [`${s.type} · ${sessionTime(s, "kst")}`, ...s.speakers].join(" · ") };
+    if (s) return { id, title: s.title, description: [`${s.type} · ${sessionTime(s, "kst")}`, ...s.speakers].join(" · "), portalUrl: s.url };
     return undefined;
   };
   const [keynote, setKeynote] = useState(read);

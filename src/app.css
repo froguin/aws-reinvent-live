@@ -448,6 +448,12 @@ body.awsui-dark-mode .page-foot {
   font-variant-numeric: tabular-nums;
 }
 
+/* 포털 녹화본 요약의 시각(링크 없음) */
+.summary-time-text {
+  font-size: 12px;
+  color: var(--color-text-body-secondary, #5f6b7a);
+}
+
 /* 신규 발표 줄 끝의 What's New 소식 링크 */
 .summary-wn {
   margin-left: 8px;

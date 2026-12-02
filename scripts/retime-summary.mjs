@@ -85,7 +85,53 @@ const SYSTEM = `AWS re:Invent 키노트·세션 한국어 요약의 각 항목�
 const MAX_INTRO = 180; // 배경이 핵심보다 이만큼 넘게 앞서면 앞 항목까지 끌어온 것으로 보고 버린다
 const SAME = 3; // 배경과 핵심이 이 초 안이면 같은 시각으로 본다
 
-const lines = await captions(s.videoId);
+// 포털 녹화본으로 만든 요약(source "portal", summarize-keynotes.mjs --captions 참고):
+//  - --captions=<자막 묶음>을 주면 그 자막으로 맞춘다(포털 녹화본 기준 시각 유지).
+//  - 대신 --portal-captions=<자막 묶음>을 주고 src/session-youtube.json에 그 세션 영상이 생겼으면 YouTube 영상으로 옮긴다.
+//    두 자막에서 같은 5단어 묶음이 나오는 시각 차이(중앙값)로 시작 차이를 구해 일괄로 옮긴 뒤,
+//    아래 일반 절차로 항목마다 YouTube 자막에 다시 맞춘다. 차이가 들쭉날쭉하면 옮기지 않는다(종료 코드 2).
+const capFile = args.find((a) => a.startsWith("--captions="))?.slice(11);
+const portalFile = args.find((a) => a.startsWith("--portal-captions="))?.slice(18);
+let lines;
+if (s.source === "portal" && capFile) {
+  const p = JSON.parse(readFileSync(capFile, "utf8")).sessions?.[id];
+  if (!p?.lines?.length) { console.error(`${id}: 자막 묶음에 이 세션이 없습니다`); process.exit(1); }
+  lines = p.lines.map(([sec, text]) => ({ sec, text }));
+} else if (s.source === "portal") {
+  const yt = JSON.parse(readFileSync(fileURLToPath(new URL("../src/session-youtube.json", import.meta.url)), "utf8"))[id];
+  const p = portalFile && JSON.parse(readFileSync(portalFile, "utf8")).sessions?.[id];
+  if (!yt || !p?.lines?.length) { console.error(`${id}: 포털 녹화본 요약은 --captions 또는 (YouTube 영상 + --portal-captions)가 필요합니다`); process.exit(1); }
+  lines = await captions(yt);
+  const offset = startOffset(p.lines.map(([sec, text]) => ({ sec, text })), lines);
+  if (offset == null) { console.error(`${id}: 포털 녹화본과 YouTube 영상의 시작 차이를 구하지 못했습니다`); process.exit(2); }
+  const move = (t) => t.map((x) => Math.max(0, x + offset));
+  for (const sec of s.sections) for (const it of sec.items) it.t = move(it.t);
+  for (const a of s.announcements) a.t = move(a.t);
+  s.videoId = yt;
+  delete s.source;
+  console.error(`${id}: 포털 녹화본 -> YouTube ${yt}, 시작 차이 ${offset}초`);
+} else lines = await captions(s.videoId);
+
+// 두 자막에서 같은 5단어 묶음이 나오는 시각 차이의 중앙값. 일치가 적거나 차이가 들쭉날쭉하면 null.
+function startOffset(a, b) {
+  const words = (ls) => ls.flatMap((l) => l.text.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean).map((w) => [w, l.sec]));
+  const wa = words(a), wb = words(b);
+  const key = (w, i) => w.slice(i, i + 5).map((x) => x[0]).join(" ");
+  const seen = new Map(); // 한 번만 나오는 묶음만 쓴다
+  for (let i = 0; i + 5 <= wb.length; i++) { const k = key(wb, i); seen.set(k, seen.has(k) ? null : wb[i][1]); }
+  const diffs = [];
+  const dupA = new Map();
+  for (let i = 0; i + 5 <= wa.length; i++) { const k = key(wa, i); dupA.set(k, (dupA.get(k) ?? 0) + 1); }
+  for (let i = 0; i + 5 <= wa.length; i += 5) {
+    const k = key(wa, i);
+    const t = seen.get(k);
+    if (t != null && dupA.get(k) === 1) diffs.push(t - wa[i][1]);
+  }
+  if (diffs.length < 20) return null;
+  diffs.sort((x, y) => x - y);
+  const q = (p) => diffs[Math.floor((diffs.length - 1) * p)];
+  return q(0.75) - q(0.25) <= 20 ? q(0.5) : null;
+}
 const transcript = lines.map((l) => `[${ts(l.sec)}] ${l.text}`).join("\n");
 const items = [];
 // 이미 [배경, 핵심]으로 맞춘 요약이면 마지막 값이 핵심 시각이다.
