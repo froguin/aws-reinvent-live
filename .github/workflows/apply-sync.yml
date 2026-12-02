@@ -21,11 +21,11 @@ on:
         required: false
         default: ""
       summary_key:
-        description: 요약을 넣을 키노트 id (summary와 함께)
+        description: 요약을 넣을 키노트 id 또는 세션 code (summary와 함께)
         required: false
         default: ""
       summary:
-        description: src/summaries/<키노트 id>.json 내용
+        description: src/summaries/<키노트 id 또는 세션 code>.json 내용
         required: false
         default: ""
 
@@ -82,8 +82,12 @@ jobs:
             const raw = process.env.IN_SUMMARY;
             if (key || raw.trim()) {
               if (!key || !raw.trim()) throw new Error("summary_key와 summary는 함께 넣어야 함");
-              const youtube = JSON.parse(fs.readFileSync("src/youtube.json", "utf8"));
-              if (!/^[a-z0-9-]+-keynote$/.test(key) || !youtube[key]) throw new Error("summary_key가 영상이 있는 키노트가 아님: " + key);
+              // 키노트 id는 src/youtube.json, 온라인 중계 세션 code는 src/session-youtube.json에 영상이 있어야 한다.
+              const isKeynote = /^[a-z0-9-]+-keynote$/.test(key);
+              const isSession = /^1_[a-z0-9]{8}$/.test(key);
+              const youtube = JSON.parse(fs.readFileSync(isSession ? "src/session-youtube.json" : "src/youtube.json", "utf8"));
+              if (!(isKeynote || isSession) || !youtube[key]) throw new Error("summary_key가 영상이 있는 키노트·세션이 아님: " + key);
+              if (isSession && !JSON.parse(fs.readFileSync("src/sessions.json", "utf8")).sessions.some((x) => x.code === key)) throw new Error("summary_key가 세션 목록에 없음: " + key);
               const s = JSON.parse(raw);
               const text = (v, max, what) => {
                 if (typeof v !== "string" || !v.trim() || v.length > max) throw new Error("summary " + what);
@@ -91,7 +95,7 @@ jobs:
               const times = (t, what) => {
                 if (!Array.isArray(t) || t.length > 3 || t.some((n) => !Number.isInteger(n) || n < 0 || n > 6 * 3600)) throw new Error("summary 시각 " + what);
               };
-              if (s.videoId !== youtube[key]) throw new Error("summary videoId가 키노트 영상과 다름");
+              if (s.videoId !== youtube[key]) throw new Error("summary videoId가 키노트·세션 영상과 다름");
               if (!Number.isInteger(s.startSec) || s.startSec < 0) throw new Error("summary startSec");
               if (Number.isNaN(Date.parse(s.generatedAt))) throw new Error("summary generatedAt");
               text(s.writer, 60, "writer");
