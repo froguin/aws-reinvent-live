@@ -20,16 +20,22 @@ const generatedFmt = new Intl.DateTimeFormat("ko-KR", {
   hour12: false,
 });
 
-// 항목마다 그 내용이 시작되는 시각 하나만 링크한다(scripts/retime-summary.mjs가 맞춘 시각).
-function Times({ videoId, t }: { videoId: string; t: number[] }) {
+// 영상 시각 링크. timing이 "intro-core"면 t = [배경, 핵심](scripts/retime-summary.mjs):
+// 배경은 그 주제를 꺼내며 배경을 말하기 시작하는 곳, 핵심은 핵심 내용이 처음 나오는 곳이다.
+// 배경이 따로 없으면 t = [핵심] 하나다. 그 밖의 요약은 첫 시각만 보여준다.
+function Times({ videoId, t, timing }: { videoId: string; t: number[]; timing?: string }) {
   if (!t.length) return null;
+  const link = (sec: number, label?: string) => (
+    <Link key={`${label}-${sec}`} href={youtubeAt(videoId, sec)} external fontSize="body-s"
+      ariaLabel={`영상 ${label ? `${label} ` : ""}${formatOffset(sec)} 지점 열기`}>
+      {label ? `${label} ${formatOffset(sec)}` : formatOffset(sec)}
+    </Link>
+  );
   return (
     <span className="summary-times">
-      {t.slice(0, 1).map((sec) => (
-        <Link key={sec} href={youtubeAt(videoId, sec)} external fontSize="body-s" ariaLabel={`영상 ${formatOffset(sec)} 지점 열기`}>
-          {formatOffset(sec)}
-        </Link>
-      ))}
+      {timing === "intro-core" && t.length >= 2
+        ? [link(t[0], "배경"), link(t[1], "핵심")]
+        : link(timing === "intro-core" ? t[t.length - 1] : t[0])}
     </span>
   );
 }
@@ -97,7 +103,7 @@ export default function SummaryView({ keynote }: { keynote: Keynote }) {
               <ul className="summary-list">
                 {summary.announcements.map((a, i) => (
                   <li key={i}>
-                    <strong>{a.name}</strong>: {a.desc} <Times videoId={summary.videoId} t={a.t} />
+                    <strong>{a.name}</strong>: {a.desc} <Times videoId={summary.videoId} t={a.t} timing={summary.timing} />
                     {a.wn && /^[0-9a-f]{40}$/.test(a.wn) && (
                       <span className="summary-wn">
                         <Link href={whatsNewUrl(a.wn)} external fontSize="body-s" ariaLabel={`${a.name} What's New 한국어 소식 열기`}>
@@ -116,7 +122,7 @@ export default function SummaryView({ keynote }: { keynote: Keynote }) {
               <ul className="summary-list">
                 {sec.items.map((it, j) => (
                   <li key={j}>
-                    {it.text} <Times videoId={summary.videoId} t={it.t} />
+                    {it.text} <Times videoId={summary.videoId} t={it.t} timing={summary.timing} />
                   </li>
                 ))}
               </ul>
