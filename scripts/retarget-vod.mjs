@@ -70,9 +70,9 @@ async function channelVideos() {
   for (const c of CHANNELS) for (const tab of ["videos", "streams"]) {
     try {
       const html = await fetchText(`${c}/${tab}?hl=en&gl=US`, { headers: { "User-Agent": "Mozilla/5.0", "Accept-Language": "en-US,en;q=0.9" } });
-      const s = html.indexOf("var ytInitialData = ");
-      if (s < 0) throw new Error("ytInitialData not found");
-      const j = html.slice(s + "var ytInitialData = ".length);
+      const mk = html.match(/(?:var ytInitialData|window\["ytInitialData"\])\s*=\s*/);
+      if (!mk) throw new Error("ytInitialData not found");
+      const j = html.slice(mk.index + mk[0].length);
       if (j.indexOf(";</script>") < 0) throw new Error("ytInitialData end marker not found");
       const walk = (n) => {
         if (Array.isArray(n)) return n.forEach(walk);
@@ -85,6 +85,43 @@ async function channelVideos() {
     } catch (e) { log(`skip ${c}/${tab}: ${e.message}`); }
   }
   return out;
+}
+
+// 채널 탭 첫 화면에 없을 때(채널이 하루 수십 개를 올려 밀려남) YouTube 검색으로 찾는다.
+// 두 AWS 채널이 올린 영상만 받는다.
+const CHANNEL_IDS = new Set(["UCd6MoB9NC6uYN2grvUNT-Zg", "UCdoadna9HFHsxXWhafhNvKw"]);
+const SEARCH = {
+  "developer-keynote": "Developer Keynote",
+  "ceo-keynote": "CEO Keynote",
+  "data-ai-keynote": "Data & AI Keynote",
+  "partner-keynote": "Partner Keynote",
+  "tech-innovations-keynote": "Technology Innovations Keynote",
+};
+async function searchVideos(key) {
+  const q = `"AWS re:Invent 2026" ${SEARCH[key] ?? key}`;
+  try {
+    const html = await fetchText(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}&hl=en&gl=US`, {
+      headers: { "User-Agent": "Mozilla/5.0", "Accept-Language": "en-US,en;q=0.9" },
+    });
+    const m = html.match(/(?:var ytInitialData|window\["ytInitialData"\])\s*=\s*/);
+    if (!m) throw new Error("ytInitialData not found");
+    const j = html.slice(m.index + m[0].length);
+    const out = [];
+    const walk = (n) => {
+      if (Array.isArray(n)) return n.forEach(walk);
+      if (!n || typeof n !== "object") return;
+      const v = n.videoRenderer;
+      if (v?.videoId && CHANNEL_IDS.has(v.ownerText?.runs?.[0]?.navigationEndpoint?.browseEndpoint?.browseId)) {
+        out.push({ id: v.videoId, title: (v.title?.runs ?? []).map((r) => r.text).join("") });
+      }
+      Object.values(n).forEach(walk);
+    };
+    walk(JSON.parse(j.slice(0, j.indexOf(";</script>"))));
+    return out;
+  } catch (e) {
+    log(`search ${key}: ${e.message}`);
+    return [];
+  }
 }
 
 // 다시보기 기준 시각 = 라이브 시각 - offset
@@ -129,8 +166,11 @@ for (const [key, id] of Object.entries(youtube)) {
   if (!playable(p)) {
     log(`${key}: ${id} 재생 불가(${p.playabilityStatus?.status}), 다시보기 영상을 찾습니다`);
     videos ??= await channelVideos();
-    const cands = [...new Map(videos.filter((v) => v.id !== id && /keynote/i.test(v.title) && /2026/.test(v.title)
-      && /re:?invent/i.test(v.title) && (MATCH[key] || []).every((re) => re.test(v.title))).map((v) => [v.id, v])).values()];
+    const fits = (v) => v.id !== id && /keynote/i.test(v.title) && /2026/.test(v.title)
+      && /re:?invent/i.test(v.title) && (MATCH[key] || []).every((re) => re.test(v.title));
+    let pool = videos.filter(fits);
+    if (!pool.length) pool = (await searchVideos(key)).filter(fits);
+    const cands = [...new Map(pool.map((v) => [v.id, v])).values()];
     let next = null;
     for (const c of cands) {
       const q = await player(c.id).catch(() => null);
