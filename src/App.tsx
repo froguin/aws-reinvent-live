@@ -316,11 +316,12 @@ export default function App() {
                       </Button>
                     </div>
                   </NavigableGroup>
+                  {/* 키노트가 모두 끝나면 다시보기용 이름으로 바꾼다(링크는 같음) */}
                   <Button variant="primary" href={LIVE_URL} target="_blank" iconName="external" iconAlign="right">
-                    라이브 포털
+                    {featured ? "라이브 포털" : "온디맨드 포털"}
                   </Button>
                   <Button href={YOUTUBE_STREAMS_URL} target="_blank" iconName="external" iconAlign="right">
-                    YouTube 라이브
+                    {featured ? "YouTube 라이브" : "YouTube 다시보기"}
                   </Button>
                 </SpaceBetween>
               }
@@ -343,14 +344,6 @@ export default function App() {
                       키노트와 중계 세션은 포털과 YouTube에서 다시 볼 수 있습니다.
                     </Box>
                   </div>
-                  <SpaceBetween direction="horizontal" size="xs">
-                    <Button href={LIVE_URL} target="_blank" iconName="external" iconAlign="right">
-                      온디맨드 포털
-                    </Button>
-                    <Button href={YOUTUBE_STREAMS_URL} target="_blank" iconName="external" iconAlign="right">
-                      YouTube 다시보기
-                    </Button>
-                  </SpaceBetween>
                 </div>
               </Container>
             )}
