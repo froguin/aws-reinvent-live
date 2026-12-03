@@ -595,7 +595,8 @@
       "t": [
         4504,
         4531
-      ]
+      ],
+      "wn": "5a27724aafe46549850cc39abccd85b09712127b"
     },
     {
       "name": "AWS Quick Docs, Sheets, Slides",
@@ -603,7 +604,8 @@
       "t": [
         4568,
         4632
-      ]
+      ],
+      "wn": "3ae4a543a7497e2e1ec41aa560ff6e8be8849b74"
     },
     {
       "name": "AWS Ops agent",
@@ -622,6 +624,6 @@
       ]
     }
   ],
-  "whatsNewHash": "198b512abd38a75e509de1d6f01286a2a61f2186",
+  "whatsNewHash": "c1ee97bc9f1c621a003641deae4cdb8e7f23bf12",
   "timing": "intro-core"
 }
