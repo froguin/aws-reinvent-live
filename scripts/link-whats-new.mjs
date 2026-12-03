@@ -4,7 +4,7 @@
 //
 //   node scripts/link-whats-new.mjs [--id=<키노트 id>] [--force]
 //
-// 1. 후보: whats-new articles.json 중 키노트 시작 48시간 전부터 36시간 뒤 사이에 올라온 소식.
+// 1. 후보: whats-new articles.json 중 키노트 시작 96시간 전부터 36시간 뒤 사이에 올라온 소식.
 // 2. Claude Opus가 발표마다 같은 출시를 알리는 카드를 고르고(없으면 null), Amazon Ergo가 고른 짝을 하나씩
 //    다시 확인한다. 둘 다 맞다고 한 짝만 링크한다. 확실하지 않으면 링크하지 않는다.
 // 3. 후보 목록이 지난번과 같으면(whatsNewHash) 다시 묻지 않는다. 소식이 늦게 올라오면 다음 실행에서 이어진다.
@@ -22,7 +22,9 @@ const PICKER = process.env.SUMMARY_VERIFIER_MODEL || "global.anthropic.claude-op
 const CHECKER = process.env.SUMMARY_WRITER_MODEL || "global.amazon.ergo-1.0";
 const AWS = process.env.AWS_CLI || "aws";
 const ARTICLES = process.env.WHATS_NEW_ARTICLES || "https://whats-new.awskr.net/articles.json";
-const BEFORE_MS = 48 * 3600_000;
+// 행사 뒤쪽 키노트는 앞선 키노트에서 이미 출시된 제품(예: Amazon Ergo, EBS Adaptive Volumes)을 다시 소개하므로
+// 행사 주간 소식을 넉넉히 본다(후보는 키노트당 110건 안팎).
+const BEFORE_MS = 96 * 3600_000;
 const AFTER_MS = 36 * 3600_000;
 
 const path = (p) => fileURLToPath(new URL(p, import.meta.url));
