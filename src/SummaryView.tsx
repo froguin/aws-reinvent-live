@@ -28,28 +28,22 @@ const generatedFmt = new Intl.DateTimeFormat("ko-KR", {
   hour12: false,
 });
 
-// 영상 시각 링크. timing이 "intro-core"면 t = [배경, 핵심](scripts/retime-summary.mjs):
-// 배경은 그 주제를 꺼내며 배경을 말하기 시작하는 곳, 핵심은 핵심 내용이 처음 나오는 곳이다.
-// 배경이 따로 없으면 t = [핵심] 하나다. 그 밖의 요약은 첫 시각만 보여준다.
+// 영상 시각 링크 하나. timing이 "intro-core"면 t = [배경, 핵심] 또는 [핵심](scripts/retime-summary.mjs)이다.
+// 배경과 핵심은 대개 20초 안팎 차이라 링크는 배경(그 주제를 꺼내기 시작하는 곳) 하나만 보여준다.
+// 배경이 따로 없으면 핵심 시각이고, 그 밖의 요약도 첫 시각이다. 어느 경우든 t[0]이다.
 // videoId가 없으면(포털 녹화본 요약) 포털은 시각 지정 링크를 지원하지 않아 시각을 글자로만 보여준다.
-function Times({ videoId, t, timing }: { videoId?: string; t: number[]; timing?: string }) {
+function Times({ videoId, t }: { videoId?: string; t: number[] }) {
   if (!t.length) return null;
-  const link = (sec: number, label?: string) => {
-    const text = label ? `${label} ${formatOffset(sec)}` : formatOffset(sec);
-    return videoId ? (
-      <Link key={`${label}-${sec}`} href={youtubeAt(videoId, sec)} external fontSize="body-s"
-        ariaLabel={`영상 ${label ? `${label} ` : ""}${formatOffset(sec)} 지점 열기`}>
-        {text}
-      </Link>
-    ) : (
-      <span key={`${label}-${sec}`} className="summary-time-text">{text}</span>
-    );
-  };
+  const sec = t[0];
   return (
     <span className="summary-times">
-      {timing === "intro-core" && t.length >= 2
-        ? [link(t[0], "배경"), link(t[1], "핵심")]
-        : link(timing === "intro-core" ? t[t.length - 1] : t[0])}
+      {videoId ? (
+        <Link href={youtubeAt(videoId, sec)} external fontSize="body-s" ariaLabel={`영상 ${formatOffset(sec)} 지점 열기`}>
+          {formatOffset(sec)}
+        </Link>
+      ) : (
+        <span className="summary-time-text">{formatOffset(sec)}</span>
+      )}
     </span>
   );
 }
@@ -127,7 +121,7 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
               <ul className="summary-list">
                 {summary.announcements.map((a, i) => (
                   <li key={i}>
-                    <strong>{a.name}</strong>: {a.desc} <Times videoId={summary.videoId} t={a.t} timing={summary.timing} />
+                    <strong>{a.name}</strong>: {a.desc} <Times videoId={summary.videoId} t={a.t} />
                     {a.wn && /^[0-9a-f]{40}$/.test(a.wn) && (
                       <span className="summary-wn">
                         <Link href={whatsNewUrl(a.wn)} external fontSize="body-s" ariaLabel={`${a.name} What's New 한국어 소식 열기`}>
@@ -146,7 +140,7 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
               <ul className="summary-list">
                 {sec.items.map((it, j) => (
                   <li key={j}>
-                    {it.text} <Times videoId={summary.videoId} t={it.t} timing={summary.timing} />
+                    {it.text} <Times videoId={summary.videoId} t={it.t} />
                   </li>
                 ))}
               </ul>
