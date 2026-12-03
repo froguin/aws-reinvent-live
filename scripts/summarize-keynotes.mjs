@@ -229,6 +229,7 @@ const KOREAN_STYLE = `<korean-style>
 
 const TERMS = `<terms>
 - 제품명, 서비스명, 회사명, 사람 이름, 명령어, 코드, 버전은 영어 원문 표기를 유지합니다.
+- Quick 제품의 이름은 "AWS Quick"입니다(이전 이름 Amazon Quick). 자막에 "Amazon Quick"이나 "Quick"으로 나와도 "AWS Quick"으로 씁니다.
 - 한국 개발자가 보통 음차하거나 영어 그대로 쓰는 기술 용어는 그 표기를 씁니다. 억지로 순우리말로 옮기지 않습니다.
   예: branch→브랜치, pull request→PR, commit→커밋, repository→저장소, feedback loop→피드백 루프, harness→하네스,
   software factory→소프트웨어 팩토리, agent→에이전트, prompt→프롬프트, canary→카나리, rollback→롤백, preview→미리보기,
@@ -242,7 +243,7 @@ const TERMS = `<terms>
 
 function glossary(k) {
   const base = [
-    "AWS", "Amazon Bedrock", "Amazon Bedrock AgentCore", "Amazon Ergo", "Amazon Nova", "Amazon Quick", "Amazon S3",
+    "AWS", "Amazon Bedrock", "Amazon Bedrock AgentCore", "Amazon Ergo", "Amazon Nova", "AWS Quick", "Amazon S3",
     "Amazon Aurora", "Amazon DynamoDB", "Amazon CloudWatch", "Amazon EC2", "AWS Lambda", "AWS Amplify", "AWS Trainium",
     "AWS Graviton", "AWS Greenlight", "Kiro", "Kiro Crew", "Strands Agents", "Claude", "Claude Code", "OpenAI",
     "Anthropic", "Werner Vogels", "Matt Garman", "Swami Sivasubramanian", "Peter DeSantis",
@@ -316,7 +317,8 @@ function normalize(raw, durationSec) {
       .filter((n) => Number.isFinite(n) && n >= 0 && n <= durationSec + 60)
       .slice(0, 3);
   const str = (v, max) => {
-    const s = String(v ?? "").replace(/\s+/g, " ").trim();
+    // Quick은 AWS Quick으로 이름이 바뀌었다. 모델이 옛 이름을 쓰면 바로잡는다(QuickSight 같은 다른 이름은 그대로).
+    const s = String(v ?? "").replace(/\s+/g, " ").trim().replace(/Amazon Quick(?![A-Za-z])/g, "AWS Quick");
     if (!s) throw new Error("빈 문자열");
     if (s.length > max) throw new Error(`너무 긴 문자열(${s.length}자): ${s.slice(0, 40)}`);
     if (CJK.test(s)) throw new Error(`한자·일본어 혼입: ${s.match(CJK)[0]} in ${s.slice(0, 40)}`);
