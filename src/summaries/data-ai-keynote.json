@@ -25,7 +25,7 @@
           ]
         },
         {
-          "text": "Amazon 내부의 반복 업무용 에이전트는 2,700개가 넘는 팀으로 퍼졌고, 사용자는 2026년에만 Amazon Quick에 1억 4,000만 건이 넘는 작업을 맡겼습니다. Kiro는 80억 건에 가까운 모델 요청을 처리했으며, 공통 교훈은 성공하는 에이전트가 올바른 데이터 인프라 위에 만들어진다는 것입니다.",
+          "text": "Amazon 내부의 반복 업무용 에이전트는 2,700개가 넘는 팀으로 퍼졌고, 사용자는 2026년에만 AWS Quick에 1억 4,000만 건이 넘는 작업을 맡겼습니다. Kiro는 80억 건에 가까운 모델 요청을 처리했으며, 공통 교훈은 성공하는 에이전트가 올바른 데이터 인프라 위에 만들어진다는 것입니다.",
           "t": [
             232,
             246
@@ -370,7 +370,7 @@
           ]
         },
         {
-          "text": "비즈니스 지식은 고객 계정에 저장되고 저장 중과 전송 중에 암호화되며 모델 개선에 사용되지 않습니다. Amazon Bedrock AgentCore, Strands Agents, Claude Code, Kiro, Amazon Quick 등에서 MCP로 연결할 수 있어 자체 제작했거나 구매한 에이전트가 같은 거버넌스를 공유합니다.",
+          "text": "비즈니스 지식은 고객 계정에 저장되고 저장 중과 전송 중에 암호화되며 모델 개선에 사용되지 않습니다. Amazon Bedrock AgentCore, Strands Agents, Claude Code, Kiro, AWS Quick 등에서 MCP로 연결할 수 있어 자체 제작했거나 구매한 에이전트가 같은 거버넌스를 공유합니다.",
           "t": [
             4382,
             4387
@@ -379,10 +379,10 @@
       ]
     },
     {
-      "title": "Amazon Quick과 AWS Ops agent가 컨텍스트 위에서 작동합니다",
+      "title": "AWS Quick과 AWS Ops agent가 컨텍스트 위에서 작동합니다",
       "items": [
         {
-          "text": "Amazon Quick의 전신인 QuickSight는 자연어 질문에서 revenue가 무엇을 뜻하는지 해석하려고 지식 그래프를 만들기 시작했습니다. 이 경험이 AWS Context의 출발점이 됐고, Amazon Quick은 2026년에만 수백억 건의 요청을 처리하며 비즈니스 의미를 데이터에 연결하는 방식을 발전시켰습니다.",
+          "text": "AWS Quick의 전신인 QuickSight는 자연어 질문에서 revenue가 무엇을 뜻하는지 해석하려고 지식 그래프를 만들기 시작했습니다. 이 경험이 AWS Context의 출발점이 됐고, AWS Quick은 2026년에만 수백억 건의 요청을 처리하며 비즈니스 의미를 데이터에 연결하는 방식을 발전시켰습니다.",
           "t": [
             4434,
             4463
@@ -396,14 +396,14 @@
           ]
         },
         {
-          "text": "Amazon Quick에 추가된 Docs와 Sheets는 데이터 웨어하우스, 이메일, Slack과 연결돼 오래된 내보내기 파일 대신 최신 정보를 문서와 시트에 반영합니다. 시연에서는 이메일로 받은 정보와 Slack의 협업 내용을 반영하고 Redshift에서 열을 가져와 보고서를 완성했습니다.",
+          "text": "AWS Quick에 추가된 Docs와 Sheets는 데이터 웨어하우스, 이메일, Slack과 연결돼 오래된 내보내기 파일 대신 최신 정보를 문서와 시트에 반영합니다. 시연에서는 이메일로 받은 정보와 Slack의 협업 내용을 반영하고 Redshift에서 열을 가져와 보고서를 완성했습니다.",
           "t": [
             4568,
             4592
           ]
         },
         {
-          "text": "관리자는 Amazon Quick Docs의 미리보기 액세스를 신청할 수 있으며 제공은 12월에 시작되고 Sheets와 Slides는 2027년 초에 나옵니다. Amazon Quick은 사용자가 요청하기 전에도 Slack 논의를 바탕으로 조사 자료와 슬라이드를 준비하는 식으로 선제적으로 일할 수 있습니다.",
+          "text": "관리자는 AWS Quick Docs의 미리보기 액세스를 신청할 수 있으며 제공은 12월에 시작되고 Sheets와 Slides는 2027년 초에 나옵니다. AWS Quick은 사용자가 요청하기 전에도 Slack 논의를 바탕으로 조사 자료와 슬라이드를 준비하는 식으로 선제적으로 일할 수 있습니다.",
           "t": [
             4632,
             4658
@@ -496,7 +496,7 @@
           ]
         },
         {
-          "text": "회사가 AWS를 선택한 이유는 기존 신뢰, 빠른 혁신, Amazon Bedrock을 통한 모델 선택권, 보안이 내장된 연결형 스택 때문입니다. Cox Automotive는 AWS와 함께 Amazon Quick 위에서 공동 개발을 확대했습니다.",
+          "text": "회사가 AWS를 선택한 이유는 기존 신뢰, 빠른 혁신, Amazon Bedrock을 통한 모델 선택권, 보안이 내장된 연결형 스택 때문입니다. Cox Automotive는 AWS와 함께 AWS Quick 위에서 공동 개발을 확대했습니다.",
           "t": [
             5500,
             5506
@@ -591,15 +591,15 @@
     },
     {
       "name": "AWS Quick for Industries",
-      "desc": "산업별 전문가 패키지를 Amazon Quick에 제공하며, 첫 생명과학 패키지는 AWS에서 500개가 넘는 생명과학 데이터 세트를 하나의 거버넌스 적용 작업 공간으로 연결합니다.",
+      "desc": "산업별 전문가 패키지를 AWS Quick에 제공하며, 첫 생명과학 패키지는 AWS에서 500개가 넘는 생명과학 데이터 세트를 하나의 거버넌스 적용 작업 공간으로 연결합니다.",
       "t": [
         4504,
         4531
       ]
     },
     {
-      "name": "Amazon Quick Docs, Sheets, Slides",
-      "desc": "Amazon Quick Docs는 관리자가 미리보기 액세스를 신청할 수 있고 12월부터 제공되며, Sheets와 Slides는 2027년 초에 뒤따릅니다.",
+      "name": "AWS Quick Docs, Sheets, Slides",
+      "desc": "AWS Quick Docs는 관리자가 미리보기 액세스를 신청할 수 있고 12월부터 제공되며, Sheets와 Slides는 2027년 초에 뒤따릅니다.",
       "t": [
         4568,
         4632

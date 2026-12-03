@@ -385,10 +385,10 @@
       ]
     },
     {
-      "title": "Amazon Quick과 Allianz의 전사적 AI 활용",
+      "title": "AWS Quick과 Allianz의 전사적 AI 활용",
       "items": [
         {
-          "text": "AWS는 고객이 직접 만드는 에이전트 외에 AWS Marketplace의 6,000개가 넘는 에이전트와 도구를 제공합니다. Amazon이 직접 운영하며 얻은 전문성을 바탕으로 지식 업무용 Amazon Quick, 고객 경험용 Connect 에이전트, 마이그레이션용 Transform 에이전트, 소프트웨어 개발용 Kiro, 보안용 Continuum을 만들고 있습니다.",
+          "text": "AWS는 고객이 직접 만드는 에이전트 외에 AWS Marketplace의 6,000개가 넘는 에이전트와 도구를 제공합니다. Amazon이 직접 운영하며 얻은 전문성을 바탕으로 지식 업무용 AWS Quick, 고객 경험용 Connect 에이전트, 마이그레이션용 Transform 에이전트, 소프트웨어 개발용 Kiro, 보안용 Continuum을 만들고 있습니다.",
           "t": [
             6769,
             6776
@@ -402,7 +402,7 @@
           ]
         },
         {
-          "text": "Quick 안에서 문서와 스프레드시트, 프레젠테이션을 직접 만들고 공동 작업할 수 있는 기능이 추가됐습니다. Garman은 re:Invent 참석자 전원에게 6개월간 Amazon Quick을 무료로 제공하는 QR 코드도 공개했습니다.",
+          "text": "Quick 안에서 문서와 스프레드시트, 프레젠테이션을 직접 만들고 공동 작업할 수 있는 기능이 추가됐습니다. Garman은 re:Invent 참석자 전원에게 6개월간 AWS Quick을 무료로 제공하는 QR 코드도 공개했습니다.",
           "t": [
             6908,
             6921
@@ -661,8 +661,8 @@
       "wn": "f0e3f49a7ddcb56f2cc754f1059ed7e77c84cf7f"
     },
     {
-      "name": "Amazon Quick 문서·스프레드시트·슬라이드 공동 작업",
-      "desc": "Amazon Quick 안에서 문서와 스프레드시트, 프레젠테이션을 직접 만들고 공동 작업할 수 있는 기능으로, 키노트 전날 발표됐습니다.",
+      "name": "AWS Quick 문서·스프레드시트·슬라이드 공동 작업",
+      "desc": "AWS Quick 안에서 문서와 스프레드시트, 프레젠테이션을 직접 만들고 공동 작업할 수 있는 기능으로, 키노트 전날 발표됐습니다.",
       "t": [
         6908,
         6921
