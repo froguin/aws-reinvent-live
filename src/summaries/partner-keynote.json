@@ -398,7 +398,8 @@
       "t": [
         2131,
         2147
-      ]
+      ],
+      "wn": "f82b6a73d7963aa2dcc57fa4665f9f895fa9fe01"
     },
     {
       "name": "FDE Validated and FDE Advanced in AWS Skill Builder",
@@ -432,6 +433,6 @@
       ]
     }
   ],
-  "whatsNewHash": "f3888018bcc63ad428fe324f6bcac0f387f21b34",
+  "whatsNewHash": "c1ee97bc9f1c621a003641deae4cdb8e7f23bf12",
   "timing": "intro-core"
 }
