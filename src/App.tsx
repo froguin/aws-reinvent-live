@@ -409,7 +409,8 @@ export default function App() {
                         iconName="external"
                         iconAlign="right"
                       >
-                        {featured && hasYoutubeVideo(featured) ? "YouTube 영상" : "YouTube 라이브"}
+                        {/* 키노트가 모두 끝나면 채널의 지난 라이브(다시보기) 목록으로 연결한다 */}
+                        {!featured ? "YouTube 다시보기" : hasYoutubeVideo(featured) ? "YouTube 영상" : "YouTube 라이브"}
                       </Button>
                     )}
                     {featured && featuredState === "upcoming" && (
