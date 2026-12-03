@@ -459,3 +459,19 @@ body.awsui-dark-mode .page-foot {
   margin-left: 8px;
   white-space: nowrap;
 }
+
+/* 키노트가 모두 끝난 뒤의 한 줄 안내 */
+.archive-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.archive-bar-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-width: 0;
+}

@@ -332,7 +332,31 @@ export default function App() {
           }
         >
           <SpaceBetween size="l">
+            {/* 키노트가 모두 끝나면 큰 히어로 대신 한 줄짜리 안내만 보여준다 */}
+            {!featured && (
+              <Container>
+                <div className="archive-bar">
+                  <div className="archive-bar-text">
+                    <Badge color="grey">ON-DEMAND</Badge>
+                    <Box variant="strong">AWS re:Invent 2026 전체 키노트 종료</Box>
+                    <Box variant="small" color="text-body-secondary">
+                      키노트와 중계 세션은 포털과 YouTube에서 다시 볼 수 있습니다.
+                    </Box>
+                  </div>
+                  <SpaceBetween direction="horizontal" size="xs">
+                    <Button href={LIVE_URL} target="_blank" iconName="external" iconAlign="right">
+                      온디맨드 포털
+                    </Button>
+                    <Button href={YOUTUBE_STREAMS_URL} target="_blank" iconName="external" iconAlign="right">
+                      YouTube 다시보기
+                    </Button>
+                  </SpaceBetween>
+                </div>
+              </Container>
+            )}
+
             {/* Hero: Next / Live Keynote */}
+            {featured && (
             <Container
               header={
                 <Header
@@ -422,6 +446,7 @@ export default function App() {
                 </div>
               </ColumnLayout>
             </Container>
+            )}
 
             {/* 5 Official Keynotes */}
             <Cards
