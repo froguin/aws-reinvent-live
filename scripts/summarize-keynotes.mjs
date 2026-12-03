@@ -21,10 +21,22 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REGION = process.env.SUMMARY_REGION || "ap-northeast-2";
-const WRITER = process.env.SUMMARY_WRITER_MODEL || "global.amazon.ergo-1.0";
-const VERIFIER = process.env.SUMMARY_VERIFIER_MODEL || "global.anthropic.claude-opus-5-5";
-const WRITER_NAME = process.env.SUMMARY_WRITER_NAME || "Amazon Ergo 1.0";
-const VERIFIER_NAME = process.env.SUMMARY_VERIFIER_NAME || "Claude Opus 5.5";
+// 키노트: Amazon Ergo 작성 + Claude Opus 검증. 온라인 중계 세션(YouTube 영상이 있을 때만 요약): 비용을 줄이려고
+// 가장 싼 쪽인 Amazon Nova 2 Lite가 쓰고 Amazon Ergo가 검증한다(Opus 검증이 요약 비용의 대부분이었다).
+const MODELS = {
+  keynote: {
+    writer: process.env.SUMMARY_WRITER_MODEL || "global.amazon.ergo-1.0",
+    verifier: process.env.SUMMARY_VERIFIER_MODEL || "global.anthropic.claude-opus-5-5",
+    writerName: process.env.SUMMARY_WRITER_NAME || "Amazon Ergo 1.0",
+    verifierName: process.env.SUMMARY_VERIFIER_NAME || "Claude Opus 5.5",
+  },
+  session: {
+    writer: process.env.SESSION_WRITER_MODEL || "global.amazon.nova-2-lite-v1:0",
+    verifier: process.env.SESSION_VERIFIER_MODEL || "global.amazon.ergo-1.0",
+    writerName: process.env.SESSION_WRITER_NAME || "Amazon Nova 2 Lite",
+    verifierName: process.env.SESSION_VERIFIER_NAME || "Amazon Ergo 1.0",
+  },
+};
 const AWS = process.env.AWS_CLI || "aws";
 const KEYNOTE_OVERRUN_MS = 45 * 60 * 1000;
 
@@ -365,6 +377,10 @@ function applyFixes(s, issues) {
 // ---------- 실행 ----------
 
 const k = due[0];
+const { writer: WRITER, verifier: VERIFIER, writerName: WRITER_NAME, verifierName: VERIFIER_NAME } = MODELS[k.kind];
+// Ergo는 답 앞에 추론 토큰을 많이 쓰므로 Ergo가 검증할 때는 출력 한도를 넉넉히 둔다.
+const VERIFY_MAX_TOKENS = VERIFIER.includes("ergo") ? 32000 : 16000;
+const WRITE_MAX_TOKENS = WRITER.includes("nova") ? 16000 : 48000;
 const videoId = k.video;
 console.log(`${k.id}: 영상 ${videoId ?? `포털 녹화본 ${k.portal.name}`}`);
 // 포털 녹화본 자막은 사람이 다듬은 자막이다(자동 자막 아님).
@@ -407,7 +423,7 @@ let summary;
 for (let attempt = 1; attempt <= 2 && !summary; attempt++) {
   console.log(`작성(${attempt}) ${WRITER}`);
   try {
-    summary = normalize(parseJson(converse(WRITER, writerSystem(k), userMsg, 48000)), duration);
+    summary = normalize(parseJson(converse(WRITER, writerSystem(k), userMsg, WRITE_MAX_TOKENS)), duration);
   } catch (e) {
     console.warn(`  작성 결과 거부: ${e.message}`);
   }
@@ -424,7 +440,7 @@ const log = [];
 for (let round = 1; round <= MAX_ROUNDS; round++) {
   console.log(`검증(${round}) ${VERIFIER}`);
   const issues = parseJson(
-    converse(VERIFIER, VERIFIER_SYSTEM, `[자막]\n${transcript}\n\n[요약]\n${claims(summary)}`, 16000)
+    converse(VERIFIER, VERIFIER_SYSTEM, `[자막]\n${transcript}\n\n[요약]\n${claims(summary)}`, VERIFY_MAX_TOKENS)
   );
   if (!Array.isArray(issues)) throw new Error("검증 결과가 배열이 아닙니다");
   console.log(`  지적 ${issues.length}건`);
