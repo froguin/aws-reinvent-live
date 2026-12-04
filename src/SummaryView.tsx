@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import ContentLayout from "@cloudscape-design/components/content-layout";
 import Header from "@cloudscape-design/components/header";
 import Container from "@cloudscape-design/components/container";
@@ -70,19 +70,24 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
   const [player, setPlayer] = useState<{ sec: number; n: number } | null>(null);
   const seek = (sec: number) => setPlayer((p) => ({ sec, n: (p?.n ?? 0) + 1 }));
 
-  // controls=0이면 YouTube 전체 화면 버튼도 사라진다. 대신 플레이어 틀을 브라우저 전체 화면으로 띄운다.
-  // iPhone Safari처럼 요소 전체 화면을 지원하지 않는 브라우저에서는 버튼을 숨긴다.
-  const frameRef = useRef<HTMLDivElement>(null);
-  type FsElement = HTMLDivElement & { webkitRequestFullscreen?: () => void };
-  const canFullscreen =
-    typeof document !== "undefined" &&
-    (document.fullscreenEnabled || Boolean((document as Document & { webkitFullscreenEnabled?: boolean }).webkitFullscreenEnabled));
-  const enterFullscreen = () => {
-    const el = frameRef.current as FsElement | null;
-    if (!el) return;
-    if (el.requestFullscreen) el.requestFullscreen().catch(() => undefined);
-    else el.webkitRequestFullscreen?.();
-  };
+  // 플레이어 크기: "side"는 넓은 화면에서 오른쪽 열, "wide"는 본문 폭 전체로 위쪽에 붙어 본문을 덮는다.
+  // 고른 크기는 다음 방문에도 유지한다.
+  const [wide, setWide] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem("summaryPlayerWide") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const toggleWide = () =>
+    setWide((w) => {
+      try {
+        localStorage.setItem("summaryPlayerWide", w ? "0" : "1");
+      } catch {
+        /* 저장 못 해도 이번 화면에서는 바뀐다 */
+      }
+      return !w;
+    });
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -134,15 +139,15 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
         </Box>
       ) : (
         // 플레이어는 SpaceBetween 밖에 둔다. SpaceBetween은 자식마다 div로 감싸 sticky가 그 div 높이까지만 붙기 때문이다.
-        <div className={`summary-body${summary.videoId && player ? " has-player" : ""}`}>
+        <div className={`summary-body${summary.videoId && player ? ` has-player${wide ? " wide" : ""}` : ""}`}>
           {summary.videoId && player && (
             <div className="summary-player">
-              <div className="summary-player-frame" ref={frameRef}>
+              <div className="summary-player-frame">
                 <iframe
                   key={player.n}
                   // youtube-nocookie.com은 쓰지 않는다. 일부 영상(Developer·Data & AI 등)이 ump.spsrejectfailure로 재생 시작 전에 멈췄다.
-                  // controls=0: YouTube 재생 막대·버튼을 숨긴다(영상을 누르면 일시정지/재생). iv_load_policy=3은 주석을 끈다.
-                  src={`https://www.youtube.com/embed/${summary.videoId}?start=${Math.max(0, Math.floor(player.sec))}&autoplay=1&rel=0&controls=0&iv_load_policy=3&playsinline=1`}
+                  // YouTube 기본 컨트롤(전체 화면 버튼 포함)을 쓴다. iv_load_policy=3은 주석을 끈다.
+                  src={`https://www.youtube.com/embed/${summary.videoId}?start=${Math.max(0, Math.floor(player.sec))}&autoplay=1&rel=0&iv_load_policy=3&playsinline=1`}
                   title={`${keynote.title} 영상 ${formatOffset(player.sec)}부터`}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                   allowFullScreen
@@ -154,11 +159,11 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
                   {formatOffset(player.sec)}부터 재생 · 시각 링크를 누르면 여기서 바로 옮겨 갑니다
                 </Box>
                 <SpaceBetween direction="horizontal" size="xs">
-                  {canFullscreen && (
-                    <Button variant="inline-link" iconName="expand" onClick={enterFullscreen}>
-                      전체 화면
+                  <span className="summary-player-size">
+                    <Button variant="inline-link" iconName={wide ? "shrink" : "expand"} onClick={toggleWide}>
+                      {wide ? "옆에 작게" : "위에 크게"}
                     </Button>
-                  )}
+                  </span>
                   <Button
                     variant="inline-link"
                     href={youtubeAt(summary.videoId, player.sec)}
