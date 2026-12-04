@@ -124,7 +124,8 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
               <div className="summary-player-frame">
                 <iframe
                   key={player.n}
-                  src={`https://www.youtube-nocookie.com/embed/${summary.videoId}?start=${Math.max(0, Math.floor(player.sec))}&autoplay=1&rel=0`}
+                  // controls=0: YouTube 재생 막대·버튼을 숨긴다(영상을 누르면 일시정지/재생). 주석·자막 버튼 등도 끈다.
+                  src={`https://www.youtube-nocookie.com/embed/${summary.videoId}?start=${Math.max(0, Math.floor(player.sec))}&autoplay=1&rel=0&controls=0&iv_load_policy=3&playsinline=1&disablekb=0`}
                   title={`${keynote.title} 영상 ${formatOffset(player.sec)}부터`}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                   allowFullScreen
