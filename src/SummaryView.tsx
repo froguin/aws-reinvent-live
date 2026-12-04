@@ -117,7 +117,8 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
           <Spinner size="large" />
         </Box>
       ) : (
-        <SpaceBetween size="l">
+        // 플레이어는 SpaceBetween 밖에 둔다. SpaceBetween은 자식마다 div로 감싸 sticky가 그 div 높이까지만 붙기 때문이다.
+        <div className="summary-body">
           {summary.videoId && player && (
             <div className="summary-player">
               <div className="summary-player-frame">
@@ -149,6 +150,7 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
               </div>
             </div>
           )}
+          <SpaceBetween size="l">
           <Alert type="info">
             {summary.videoId ? "YouTube 자막(영어)" : "Live from re:Invent 포털 녹화본의 영어 자막"}을 바탕으로 {summary.writer}가 작성하고 {summary.verifier}가 자막과 대조해 검증한 AI
             요약입니다{summary.corrections > 0 ? ` (검증에서 ${summary.corrections}건 수정)` : ""}.{" "}
@@ -194,7 +196,8 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
               </ul>
             </Container>
           ))}
-        </SpaceBetween>
+          </SpaceBetween>
+        </div>
       )}
     </ContentLayout>
   );

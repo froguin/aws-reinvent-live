@@ -465,9 +465,9 @@ body.awsui-dark-mode .page-foot {
   position: sticky;
   top: 56px;
   z-index: 900;
-  margin: 0 auto;
-  width: 100%;
-  max-width: 720px;
+  margin: 0 auto 20px;
+  /* 폭은 영상 크기에 맞춘다: 최대 720px, 높이가 화면의 42%를 넘지 않는 16:9 폭 */
+  width: min(100%, 720px, calc(42vh * 16 / 9));
   background: var(--color-background-container-content, #0f1b2a);
   border-radius: 12px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
@@ -476,9 +476,7 @@ body.awsui-dark-mode .page-foot {
 .summary-player-frame {
   position: relative;
   aspect-ratio: 16 / 9;
-  /* 키가 낮은 화면에서는 목록이 보이도록 높이를 화면의 42%로 제한하고, 비율을 지키려고 폭도 같이 줄인다 */
-  width: min(100%, calc(42vh * 16 / 9));
-  margin: 0 auto;
+  width: 100%;
 }
 .summary-player-frame iframe {
   position: absolute;
