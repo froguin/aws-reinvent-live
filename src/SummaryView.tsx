@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import ContentLayout from "@cloudscape-design/components/content-layout";
 import Header from "@cloudscape-design/components/header";
 import Container from "@cloudscape-design/components/container";
@@ -70,6 +70,20 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
   const [player, setPlayer] = useState<{ sec: number; n: number } | null>(null);
   const seek = (sec: number) => setPlayer((p) => ({ sec, n: (p?.n ?? 0) + 1 }));
 
+  // controls=0이면 YouTube 전체 화면 버튼도 사라진다. 대신 플레이어 틀을 브라우저 전체 화면으로 띄운다.
+  // iPhone Safari처럼 요소 전체 화면을 지원하지 않는 브라우저에서는 버튼을 숨긴다.
+  const frameRef = useRef<HTMLDivElement>(null);
+  type FsElement = HTMLDivElement & { webkitRequestFullscreen?: () => void };
+  const canFullscreen =
+    typeof document !== "undefined" &&
+    (document.fullscreenEnabled || Boolean((document as Document & { webkitFullscreenEnabled?: boolean }).webkitFullscreenEnabled));
+  const enterFullscreen = () => {
+    const el = frameRef.current as FsElement | null;
+    if (!el) return;
+    if (el.requestFullscreen) el.requestFullscreen().catch(() => undefined);
+    else el.webkitRequestFullscreen?.();
+  };
+
   useEffect(() => {
     window.scrollTo(0, 0);
     setSummary(null);
@@ -123,7 +137,7 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
         <div className={`summary-body${summary.videoId && player ? " has-player" : ""}`}>
           {summary.videoId && player && (
             <div className="summary-player">
-              <div className="summary-player-frame">
+              <div className="summary-player-frame" ref={frameRef}>
                 <iframe
                   key={player.n}
                   // youtube-nocookie.com은 쓰지 않는다. 일부 영상(Developer·Data & AI 등)이 ump.spsrejectfailure로 재생 시작 전에 멈췄다.
@@ -140,6 +154,11 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
                   {formatOffset(player.sec)}부터 재생 · 시각 링크를 누르면 여기서 바로 옮겨 갑니다
                 </Box>
                 <SpaceBetween direction="horizontal" size="xs">
+                  {canFullscreen && (
+                    <Button variant="inline-link" iconName="expand" onClick={enterFullscreen}>
+                      전체 화면
+                    </Button>
+                  )}
                   <Button
                     variant="inline-link"
                     href={youtubeAt(summary.videoId, player.sec)}
