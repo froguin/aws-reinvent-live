@@ -32,13 +32,24 @@ const generatedFmt = new Intl.DateTimeFormat("ko-KR", {
 // 배경과 핵심은 대개 20초 안팎 차이라 링크는 배경(그 주제를 꺼내기 시작하는 곳) 하나만 보여준다.
 // 배경이 따로 없으면 핵심 시각이고, 그 밖의 요약도 첫 시각이다. 어느 경우든 t[0]이다.
 // videoId가 없으면(포털 녹화본 요약) 포털은 시각 지정 링크를 지원하지 않아 시각을 글자로만 보여준다.
-function Times({ videoId, t }: { videoId?: string; t: number[] }) {
+// onSeek가 있으면 그냥 클릭은 페이지 안의 플레이어에서 그 시각부터 재생한다. 주소는 YouTube 그대로라
+// Cmd/Ctrl·가운데 클릭이나 '새 탭에서 열기'는 YouTube로 열린다(Cloudscape onFollow는 보조키 없는 클릭에만 불린다).
+function Times({ videoId, t, onSeek }: { videoId?: string; t: number[]; onSeek?: (sec: number) => void }) {
   if (!t.length) return null;
   const sec = t[0];
   return (
     <span className="summary-times">
       {videoId ? (
-        <Link href={youtubeAt(videoId, sec)} external fontSize="body-s" ariaLabel={`영상 ${formatOffset(sec)} 지점 열기`}>
+        <Link
+          href={youtubeAt(videoId, sec)}
+          fontSize="body-s"
+          ariaLabel={`영상 ${formatOffset(sec)} 지점부터 재생`}
+          onFollow={(e) => {
+            if (!onSeek) return;
+            e.preventDefault();
+            onSeek(sec);
+          }}
+        >
           {formatOffset(sec)}
         </Link>
       ) : (
@@ -52,10 +63,16 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
   const [summary, setSummary] = useState<KeynoteSummary | null>(null);
   const [error, setError] = useState(false);
 
+  // 페이지 안 플레이어. 처음 시각 링크를 누를 때 나타나고(그 전엔 YouTube를 불러오지 않는다), 화면 위쪽에 붙어 있는다.
+  // n은 같은 시각을 다시 눌러도 iframe을 새로 불러오게 하는 값이다.
+  const [player, setPlayer] = useState<{ sec: number; n: number } | null>(null);
+  const seek = (sec: number) => setPlayer((p) => ({ sec, n: (p?.n ?? 0) + 1 }));
+
   useEffect(() => {
     window.scrollTo(0, 0);
     setSummary(null);
     setError(false);
+    setPlayer(null);
     const pending = loadSummary(keynote.id);
     if (!pending) {
       setError(true);
@@ -101,6 +118,37 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
         </Box>
       ) : (
         <SpaceBetween size="l">
+          {summary.videoId && player && (
+            <div className="summary-player">
+              <div className="summary-player-frame">
+                <iframe
+                  key={player.n}
+                  src={`https://www.youtube-nocookie.com/embed/${summary.videoId}?start=${Math.max(0, Math.floor(player.sec))}&autoplay=1&rel=0`}
+                  title={`${keynote.title} 영상 ${formatOffset(player.sec)}부터`}
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
+              <div className="summary-player-bar">
+                <Box variant="small" color="text-body-secondary">
+                  {formatOffset(player.sec)}부터 재생 · 시각 링크를 누르면 여기서 바로 옮겨 갑니다
+                </Box>
+                <SpaceBetween direction="horizontal" size="xs">
+                  <Button
+                    variant="inline-link"
+                    href={youtubeAt(summary.videoId, player.sec)}
+                    target="_blank"
+                    iconName="external"
+                    iconAlign="right"
+                  >
+                    YouTube에서 보기
+                  </Button>
+                  <Button variant="inline-icon" iconName="close" ariaLabel="영상 닫기" onClick={() => setPlayer(null)} />
+                </SpaceBetween>
+              </div>
+            </div>
+          )}
           <Alert type="info">
             {summary.videoId ? "YouTube 자막(영어)" : "Live from re:Invent 포털 녹화본의 영어 자막"}을 바탕으로 {summary.writer}가 작성하고 {summary.verifier}가 자막과 대조해 검증한 AI
             요약입니다{summary.corrections > 0 ? ` (검증에서 ${summary.corrections}건 수정)` : ""}.{" "}
@@ -121,7 +169,7 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
               <ul className="summary-list">
                 {summary.announcements.map((a, i) => (
                   <li key={i}>
-                    <strong>{a.name}</strong>: {a.desc} <Times videoId={summary.videoId} t={a.t} />
+                    <strong>{a.name}</strong>: {a.desc} <Times videoId={summary.videoId} t={a.t} onSeek={seek} />
                     {a.wn && /^[0-9a-f]{40}$/.test(a.wn) && (
                       <span className="summary-wn">
                         <Link href={whatsNewUrl(a.wn)} external fontSize="body-s" ariaLabel={`${a.name} What's New 한국어 소식 열기`}>
@@ -140,7 +188,7 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
               <ul className="summary-list">
                 {sec.items.map((it, j) => (
                   <li key={j}>
-                    {it.text} <Times videoId={summary.videoId} t={it.t} />
+                    {it.text} <Times videoId={summary.videoId} t={it.t} onSeek={seek} />
                   </li>
                 ))}
               </ul>
