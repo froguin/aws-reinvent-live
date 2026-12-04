@@ -126,8 +126,9 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
               <div className="summary-player-frame">
                 <iframe
                   key={player.n}
-                  // controls=0: YouTube 재생 막대·버튼을 숨긴다(영상을 누르면 일시정지/재생). 주석·자막 버튼 등도 끈다.
-                  src={`https://www.youtube-nocookie.com/embed/${summary.videoId}?start=${Math.max(0, Math.floor(player.sec))}&autoplay=1&rel=0&controls=0&iv_load_policy=3&playsinline=1&disablekb=0`}
+                  // controls=0은 쓰지 않는다. 일부 영상(Developer·Data & AI 등)이 재생 시작 전 상태로 멈춰 재생되지 않았다.
+                  // 기본 컨트롤은 재생 중 몇 초 뒤 저절로 숨는다. iv_load_policy=3은 주석을 끈다.
+                  src={`https://www.youtube-nocookie.com/embed/${summary.videoId}?start=${Math.max(0, Math.floor(player.sec))}&autoplay=1&rel=0&iv_load_policy=3&playsinline=1`}
                   title={`${keynote.title} 영상 ${formatOffset(player.sec)}부터`}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                   allowFullScreen
