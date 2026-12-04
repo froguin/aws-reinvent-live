@@ -496,6 +496,19 @@ body.awsui-dark-mode .page-foot {
   aspect-ratio: 16 / 9;
   width: 100%;
 }
+/* 전체 화면일 때는 16:9 틀을 풀고 화면을 채운다(영상 비율은 YouTube가 맞춘다). */
+.summary-player-frame:-webkit-full-screen {
+  aspect-ratio: auto;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+}
+.summary-player-frame:fullscreen {
+  aspect-ratio: auto;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+}
 .summary-player-frame iframe {
   position: absolute;
   inset: 0;
