@@ -115,8 +115,17 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
                 일정으로
               </Button>
               {summary?.videoId && (
-                <Button href={youtubeAt(summary.videoId, summary.startSec)} target="_blank" iconName="external" iconAlign="right">
-                  YouTube 영상
+                // 그냥 누르면 페이지 안 플레이어로 00:00부터 재생한다. Cmd/Ctrl·가운데 클릭은 YouTube 새 탭으로 연다.
+                <Button
+                  href={youtubeAt(summary.videoId, 0)}
+                  target="_blank"
+                  iconName="caret-right-filled"
+                  onFollow={(e) => {
+                    e.preventDefault();
+                    seek(0);
+                  }}
+                >
+                  영상 재생
                 </Button>
               )}
               {summary && !summary.videoId && keynote.portalUrl && (
