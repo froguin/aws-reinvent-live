@@ -493,3 +493,24 @@ body.awsui-dark-mode .page-foot {
   gap: 4px 12px;
   padding: 6px 12px;
 }
+
+/* 넓은 화면(1000px 이상): 플레이어를 오른쪽 열에 두고 본문은 왼쪽에서 그대로 읽는다.
+   좁은 화면에서는 위의 기본값대로 본문 위쪽에 붙는다. */
+@media (min-width: 1000px) {
+  .summary-body.has-player {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 36%, 520px);
+    gap: 20px;
+    align-items: start;
+  }
+  .summary-body.has-player > .summary-player {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    margin: 0;
+  }
+  .summary-body.has-player > :not(.summary-player) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}

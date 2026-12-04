@@ -118,7 +118,7 @@ export default function SummaryView({ target: keynote }: { target: SummaryTarget
         </Box>
       ) : (
         // 플레이어는 SpaceBetween 밖에 둔다. SpaceBetween은 자식마다 div로 감싸 sticky가 그 div 높이까지만 붙기 때문이다.
-        <div className="summary-body">
+        <div className={`summary-body${summary.videoId && player ? " has-player" : ""}`}>
           {summary.videoId && player && (
             <div className="summary-player">
               <div className="summary-player-frame">
