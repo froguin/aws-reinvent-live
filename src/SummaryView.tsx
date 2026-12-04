@@ -50,6 +50,8 @@ function Times({ videoId, t, onSeek }: { videoId?: string; t: number[]; onSeek?:
             onSeek(sec);
           }}
         >
+          {/* 누르면 재생된다는 것을 알 수 있게 시각 앞에 재생 표시를 붙인다(알약 모양은 CSS .summary-times a) */}
+          <span className="summary-play" aria-hidden="true">▶</span>
           {formatOffset(sec)}
         </Link>
       ) : (
