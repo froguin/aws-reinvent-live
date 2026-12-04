@@ -496,19 +496,6 @@ body.awsui-dark-mode .page-foot {
   aspect-ratio: 16 / 9;
   width: 100%;
 }
-/* 전체 화면일 때는 16:9 틀을 풀고 화면을 채운다(영상 비율은 YouTube가 맞춘다). */
-.summary-player-frame:-webkit-full-screen {
-  aspect-ratio: auto;
-  width: 100vw;
-  height: 100vh;
-  background: #000;
-}
-.summary-player-frame:fullscreen {
-  aspect-ratio: auto;
-  width: 100vw;
-  height: 100vh;
-  background: #000;
-}
 .summary-player-frame iframe {
   position: absolute;
   inset: 0;
@@ -543,5 +530,25 @@ body.awsui-dark-mode .page-foot {
   .summary-body.has-player > :not(.summary-player) {
     grid-column: 1;
     grid-row: 1;
+  }
+
+  /* "위에 크게": 오른쪽 열을 풀고 본문 폭 전체로 위쪽에 붙는다. 본문은 그 아래로 지나간다.
+     높이는 화면의 70%까지만 쓰고, 남는 좌우는 YouTube가 검은 여백으로 채운다. */
+  .summary-body.has-player.wide {
+    display: block;
+  }
+  .summary-body.has-player.wide > .summary-player {
+    width: 100%;
+    margin: 0 0 20px;
+  }
+  .summary-body.has-player.wide .summary-player-frame {
+    max-height: 70vh;
+    background: #000;
+  }
+}
+/* 좁은 화면은 원래 본문 위에 붙으므로 크기 전환 버튼이 필요 없다. */
+@media (max-width: 999px) {
+  .summary-player-size {
+    display: none;
   }
 }
