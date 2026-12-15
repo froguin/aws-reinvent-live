@@ -1,6 +1,6 @@
-# AWS re:Invent 2026 — Keynote & Live Schedule (`reinvent.awskr.net`)
+# AWS re:Invent 2026 — 키노트 요약 & 다시보기 (`reinvent.awskr.net`)
 
-AWS re:Invent 2026(Nov 30 – Dec 4, 2026) 5대 공식 키노트와 주요 라이브 브레이크아웃 세션을 **한국 시간(KST) / 현지 시간(PT)** 기준으로 실시간 카운트다운과 함께 보여주는 정적 웹앱입니다.
+AWS re:Invent 2026(Nov 30 – Dec 4, 2026) 5대 공식 키노트와 주요 온라인 세션을 보여주는 정적 웹앱입니다. 행사가 진행 중일 때는 **한국 시간(KST) / 현지 시간(PT)** 기준 카운트다운과 라이브 링크를, 모든 키노트가 끝난 뒤에는 첫 화면을 **키노트 요약 & 다시보기** 모드로 자동 전환합니다. 이때 상단 시계와 라이브 키노트 타임라인을 숨기고, 한국어 요약 카드 5개(제목·연사·요약 발췌·요약 보기·YouTube 다시보기)와 온라인 세션 목록만 보여줍니다. 페이지 제목과 메타 설명도 아카이브 기준으로 바뀝니다.
 
 - **URL**: https://reinvent.awskr.net
 - **UI & 폰트**: React 19 + Vite + [AWS Cloudscape Design System](https://cloudscape.design/) (2026 AWS Console "one theme", 라이트/다크 모드) + `Ember Modern Text UI` & `Freesentation`

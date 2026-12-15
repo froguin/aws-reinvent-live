@@ -123,6 +123,20 @@ body.awsui-dark-mode {
   white-space: nowrap;
 }
 
+.top-nav-archive-note {
+  white-space: nowrap;
+  font-family: "Ember Modern Text UI", "Freesentation", "Noto Sans KR", -apple-system, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f9fafb;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(16, 0, 40, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(8px) saturate(1.3);
+  backdrop-filter: blur(8px) saturate(1.3);
+}
+
 .top-nav-clock-label {
   color: #e2d8ff;
   margin-right: 4px;
@@ -153,6 +167,9 @@ body.awsui-dark-mode {
 @media (max-width: 720px) {
   .top-nav-clock-pt {
     display: none;
+  }
+  .top-nav-archive-note {
+    font-size: 12px;
   }
   .top-nav-product {
     font-size: 14px;

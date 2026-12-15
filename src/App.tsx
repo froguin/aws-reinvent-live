@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { memo, useEffect, useMemo, useState } from "react";
 import { applyMode, Mode } from "@cloudscape-design/global-styles";
 import ContentLayout from "@cloudscape-design/components/content-layout";
 import Header from "@cloudscape-design/components/header";
@@ -17,6 +17,7 @@ import Select from "@cloudscape-design/components/select";
 import Pagination from "@cloudscape-design/components/pagination";
 import {
   KEYNOTES,
+  KEYNOTE_OVERRUN_MS,
   SESSIONS,
   TOPICS,
   KST_DAYS,
@@ -26,6 +27,7 @@ import {
   keynoteYoutubeUrl,
   hasYoutubeVideo,
   hasSummary,
+  loadSummary,
   summaryHref,
   keynoteLiveUrl,
   keynoteState,
@@ -150,7 +152,7 @@ function Footer() {
     <footer className="page-foot">
       <div className="foot-row">
         <Box variant="small" color="text-body-secondary">
-          AWS re:Invent 2026 라이브 일정표 · 비공식 프로젝트이며 AWS와 무관합니다.
+          AWS re:Invent 2026 키노트 요약 &amp; 다시보기 · 비공식 프로젝트이며 AWS와 무관합니다.
         </Box>
         <SpaceBetween direction="horizontal" size="m">
           <Link href="https://reinvent.awsevents.com/" external variant="secondary" fontSize="body-s">
@@ -174,6 +176,110 @@ function Footer() {
   );
 }
 
+// 행사가 끝나 키노트가 모두 종료된 뒤 첫 화면에 보여주는 요약 모음.
+// 요약 본문은 원래 요약 화면을 열 때만 내려받으므로, 여기서도 카드에 필요한 overview만 지연 로딩한다.
+const ArchiveHighlights = memo(function ArchiveHighlights() {
+  const [overviews, setOverviews] = useState<Record<string, string>>({});
+  const [failed, setFailed] = useState<Record<string, boolean>>({});
+  const items = useMemo(() => KEYNOTES.filter((ev) => hasSummary(ev.id)), []);
+
+  useEffect(() => {
+    let cancelled = false;
+    for (const ev of items) {
+      const pending = loadSummary(ev.id);
+      if (!pending) continue;
+      pending
+        .then((summary) => {
+          if (!cancelled) setOverviews((prev) => ({ ...prev, [ev.id]: summary.overview }));
+        })
+        .catch(() => {
+          // 요약을 불러오지 못해도 카드의 요약 보기 링크는 그대로 쓸 수 있다.
+          if (!cancelled) setFailed((prev) => ({ ...prev, [ev.id]: true }));
+        });
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [items]);
+
+  if (items.length === 0) return null;
+
+  const excerpt = (id: string) => {
+    const text = overviews[id];
+    if (text) return text.length > 180 ? `${text.slice(0, 180).trimEnd()}…` : text;
+    return failed[id]
+      ? "요약 미리보기를 불러오지 못했습니다. 요약 보기에서 전체 내용을 확인하세요."
+      : "요약을 불러오는 중…";
+  };
+
+  return (
+    <Container
+      header={
+        <Header
+          variant="h2"
+          counter={`(${items.length})`}
+          description="행사 기간 발표된 5대 공식 키노트를 한국어 요약으로 빠르게 훑어보세요. 각 카드에서 요약을 열거나 전체 영상을 다시 볼 수 있습니다."
+        >
+          키노트 요약으로 다시보기
+        </Header>
+      }
+    >
+      <Cards
+        cardsPerRow={[
+          { cards: 1 },
+          { minWidth: 560, cards: 2 },
+          { minWidth: 1100, cards: 3 },
+        ]}
+        items={items}
+        trackBy="id"
+        cardDefinition={{
+          header: (ev) => (
+            <SpaceBetween size="xxs">
+              <Badge color="green">한국어 요약</Badge>
+              <Box variant="h3" fontWeight="bold">
+                {ev.title}
+              </Box>
+              <Box variant="small" color="text-body-secondary">
+                {ev.kstLabel} · {ev.speakers}
+              </Box>
+            </SpaceBetween>
+          ),
+          sections: [
+            {
+              id: "overview",
+              header: "한눈에 보기",
+              content: (ev) => (
+                <Box variant="p">
+                  <span aria-live="polite">{excerpt(ev.id)}</span>
+                </Box>
+              ),
+            },
+            {
+              id: "actions",
+              content: (ev) => (
+                <div className="keynote-actions">
+                  <Button variant="primary" href={summaryHref(ev.id)} ariaLabel={`${ev.title} 요약 보기`}>
+                    요약 보기
+                  </Button>
+                  <Button
+                    href={keynoteYoutubeUrl(ev, "done")}
+                    target="_blank"
+                    iconName="external"
+                    iconAlign="right"
+                    ariaLabel={`${ev.title} ${hasYoutubeVideo(ev) ? "YouTube 다시보기" : "YouTube 채널"}`}
+                  >
+                    {hasYoutubeVideo(ev) ? "YouTube 다시보기" : "YouTube 채널"}
+                  </Button>
+                </div>
+              ),
+            },
+          ],
+        }}
+      />
+    </Container>
+  );
+});
+
 export default function App() {
   const [theme, toggleTheme] = useTheme();
   const summaryKeynote = useSummaryRoute();
@@ -186,10 +292,17 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [starred, setStarred] = useState<Set<string>>(loadStarred);
 
+  // 마지막 키노트의 예정 종료(+여유 시간)가 지나면 아카이브 상태가 확정되므로 1초 타이머를 멈춘다.
+  const archiveAfterMs = useMemo(() => Math.max(...KEYNOTES.map((ev) => Date.parse(ev.end))) + KEYNOTE_OVERRUN_MS, []);
   useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), 1000);
+    if (Date.now() > archiveAfterMs) return;
+    const id = window.setInterval(() => {
+      const next = new Date();
+      setNow(next);
+      if (next.getTime() > archiveAfterMs) window.clearInterval(id);
+    }, 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [archiveAfterMs]);
 
   const toggleStar = (code: string) => {
     setStarred((prev) => {
@@ -216,6 +329,8 @@ export default function App() {
   );
 
   const featuredState = featured ? keynoteState(featured, nowMs) : "done";
+  // 모든 키노트가 끝나면 라이브 일정 대신 아카이브(요약·다시보기) 화면으로 보여준다.
+  const isArchive = !featured;
 
   const filteredSessions = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -243,11 +358,14 @@ export default function App() {
   return (
     <>
       <header id="top-nav">
-        <a className="top-nav-brand" href="/" aria-label="AWS re:Invent 2026 라이브 홈">
+        <a className="top-nav-brand" href="/" aria-label={isArchive ? "AWS re:Invent 2026 아카이브 홈" : "AWS re:Invent 2026 라이브 홈"}>
           <img src="/favicon.svg" alt="" aria-hidden="true" className="top-nav-logo" />
-          <span className="top-nav-product">AWS re:Invent 2026 라이브</span>
+          <span className="top-nav-product">{isArchive ? "AWS re:Invent 2026 아카이브" : "AWS re:Invent 2026 라이브"}</span>
         </a>
         <div className="top-nav-aside">
+          {isArchive ? (
+            <span className="top-nav-archive-note">행사 종료 · 다시보기</span>
+          ) : (
           <div className="top-nav-clocks" aria-label="현재 시각">
             <span className="top-nav-clock-item">
               <span className="top-nav-clock-label">KST</span>
@@ -258,6 +376,7 @@ export default function App() {
               <span className="top-nav-clock-val">{ptFmt.format(now)}</span>
             </span>
           </div>
+          )}
           <Button
             variant="icon"
             iconSvg={
@@ -290,7 +409,11 @@ export default function App() {
           header={
             <Header
               variant="h1"
-              description="Nov 30 – Dec 4, 2026 · Las Vegas & Live from re:Invent (무료 스트리밍 · 8개 언어 자막 지원)"
+              description={
+                isArchive
+                  ? "Nov 30 – Dec 4, 2026 · 행사 종료 · 5대 공식 키노트 한국어 요약과 온디맨드 다시보기"
+                  : "Nov 30 – Dec 4, 2026 · Las Vegas & Live from re:Invent (무료 스트리밍 · 8개 언어 자막 지원)"
+              }
               actions={
                 <SpaceBetween direction="horizontal" size="xs" alignItems="center">
                   <NavigableGroup
@@ -326,13 +449,18 @@ export default function App() {
                 </SpaceBetween>
               }
             >
-              {/* 좁은 화면에서는 "키노트 & 주요 라이브 일정"이 통째로 다음 줄로 내려가게 한 덩어리로 묶는다 */}
+              {/* 좁은 화면에서는 제목 뒷부분이 통째로 다음 줄로 내려가게 한 덩어리로 묶는다 */}
               <span className="title-grad">AWS re:Invent 2026</span>{" "}
-              <span className="title-rest">키노트 &amp; 주요 라이브 일정</span>
+              <span className="title-rest">
+                {isArchive ? "키노트 요약 & 다시보기" : "키노트 & 주요 라이브 일정"}
+              </span>
             </Header>
           }
         >
           <SpaceBetween size="l">
+            {/* 아카이브 첫 화면: 5개 키노트 요약을 앞에 배치한다. */}
+            {isArchive && <ArchiveHighlights />}
+
             {/* Hero: Next / Live Keynote. 키노트가 모두 끝나면 보여주지 않는다(각 카드가 종료·온디맨드 상태를 보여준다). */}
             {featured && (
             <Container
@@ -426,7 +554,8 @@ export default function App() {
             </Container>
             )}
 
-            {/* 5 Official Keynotes */}
+            {/* 5 Official Keynotes. 아카이브에서는 위 요약 카드와 겹치므로 타임라인을 접는다. */}
+            {!isArchive && (
             <Cards
               header={
                 <Header
@@ -526,6 +655,7 @@ export default function App() {
                 ],
               }}
             />
+            )}
 
             {/* Online sessions from the Live from re:Invent agenda */}
             <Cards
@@ -534,9 +664,13 @@ export default function App() {
                   <Header
                     variant="h2"
                     counter={`(${filteredSessions.length}/${SESSIONS.length})`}
-                    description="Live from re:Invent 포털 아젠다의 온라인 중계 세션입니다. 각 카드에서 포털 영상으로 바로 이동합니다. 시간은 위 표시 기준(KST/PT)을 따릅니다."
+                    description={
+                      isArchive
+                        ? "행사 기간 Live from re:Invent 포털로 중계된 온라인 세션입니다. 각 카드에서 포털 영상으로 바로 이동합니다. 시간은 위 표시 기준(KST/PT)을 따릅니다."
+                        : "Live from re:Invent 포털 아젠다의 온라인 중계 세션입니다. 각 카드에서 포털 영상으로 바로 이동합니다. 시간은 위 표시 기준(KST/PT)을 따릅니다."
+                    }
                   >
-                    온라인 중계 세션
+                    {isArchive ? "온라인 세션" : "온라인 중계 세션"}
                   </Header>
                   <div className="filter-toolbar">
                     <NavigableGroup
